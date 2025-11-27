@@ -1,0 +1,15 @@
+#
+# Module setup
+#
+# To be used only on the education cluster and similar clusters
+# For all other cases, please refer to the file setup.csh
+#
+
+# Load modules
+
+module load pt/2016.06-SP2
+
+# Additional Setup
+alias xterm "xterm -sb -sl 2000"
+alias ptman "man -M /tools/pt_2016.06/doc/pt/man"
+alias tclman "man -M /tools/pt_2016.06/doc/snps_tcl/man"

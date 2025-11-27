@@ -1,0 +1,124 @@
+## #Create power domain
+create_power_domain PD_TOP -include_scope
+
+create_power_domain PD_ADDER_LSB -elements {adder_lsb}
+
+create_power_domain PD_ADDER_MSB -elements {adder_msb}
+
+####Supply Network
+
+create_supply_port VDD -domain PD_TOP -direction in
+create_supply_port VSS -domain PD_TOP -direction in
+
+
+create_supply_net Pwr
+create_supply_net Gnd
+connect_supply_net Pwr -ports {VDD}
+connect_supply_net Gnd -ports {VSS}
+
+create_supply_net Pwr_LSB_SW -domain PD_ADDER_LSB
+create_supply_net Pwr_MSB_SW -domain PD_ADDER_MSB
+
+set_domain_supply_net PD_TOP	-primary_power_net	Pwr	-primary_ground_net Gnd
+set_domain_supply_net PD_ADDER_LSB -primary_power_net	Pwr_LSB_SW	-primary_ground_net Gnd
+set_domain_supply_net PD_ADDER_MSB -primary_power_net	Pwr_MSB_SW	-primary_ground_net Gnd
+
+
+#Power Switch
+
+create_power_switch SW_LSB \
+	-domain PD_ADDER_LSB \
+	-input_supply_port {VIN Pwr} \
+	-output_supply_port {VOUT Pwr_LSB_SW} \
+	-control_port {SW sw_lsb_ctrl} \
+	-on_state {on_state VIN {SW}}
+
+create_power_switch SW_MSB \
+	-domain PD_ADDER_MSB \
+	-input_supply_port {VIN Pwr} \
+	-output_supply_port {VOUT Pwr_MSB_SW} \
+	-control_port {SW sw_msb_ctrl} \
+	-on_state {on_state VIN {SW}}
+
+### Level shifters
+
+set_level_shifter LS_LSB \
+	-domain PD_ADDER_LSB \
+	-applies_to inputs \
+	-rule low_to_high \
+	-location self
+
+set_level_shifter LS_MSB \
+	-domain PD_ADDER_MSB \
+	-applies_to inputs \
+	-rule low_to_high \
+	-location self
+
+### Isolation Cells ###
+
+set_isolation ISO_LSB \
+	-domain PD_ADDER_LSB \
+	-isolation_power Pwr \
+	-isolation_ground_net Gnd \
+	-clamp_value 1 \
+	-applies_to outputs
+
+set_isolation_control ISO_LSB \
+	-domain PD_ADDER_LSB \
+  	-isolation_signal iso_lsb_ctrl \
+  	-isolation_sense low \
+  	-location parent
+
+
+set_isolation ISO_MSB \
+	-domain PD_ADDER_MSB \
+	-isolation_power Pwr \
+	-isolation_ground_net Gnd \
+	-clamp_value 1 \
+	-applies_to outputs
+
+set_isolation_control ISO_MSB \
+	-domain PD_ADDER_MSB \
+	-isolation_signal iso_msb_ctrl \
+	-isolation_sense low \
+	-location parent
+
+### Retention Strategy
+
+
+
+set_retention RET_LSB \
+	-domain PD_ADDER_LSB \
+	-retention_power_net Pwr_LSB_SW \
+	-retention_ground_net Gnd
+
+set_retention_control RET_LSB \
+	-domain PD_ADDER_LSB \
+	-save_signal {ret_lsb_ctrl high} \
+	-restore_signal {restore_lsb high}
+
+map_retention_cell RET_LSB \
+	-domain PD_ADDER_LSB \
+	-lib_cell_type RSDFCD1
+
+
+set_retention RET_MSB \
+	-domain PD_ADDER_MSB \
+	-retention_power_net Pwr_MSB_SW \
+	-retention_ground_net Gnd
+
+set_retention_control RET_MSB \
+	-domain PD_ADDER_MSB \
+	-save_signal {ret_msb_ctrl high} \
+	-restore_signal {restore_msb high}
+
+map_retention_cell RET_MSB \
+	-domain PD_ADDER_MSB \
+	-lib_cell_type RSDFCD1
+
+
+
+
+
+
+

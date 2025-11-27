@@ -1,0 +1,10 @@
+
+When updating the PrimeTime 1 workshop to the next tool release, 
+do the following steps.  This is also useful when running the workshop for 
+another tool release that has not been officially tested. 
+
+1. From master_scripts, exceute the following
+unix% update_session.sh
+
+2. Perform a diff and investigate all differences
+unix% diff run_script/day1_check<old> run_script/day1_check<new>

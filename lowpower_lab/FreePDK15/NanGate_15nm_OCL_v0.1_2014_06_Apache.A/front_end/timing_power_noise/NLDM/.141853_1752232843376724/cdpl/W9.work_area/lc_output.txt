@@ -1,0 +1,313 @@
+ 
+                             Library Compiler (TM)
+
+                  Version S-2021.06 for linux64 - May 30, 2021
+  This release has significant feature enhancements. Please review the Release
+                       Notes associated with this release.
+
+                    Copyright (c) 1988 - 2021 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Initializing...
+lc_shell> redirect /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/.141853_1752232843376724/cdpl/corrGvWAcJ.tcl.1.pt.pid {pid}
+lc_shell> source -echo -verbose /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/.141853_1752232843376724/preCompile/get_lic
+catch { set ::compile_libs_cdpl_log_directory [list [binary format H* 2f686f6d652f68796c353534332f6c61622f4672656550444b31352f4e616e476174655f31356e6d5f4f434c5f76302e315f323031345f30365f4170616368652e412f66726f6e745f656e642f74696d696e675f706f7765725f6e6f6973652f4e4c444d2f2e3134313835335f313735323233323834333337363732342f6364706c]] }
+0
+catch { set ::verbose_messages [list [binary format H* 74727565]] }
+0
+catch { set ::read_lib_ccs_noise_msg [list [binary format H* 0a202020204c4244422d3236320a202020204c4244422d3636300a202020204c4244422d3730360a202020204c4244422d3730380a202020204c4244422d3730390a202020204c4244422d3731300a202020204c4244422d3731310a202020204c4244422d3731320a202020204c4244422d3731330a202020204c4244422d3731340a202020204c4244422d3731360a202020204c4244422d3731370a202020204c4244422d3731380a202020204c4244422d3733330a202020204c4244422d3733340a202020204c4244422d3738340a202020204c4244422d3832340a202020204c4244422d3835380a202020204c4244422d3839380a202020204c4244422d3839390a202020204c4244422d3930380a202020204c4244422d3932300a202020204c4244422d3933350a202020204c4244422d3933360a202020204c4244422d3933370a202020204c4244422d3933380a202020204c4244422d3933390a]] }
+0
+catch { set ::compile_libs_app_opt_exported [list [binary format H* 66616c7365]] }
+0
+catch { set ::compile_libs_var_exported [list [binary format H* 66616c7365]] }
+0
+catch { set ::in_gui_session [list [binary format H* 66616c7365]] }
+1
+catch { set ::view_command_log_file [list [binary format H* 2e2f766965775f636f6d6d616e642e6c6f67]] }
+0
+catch { set ::tcl_pkgPath [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f6c69622f74636c382e36]] }
+0
+catch { set ::sh_obsolete_is_error [list [binary format H* 66616c7365]] }
+0
+catch { set ::sh_source_uses_search_path [list [binary format H* 74727565]] }
+0
+catch { set ::compile_libs_cwd [list [binary format H* 2f686f6d652f68796c353534332f6c61622f4672656550444b31352f4e616e476174655f31356e6d5f4f434c5f76302e315f323031345f30365f4170616368652e412f66726f6e745f656e642f74696d696e675f706f7765725f6e6f6973652f4e4c444d]] }
+0
+catch { set ::vhdllib_timing_mesg [list [binary format H* 74727565]] }
+0
+catch { set ::enable_nldm_timing_noise_signoff [list [binary format H* 66616c7365]] }
+0
+catch { set ::compile_libs_process_label_exported [list [binary format H* 66616c7365]] }
+0
+catch { set ::libgen_max_differences [list [binary format H* 2d31]] }
+0
+catch { set ::lc_enable_10nm_mode [list [binary format H* 66616c7365]] }
+0
+catch { set ::compile_libs_pre_script_path [list [binary format H* 2f686f6d652f68796c353534332f6c61622f4672656550444b31352f4e616e476174655f31356e6d5f4f434c5f76302e315f323031345f30365f4170616368652e412f66726f6e745f656e642f74696d696e675f706f7765725f6e6f6973652f4e4c444d2f2e3134313835335f313735323233323834333337363732342f707265436f6d70696c65]] }
+0
+catch { set ::search_path [list [binary format H* 2e202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f6c69627261726965732f73796e]] }
+0
+catch { set ::vhdllib_timing_checks [list [binary format H* 74727565]] }
+0
+catch { set ::lc [list [binary format H* 4e4c535f4c414e47]] }
+0
+catch { set ::is_qt4 [list [binary format H* 30]] }
+0
+catch { set ::sh_source_emits_line_numbers [list [binary format H* 4e6f6e65]] }
+0
+catch { set ::user_dir [list [binary format H* 2f686f6d652f68796c353534332f2e73796e6f707379735f6c635f677569]] }
+0
+catch { set ::query_objects_format [list [binary format H* 4c6567616379]] }
+0
+catch { set ::lc_check_lib_use_tolerance_rel_to_inslew [list [binary format H* 66616c7365]] }
+0
+catch { set ::tcl_interactive [list [binary format H* 30]] }
+1
+catch { set ::auto_path [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f6c69622f74636c382e36202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f736e70735f74636c202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f74636c6c69622f6c6962202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f6c696e757836342f6c632f6c6962202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f4c43322f74636c202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f677569202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f636f6d6d6f6e202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f6e77746e202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f6e77746e2f6c637368]] }
+0
+catch { set ::exit_delete_filename_log_file [list [binary format H* 74727565]] }
+0
+catch { set ::compile_libs_log_file_suffix "" }
+0
+catch { set ::synopsys_root [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f]] }
+1
+catch { set ::synopsys_program_name [list [binary format H* 6c635f7368656c6c]] }
+1
+catch { set ::echo_include_commands [list [binary format H* 74727565]] }
+0
+catch { set ::gui_online_browser [list [binary format H* 6e65747363617065]] }
+0
+catch { set ::vhdllib_tb_compare [list [binary format H* 30]] }
+0
+catch { set ::sh_dev_null [list [binary format H* 2f6465762f6e756c6c]] }
+1
+catch { set ::sh_deprecated_is_error [list [binary format H* 66616c7365]] }
+0
+catch { set ::err [list [binary format H* 312e37]] }
+0
+catch { set ::vhdllib_glitch_handle [list [binary format H* 74727565]] }
+0
+catch { set ::sh_command_abbrev_mode [list [binary format H* 416e797768657265]] }
+0
+catch { set ::read_translate_msff [list [binary format H* 54525545]] }
+0
+catch { set ::vhdllib_logical_name "" }
+0
+catch { set ::sh_product_version [list [binary format H* 532d323032312e3036]] }
+1
+catch { set ::text_print_command [list [binary format H* 6c7072202d506c77]] }
+0
+catch { set ::sh_enable_stdout_redirect [list [binary format H* 74727565]] }
+0
+catch { set ::lc_check_lib_keep_line_number [list [binary format H* 66616c7365]] }
+0
+catch { set ::vhdllib_logic_system [list [binary format H* 696565652d31313634]] }
+0
+catch { set ::sh_help_shows_group_overview [list [binary format H* 74727565]] }
+0
+catch { set ::compile_libs_lic_got [list [binary format H* 66616c7365]] }
+0
+catch { set ::sh_script_stop_severity [list [binary format H* 4e6f6e65]] }
+0
+catch { set ::compile_libs_log_file_prefix "" }
+0
+catch { set ::auto_noexec [list [binary format H* 31]] }
+0
+catch { set ::vhdllib_timing_xgen [list [binary format H* 66616c7365]] }
+0
+catch { set ::errorCode [list [binary format H* 4e4f4e45]] }
+0
+catch { set ::sh_command_abbrev_options [list [binary format H* 74727565]] }
+0
+catch { set ::__err [list [binary format H* 63616e2774207265616420223a3a656e76284c4d435f484f4d4529223a206e6f2073756368207661726961626c65]] }
+0
+catch { set ::tcl_library [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f6c69622f74636c382e36]] }
+0
+catch { set ::sh_user_man_path "" }
+0
+catch { set ::tcl_precision [list [binary format H* 3132]] }
+0
+catch { set ::filter_collection_extended_syntax [list [binary format H* 74727565]] }
+0
+catch { set ::sh_tcllib_app_dirname [list [binary format H* 6c63]] }
+1
+catch { set ::tcl_version [list [binary format H* 382e36]] }
+0
+catch { set ::sys_dir [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f6e77746e]] }
+0
+catch { set ::flib_sql_list "" }
+0
+catch { set ::vhdllib_negative_constraint [list [binary format H* 66616c7365]] }
+0
+catch { set ::vhdllib_pulse_handle [list [binary format H* 7573655f7668646c6c69625f676c697463685f68616e646c65]] }
+0
+catch { set ::suppress_errors "" }
+0
+catch { set ::sh_source_logging [list [binary format H* 66616c7365]] }
+0
+catch { set ::sh_enable_page_mode [list [binary format H* 66616c7365]] }
+0
+catch { set ::lc_check_lib_use_legacy_api [list [binary format H* 66616c7365]] }
+0
+catch { set ::read_db_lib_warnings [list [binary format H* 46414c5345]] }
+0
+catch { set ::sh_arch [list [binary format H* 6c696e75783634]] }
+1
+catch { set ::filename_log_file [list [binary format H* 6c635f66696c656e616d65732e6c6f67]] }
+0
+catch { set ::sh_allow_tcl_with_set_app_var [list [binary format H* 74727565]] }
+0
+catch { set ::sh_output_log_file [list [binary format H* 6c635f6f75747075742e747874]] }
+0
+catch { set ::tcl_prompt1 [list [binary format H* 6775695f73686f775f70726f6d70745f6f6e5f69646c65]] }
+0
+catch { set ::link_library [list [binary format H* 2a204e616e476174655f31356e6d5f4f434c5f7479706963616c5f636f6e646974696f6e616c5f6e6c646d2e6c6962]] }
+0
+catch { set ::target_library [list [binary format H* 4e616e476174655f31356e6d5f4f434c5f7479706963616c5f636f6e646974696f6e616c5f6e6c646d2e6c6962]] }
+0
+catch { set ::vhdllib_tb_x_eq_dontcare [list [binary format H* 46414c5345]] }
+0
+catch { set ::vhdllib_architecture [list [binary format H* 564954414c]] }
+0
+catch { set ::tcl_patchLevel [list [binary format H* 382e362e36]] }
+0
+catch { set ::sh_allow_tcl_with_set_app_var_no_message_list "" }
+0
+catch { set ::lc_check_lib_disable_full_driver_extended_checks [list [binary format H* 66616c7365]] }
+0
+catch { set ::view_on_line_doc_cmd [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f736f6c64]] }
+0
+set ::compile_libs_var_exported true
+true
+after 5000
+lc_shell> source -echo -verbose /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/.141853_1752232843376724/compileLibs/read_lib_1
+while { $::compile_libs_lic_got != true } { 
+  set result [ get_license Library-Compiler ] 
+  if { $result >0 } { 
+    set ::compile_libs_lic_got true 
+    break 
+  } 
+  echo "not got" 
+  after 30000
+}
+if { $::compile_libs_var_exported != true } {
+  echo "var not exported" 
+catch { set ::compile_libs_cdpl_log_directory [list [binary format H* 2f686f6d652f68796c353534332f6c61622f4672656550444b31352f4e616e476174655f31356e6d5f4f434c5f76302e315f323031345f30365f4170616368652e412f66726f6e745f656e642f74696d696e675f706f7765725f6e6f6973652f4e4c444d2f2e3134313835335f313735323233323834333337363732342f6364706c]] }
+catch { set ::verbose_messages [list [binary format H* 74727565]] }
+catch { set ::read_lib_ccs_noise_msg [list [binary format H* 0a202020204c4244422d3236320a202020204c4244422d3636300a202020204c4244422d3730360a202020204c4244422d3730380a202020204c4244422d3730390a202020204c4244422d3731300a202020204c4244422d3731310a202020204c4244422d3731320a202020204c4244422d3731330a202020204c4244422d3731340a202020204c4244422d3731360a202020204c4244422d3731370a202020204c4244422d3731380a202020204c4244422d3733330a202020204c4244422d3733340a202020204c4244422d3738340a202020204c4244422d3832340a202020204c4244422d3835380a202020204c4244422d3839380a202020204c4244422d3839390a202020204c4244422d3930380a202020204c4244422d3932300a202020204c4244422d3933350a202020204c4244422d3933360a202020204c4244422d3933370a202020204c4244422d3933380a202020204c4244422d3933390a]] }
+catch { set ::compile_libs_app_opt_exported [list [binary format H* 66616c7365]] }
+catch { set ::compile_libs_var_exported [list [binary format H* 66616c7365]] }
+catch { set ::in_gui_session [list [binary format H* 66616c7365]] }
+catch { set ::view_command_log_file [list [binary format H* 2e2f766965775f636f6d6d616e642e6c6f67]] }
+catch { set ::tcl_pkgPath [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f6c69622f74636c382e36]] }
+catch { set ::sh_obsolete_is_error [list [binary format H* 66616c7365]] }
+catch { set ::sh_source_uses_search_path [list [binary format H* 74727565]] }
+catch { set ::compile_libs_cwd [list [binary format H* 2f686f6d652f68796c353534332f6c61622f4672656550444b31352f4e616e476174655f31356e6d5f4f434c5f76302e315f323031345f30365f4170616368652e412f66726f6e745f656e642f74696d696e675f706f7765725f6e6f6973652f4e4c444d]] }
+catch { set ::vhdllib_timing_mesg [list [binary format H* 74727565]] }
+catch { set ::enable_nldm_timing_noise_signoff [list [binary format H* 66616c7365]] }
+catch { set ::compile_libs_process_label_exported [list [binary format H* 66616c7365]] }
+catch { set ::libgen_max_differences [list [binary format H* 2d31]] }
+catch { set ::lc_enable_10nm_mode [list [binary format H* 66616c7365]] }
+catch { set ::compile_libs_pre_script_path [list [binary format H* 2f686f6d652f68796c353534332f6c61622f4672656550444b31352f4e616e476174655f31356e6d5f4f434c5f76302e315f323031345f30365f4170616368652e412f66726f6e745f656e642f74696d696e675f706f7765725f6e6f6973652f4e4c444d2f2e3134313835335f313735323233323834333337363732342f707265436f6d70696c65]] }
+catch { set ::search_path [list [binary format H* 2e202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f6c69627261726965732f73796e]] }
+catch { set ::vhdllib_timing_checks [list [binary format H* 74727565]] }
+catch { set ::lc [list [binary format H* 4e4c535f4c414e47]] }
+catch { set ::is_qt4 [list [binary format H* 30]] }
+catch { set ::sh_source_emits_line_numbers [list [binary format H* 4e6f6e65]] }
+catch { set ::user_dir [list [binary format H* 2f686f6d652f68796c353534332f2e73796e6f707379735f6c635f677569]] }
+catch { set ::query_objects_format [list [binary format H* 4c6567616379]] }
+catch { set ::lc_check_lib_use_tolerance_rel_to_inslew [list [binary format H* 66616c7365]] }
+catch { set ::tcl_interactive [list [binary format H* 30]] }
+catch { set ::auto_path [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f6c69622f74636c382e36202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f736e70735f74636c202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f74636c6c69622f6c6962202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f6c696e757836342f6c632f6c6962202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f4c43322f74636c202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f677569202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f636f6d6d6f6e202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f6e77746e202f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f6e77746e2f6c637368]] }
+catch { set ::exit_delete_filename_log_file [list [binary format H* 74727565]] }
+catch { set ::compile_libs_log_file_suffix "" }
+catch { set ::synopsys_root [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f]] }
+catch { set ::synopsys_program_name [list [binary format H* 6c635f7368656c6c]] }
+catch { set ::echo_include_commands [list [binary format H* 74727565]] }
+catch { set ::gui_online_browser [list [binary format H* 6e65747363617065]] }
+catch { set ::vhdllib_tb_compare [list [binary format H* 30]] }
+catch { set ::sh_dev_null [list [binary format H* 2f6465762f6e756c6c]] }
+catch { set ::sh_deprecated_is_error [list [binary format H* 66616c7365]] }
+catch { set ::err [list [binary format H* 312e37]] }
+catch { set ::vhdllib_glitch_handle [list [binary format H* 74727565]] }
+catch { set ::sh_command_abbrev_mode [list [binary format H* 416e797768657265]] }
+catch { set ::read_translate_msff [list [binary format H* 54525545]] }
+catch { set ::vhdllib_logical_name "" }
+catch { set ::sh_product_version [list [binary format H* 532d323032312e3036]] }
+catch { set ::text_print_command [list [binary format H* 6c7072202d506c77]] }
+catch { set ::sh_enable_stdout_redirect [list [binary format H* 74727565]] }
+catch { set ::lc_check_lib_keep_line_number [list [binary format H* 66616c7365]] }
+catch { set ::vhdllib_logic_system [list [binary format H* 696565652d31313634]] }
+catch { set ::sh_help_shows_group_overview [list [binary format H* 74727565]] }
+catch { set ::compile_libs_lic_got [list [binary format H* 66616c7365]] }
+catch { set ::sh_script_stop_severity [list [binary format H* 4e6f6e65]] }
+catch { set ::compile_libs_log_file_prefix "" }
+catch { set ::auto_noexec [list [binary format H* 31]] }
+catch { set ::vhdllib_timing_xgen [list [binary format H* 66616c7365]] }
+catch { set ::errorCode [list [binary format H* 4e4f4e45]] }
+catch { set ::sh_command_abbrev_options [list [binary format H* 74727565]] }
+catch { set ::__err [list [binary format H* 63616e2774207265616420223a3a656e76284c4d435f484f4d4529223a206e6f2073756368207661726961626c65]] }
+catch { set ::tcl_library [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f617578782f74636c6c69622f6c69622f74636c382e36]] }
+catch { set ::sh_user_man_path "" }
+catch { set ::tcl_precision [list [binary format H* 3132]] }
+catch { set ::filter_collection_extended_syntax [list [binary format H* 74727565]] }
+catch { set ::sh_tcllib_app_dirname [list [binary format H* 6c63]] }
+catch { set ::tcl_version [list [binary format H* 382e36]] }
+catch { set ::sys_dir [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f617578782f6775692f6e77746e]] }
+catch { set ::flib_sql_list "" }
+catch { set ::vhdllib_negative_constraint [list [binary format H* 66616c7365]] }
+catch { set ::vhdllib_pulse_handle [list [binary format H* 7573655f7668646c6c69625f676c697463685f68616e646c65]] }
+catch { set ::suppress_errors "" }
+catch { set ::sh_source_logging [list [binary format H* 66616c7365]] }
+catch { set ::sh_enable_page_mode [list [binary format H* 66616c7365]] }
+catch { set ::lc_check_lib_use_legacy_api [list [binary format H* 66616c7365]] }
+catch { set ::read_db_lib_warnings [list [binary format H* 46414c5345]] }
+catch { set ::sh_arch [list [binary format H* 6c696e75783634]] }
+catch { set ::filename_log_file [list [binary format H* 6c635f66696c656e616d65732e6c6f67]] }
+catch { set ::sh_allow_tcl_with_set_app_var [list [binary format H* 74727565]] }
+catch { set ::sh_output_log_file [list [binary format H* 6c635f6f75747075742e747874]] }
+catch { set ::tcl_prompt1 [list [binary format H* 6775695f73686f775f70726f6d70745f6f6e5f69646c65]] }
+catch { set ::link_library [list [binary format H* 2a204e616e476174655f31356e6d5f4f434c5f7479706963616c5f636f6e646974696f6e616c5f6e6c646d2e6c6962]] }
+catch { set ::target_library [list [binary format H* 4e616e476174655f31356e6d5f4f434c5f7479706963616c5f636f6e646974696f6e616c5f6e6c646d2e6c6962]] }
+catch { set ::vhdllib_tb_x_eq_dontcare [list [binary format H* 46414c5345]] }
+catch { set ::vhdllib_architecture [list [binary format H* 564954414c]] }
+catch { set ::tcl_patchLevel [list [binary format H* 382e362e36]] }
+catch { set ::sh_allow_tcl_with_set_app_var_no_message_list "" }
+catch { set ::lc_check_lib_disable_full_driver_extended_checks [list [binary format H* 66616c7365]] }
+catch { set ::view_on_line_doc_cmd [list [binary format H* 2f6f70742f73796e6f707379732f746f6f6c732f6c632f6c632f532d323032312e30362f2f736f6c64]] }
+  set ::compile_libs_var_exported true
+}
+redirect -file /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/NanGate_15nm_OCL_typical_conditional_nldm.log { set librs [read_lib /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/NanGate_15nm_OCL_typical_conditional_nldm.lib -return_lib_collection] }
+for {set i 0} {$i < [ sizeof $librs ]} {incr i 1} {
+  set lib [index_collection $librs $i]
+  redirect -var a "query_object $lib" 
+  regexp {{(")?([^"]*)(")?}} $a b c d e 
+  write_lib $d -o /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/$d.db
+}
+Wrote the 'NanGate_15nm_OCL' library to '/home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/NanGate_15nm_OCL.db' successfully
+if { [ sizeof_collection $librs ] >0 } {
+  set sucFlag [ open /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/.141853_1752232843376724/sucFlags/[file tail /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/NanGate_15nm_OCL_typical_conditional_nldm.lib] a ]
+  close $sucFlag 
+} else {
+  set failFlag [ open /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/.141853_1752232843376724/failFlags/[file tail /home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/NanGate_15nm_OCL_typical_conditional_nldm.lib] a ]
+  close $failFlag 
+}
+lc_shell> quit
+Maximum memory usage for this session: 101.69 MB
+CPU usage for this session:      1 seconds (  0.00 hours)
+Elapsed time for this session:     11 seconds (  0.00 hours)
+Thank you for using Library Compiler.
+

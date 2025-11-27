@@ -1,0 +1,13 @@
+../dut/data_fifo.sv
+../sv_tb/din_interface.sv
+../sv_tb/dout_interface.sv
+../sv_tb/transaction.sv
+../sv_tb/generator.sv
+../sv_tb/writer.sv
+../sv_tb/reader.sv
+../sv_tb/scoreboard.sv
+../sv_tb/fcoverage.sv
+../sv_tb/environment.sv
+../sv_tb/test.sv
+../sv_tb/test_prog.sv
+../sv_tb/tb_sv.sv

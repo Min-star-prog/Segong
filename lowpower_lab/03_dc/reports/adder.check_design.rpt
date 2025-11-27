@@ -1,0 +1,39 @@
+ 
+****************************************
+check_design summary:
+Version:     V-2023.12-SP5-5
+Date:        Fri Aug 29 14:32:57 2025
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                      9
+    Unconnected ports (LINT-28)                                     9
+
+Cells                                                               9
+    Hier pins without driver and load (LINT-60)                     9
+
+Nets                                                                1
+    Undriven nets (LINT-3)                                          1
+--------------------------------------------------------------------------------
+
+Warning: In design 'adder', net 'restroe_msb' has no drivers.  Logic 0 assumed. (LINT-3)
+Warning: In design 'adder', port 'restore_msb' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'sw_lsb_ctrl' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'sw_msb_ctrl' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'iso_lsb_ctrl' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'iso_msb_ctrl' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'ret_lsb_ctrl' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'ret_msb_ctrl' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'restore_lsb' is not connected to any nets. (LINT-28)
+Warning: In design 'adder_8_bit', port 'restore_msb' is not connected to any nets. (LINT-28)
+Warning: In design 'adder', input pin 'sw_msb_ctrl' of hierarchical cell 'adder_lsb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'iso_msb_ctrl' of hierarchical cell 'adder_lsb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'ret_msb_ctrl' of hierarchical cell 'adder_lsb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'restore_msb' of hierarchical cell 'adder_lsb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'sw_lsb_ctrl' of hierarchical cell 'adder_msb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'iso_lsb_ctrl' of hierarchical cell 'adder_msb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'ret_lsb_ctrl' of hierarchical cell 'adder_msb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'restore_lsb' of hierarchical cell 'adder_msb' has no internal loads and is not connected to any nets. (LINT-60)
+Warning: In design 'adder', input pin 'restore_msb' of hierarchical cell 'adder_msb' has no internal loads and is not connected to any nets. (LINT-60)
+1

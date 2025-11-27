@@ -1,0 +1,1107 @@
+LIBRARY SAED32NM {
+  LAYER M1 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 1.764 5.724 7.164 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 2.386 5.668 6.813 }
+        }
+      }
+    }
+  }
+  LAYER M2 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M3 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M4 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M5 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M6 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M7 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M8 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.0882 0.2862 0.3582 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.882 2.862 3.582 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.936 2.223 2.672 }
+        }
+      }
+    }
+  }
+  LAYER M9 {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.196 0.636 0.796 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 1.96 6.36 7.96 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 2.386 5.668 6.813 }
+        }
+      }
+    }
+  }
+  LAYER MRDL {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.49 1.59 1.99 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.49 1.59 1.99 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 3.927 7.435 8.461 }
+        }
+      }
+    }
+  }
+  LAYER CONT {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.001764 0.003528 } }
+          }
+          TABLE { 0.1 0.2 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA1 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA1_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA1_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA2 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA2_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA2_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA3 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA3_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA3_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA4 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA4_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA4_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA5 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA5_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA5_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA6 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA6_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA6_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA7 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0025 0.005 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA7_BAR {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.005 0.01 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA7_LRG {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.01 0.02 } }
+          }
+          TABLE { 0.04 0.08 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIA8 {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0.0169 0.0338 } }
+          }
+          TABLE { 0.08 0.16 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER VIARDL {
+    PURPOSE = cut;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            AREA { TABLE { 4 8 } }
+          }
+          TABLE { 0.1 0.2 }
+        }
+      }
+      CURRENT peak_limit {
+        MEASUREMENT = peak;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 } }
+          }
+          TABLE {  0 }
+        }
+      }
+      CURRENT rms_limit {
+        MEASUREMENT = rms;
+        MAX {
+          HEADER {
+            AREA { TABLE { 0 0 0 } }
+          }
+          TABLE {  0 0 }
+        }
+      }
+    }
+  }
+  LAYER POLY {
+    PURPOSE = routing;
+    LIMIT {
+      CURRENT average_limit {
+        MEASUREMENT = average;
+        MAX {
+          HEADER {
+            WIDTH { TABLE { 0.1 0.32 0.4 } }
+          }
+          TABLE { 0.595 0.500 0.380 
+                  1.904 1.600 1.216 
+                  2.380 2.000 1.520 
+                  }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+#  flag| hostname| slots|tmpDir| protocol | command
+ 1 | localhost | 10 | /tmp | SH | sh

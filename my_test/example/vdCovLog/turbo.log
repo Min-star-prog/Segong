@@ -1,0 +1,4 @@
+Command Line: /tools/synopsys/verdi/V-2023.12-SP2-8/platform/LINUXAMD64/bin/vdCov -ultra -serverPort 14166 -appPort 14165 -appPid 1019906 -fdNum 42
+uname(Linux SGP3 4.18.0-553.69.1.el8_10.x86_64 #1 SMP Thu Aug 7 18:10:00 EDT 2025 x86_64)
+au time 26400.741401 142.761767 292.532526 delta 0 0 total 36971991 0
+Signal SIGHUP is received. Shutting down...

@@ -1,0 +1,584 @@
+Command: /DATA/home/edu035/UVM_TB/pr_examples/sv_sim/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 24 11:37 2025
+[                   0] start tracing sv_sim.fsdb...
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'sv_sim.fsdb'
+*Verdi* : Begin traversing the scope (tb_sv), layer (0).
+*Verdi* : Enable +all dumping.
+*Verdi* : End of traversing.
+*Verdi* : Begin traversing the scope (tb_sv.u0), layer (1).
+*Verdi* : Enable +mda dumping.
+*Verdi* : End of traversing.
+*Verdi* : Begin traversing the scope (tb_sv.din_if), layer (1).
+*Verdi* : Enable +all dumping.
+*Verdi* : End of traversing.
+*Verdi* : Begin traversing the scope (tb_sv.dout_if), layer (1).
+*Verdi* : Enable +all dumping.
+*Verdi* : End of traversing.
+[              120000][TEST] start test...
+
+[GEN]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : f6
+                    b_data : a0
+                    result : 00
+                    total  : 40f6a000
+
+[              120000][GEN]put item to mbox done..
+[              120000][WRITER] run() starting...
+[              120000][READER] run() starting...
+[              120000][SCB] run() starting...
+[              240000][WRITER] Received item...
+
+[WRITER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : f6
+                    b_data : a0
+                    result : 00
+                    total  : 40f6a000
+
+
+[GEN]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : 90
+                    result : 00
+                    total  : 40fd9000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : f8
+                    b_data : e0
+                    result : 00
+                    total  : 80f8e000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : f9
+                    b_data : e0
+                    result : 00
+                    total  : 80f9e000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : f5
+                    b_data : 90
+                    result : 00
+                    total  : 40f59000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fb
+                    b_data : 90
+                    result : 00
+                    total  : 40fb9000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fa
+                    b_data : b0
+                    result : 00
+                    total  : 80fab000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : ff
+                    b_data : e0
+                    result : 00
+                    total  : 80ffe000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fc
+                    b_data : d0
+                    result : 00
+                    total  : 80fcd000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : AND
+                    flag   : 0000
+                    a_data : f5
+                    b_data : f0
+                    result : 00
+                    total  : 10f5f000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : b0
+                    result : 00
+                    total  : 80fdb000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : OR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : d0
+                    result : 00
+                    total  : 20fdd000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fe
+                    b_data : a0
+                    result : 00
+                    total  : 80fea000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fc
+                    b_data : a0
+                    result : 00
+                    total  : 40fca000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : AND
+                    flag   : 0000
+                    a_data : f2
+                    b_data : 90
+                    result : 00
+                    total  : 10f29000
+
+[              280000][GEN]put item to mbox done..
+
+[GEN]
+                    op     : AND
+                    flag   : 0000
+                    a_data : fb
+                    b_data : c0
+                    result : 00
+                    total  : 10fbc000
+
+[              280000][GEN]put item to mbox done..
+[              280000][WRITER] Received item...
+
+[WRITER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : 90
+                    result : 00
+                    total  : 40fd9000
+
+
+[READER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : f6
+                    b_data : a0
+                    result : 09
+                    total  : 40f6a009
+
+[              320000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : f8
+                    b_data : e0
+                    result : 00
+                    total  : 80f8e000
+
+
+[READER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : 90
+                    result : 02
+                    total  : 40fd9002
+
+[              360000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : f9
+                    b_data : e0
+                    result : 00
+                    total  : 80f9e000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : f8
+                    b_data : e0
+                    result : 18
+                    total  : 80f8e018
+
+[              400000][WRITER] Received item...
+
+[WRITER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : f5
+                    b_data : 90
+                    result : 00
+                    total  : 40f59000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : f9
+                    b_data : e0
+                    result : 19
+                    total  : 80f9e019
+
+[              440000][WRITER] Received item...
+
+[WRITER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fb
+                    b_data : 90
+                    result : 00
+                    total  : 40fb9000
+
+[              480000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fa
+                    b_data : b0
+                    result : 00
+                    total  : 80fab000
+
+
+[READER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : f5
+                    b_data : 90
+                    result : 0a
+                    total  : 40f5900a
+
+[              520000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : ff
+                    b_data : e0
+                    result : 00
+                    total  : 80ffe000
+
+
+[READER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fb
+                    b_data : 90
+                    result : 04
+                    total  : 40fb9004
+
+[              560000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fc
+                    b_data : d0
+                    result : 00
+                    total  : 80fcd000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fa
+                    b_data : b0
+                    result : 4a
+                    total  : 80fab04a
+
+[              600000][WRITER] Received item...
+
+[WRITER]
+                    op     : AND
+                    flag   : 0000
+                    a_data : f5
+                    b_data : f0
+                    result : 00
+                    total  : 10f5f000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : ff
+                    b_data : e0
+                    result : 1f
+                    total  : 80ffe01f
+
+[              640000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : b0
+                    result : 00
+                    total  : 80fdb000
+
+[              680000][WRITER] Received item...
+
+[WRITER]
+                    op     : OR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : d0
+                    result : 00
+                    total  : 20fdd000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fc
+                    b_data : d0
+                    result : 2c
+                    total  : 80fcd02c
+
+[              720000][WRITER] Received item...
+
+[WRITER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fe
+                    b_data : a0
+                    result : 00
+                    total  : 80fea000
+
+
+[READER]
+                    op     : AND
+                    flag   : 0000
+                    a_data : f5
+                    b_data : f0
+                    result : f0
+                    total  : 10f5f0f0
+
+[              760000][WRITER] Received item...
+
+[WRITER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fc
+                    b_data : a0
+                    result : 00
+                    total  : 40fca000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : b0
+                    result : 4d
+                    total  : 80fdb04d
+
+[              800000][WRITER] Received item...
+
+[WRITER]
+                    op     : AND
+                    flag   : 0000
+                    a_data : f2
+                    b_data : 90
+                    result : 00
+                    total  : 10f29000
+
+
+[READER]
+                    op     : OR
+                    flag   : 0000
+                    a_data : fd
+                    b_data : d0
+                    result : fd
+                    total  : 20fdd0fd
+
+[              840000][WRITER] Received item...
+
+[WRITER]
+                    op     : AND
+                    flag   : 0000
+                    a_data : fb
+                    b_data : c0
+                    result : 00
+                    total  : 10fbc000
+
+
+[READER]
+                    op     : XOR
+                    flag   : 0000
+                    a_data : fe
+                    b_data : a0
+                    result : 5e
+                    total  : 80fea05e
+
+
+[READER]
+                    op     : NOR
+                    flag   : 0000
+                    a_data : fc
+                    b_data : a0
+                    result : 03
+                    total  : 40fca003
+
+
+[READER]
+                    op     : AND
+                    flag   : 0000
+                    a_data : f2
+                    b_data : 90
+                    result : 90
+                    total  : 10f29090
+
+
+[READER]
+                    op     : AND
+                    flag   : 0000
+                    a_data : fb
+                    b_data : c0
+                    result : c0
+                    total  : 10fbc0c0
+
+
+===========================================================================================
+
+
+Self-Checking
+
+
+===========================================================================================
+
+FIFO_WR, cnt :           0, data : 40f6a000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           0, data : 40f6a009
+
+===========================================================================================
+
+FIFO_WR, cnt :           1, data : 40fd9000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           1, data : 40fd9002
+
+===========================================================================================
+
+FIFO_WR, cnt :           2, data : 80f8e000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           2, data : 80f8e018
+
+===========================================================================================
+
+FIFO_WR, cnt :           3, data : 80f9e000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           3, data : 80f9e019
+
+===========================================================================================
+
+FIFO_WR, cnt :           4, data : 40f59000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           4, data : 40f5900a
+
+===========================================================================================
+
+FIFO_WR, cnt :           5, data : 40fb9000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           5, data : 40fb9004
+
+===========================================================================================
+
+FIFO_WR, cnt :           6, data : 80fab000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           6, data : 80fab04a
+
+===========================================================================================
+
+FIFO_WR, cnt :           7, data : 80ffe000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           7, data : 80ffe01f
+
+===========================================================================================
+
+FIFO_WR, cnt :           8, data : 80fcd000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           8, data : 80fcd02c
+
+===========================================================================================
+
+FIFO_WR, cnt :           9, data : 10f5f000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :           9, data : 10f5f0f0
+
+===========================================================================================
+
+FIFO_WR, cnt :          10, data : 80fdb000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :          10, data : 80fdb04d
+
+===========================================================================================
+
+FIFO_WR, cnt :          11, data : 20fdd000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :          11, data : 20fdd0fd
+
+===========================================================================================
+
+FIFO_WR, cnt :          12, data : 80fea000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :          12, data : 80fea05e
+
+===========================================================================================
+
+FIFO_WR, cnt :          13, data : 40fca000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :          13, data : 40fca003
+
+===========================================================================================
+
+FIFO_WR, cnt :          14, data : 10f29000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :          14, data : 10f29090
+
+===========================================================================================
+
+FIFO_WR, cnt :          15, data : 10fbc000    -------------------------------------------
+-------------------------------------------    FIFO_RD, cnt :          15, data : 10fbc0c0
+
+===========================================================================================
+
+$finish called from file "../sv_tb/tb_sv.sv", line 44.
+$finish at simulation time             10025000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 10025000 ps
+CPU Time:      0.170 seconds;       Data structure size:   0.0Mb
+Wed Sep 24 11:37:37 2025

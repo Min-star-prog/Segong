@@ -1,0 +1,334 @@
+Command: /DATA/home/edu035/my_test/master/./simv +UVM_TESTNAME=lk_virtual_sequence_test -l logs/run_lk_virtual_sequence_test.log +UVM_TR_RECORD +UVM_LOG_RECORD +UVM_VERDI_TRACE
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Nov 20 14:44 2025
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+*Verdi* Enable Verdi Message Catcher.
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv(300) @ 0: reporter [VERDI_TR_AUTO] +UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'test.fsdb'
+*Verdi* : Begin traversing the scope (lk_tb_top), layer (0).
+*Verdi* : End of traversing.
+UVM_INFO @ 0: reporter [RNTST] Running test lk_virtual_sequence_test...
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------------
+Name                          Type                        Size  Value   
+------------------------------------------------------------------------
+uvm_test_top                  lk_virtual_sequence_test    -     @351    
+  env                         lk_env                      -     @363    
+    coverage                  lk_coverage                 -     @518    
+      analysis_imp            uvm_analysis_imp            -     @526    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    master_agent              lk_master_agent             -     @371    
+      driver                  lk_master_driver            -     @659    
+        rsp_port              uvm_analysis_port           -     @676    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_port         uvm_seq_item_pull_port      -     @667    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      monitor                 lk_master_monitor           -     @685    
+        item_collected_port   uvm_analysis_port           -     @693    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      sequencer               lk_master_sequencer         -     @536    
+        rsp_export            uvm_analysis_export         -     @544    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_export       uvm_seq_item_pull_imp       -     @650    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+        arbitration_queue     array                       0     -       
+        lock_queue            array                       0     -       
+        num_last_reqs         integral                    32    'd1     
+        num_last_rsps         integral                    32    'd1     
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    scoreboard                lk_scoreboard               -     @387    
+      item_collected_export   uvm_analysis_imp            -     @711    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      num_writes              integral                    32    'd0     
+      num_reads               integral                    32    'd0     
+      num_mismatch            integral                    32    'd0     
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    slave_agent               lk_slave_agent              -     @379    
+      driver                  lk_slave_driver             -     @844    
+        rsp_port              uvm_analysis_port           -     @861    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_port         uvm_seq_item_pull_port      -     @852    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      monitor                 lk_slave_monitor            -     @870    
+        item_collected_port   uvm_analysis_port           -     @878    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        request_aport         uvm_analysis_port           -     @887    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      sequencer               lk_slave_sequencer          -     @721    
+        request_fifo          uvm_tlm_analysis_fifo #(T)  -     @903    
+          analysis_export     uvm_analysis_imp            -     @947    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          get_ap              uvm_analysis_port           -     @938    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          get_peek_export     uvm_get_peek_imp            -     @920    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          put_ap              uvm_analysis_port           -     @929    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          put_export          uvm_put_imp                 -     @911    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        rsp_export            uvm_analysis_export         -     @729    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_export       uvm_seq_item_pull_imp       -     @835    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+        arbitration_queue     array                       0     -       
+        lock_queue            array                       0     -       
+        num_last_reqs         integral                    32    'd1     
+        num_last_rsps         integral                    32    'd1     
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    virtual_sequencer         lk_virtual_sequencer        -     @395    
+      rsp_export              uvm_analysis_export         -     @403    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      seq_item_export         uvm_seq_item_pull_imp       -     @509    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      recording_detail        uvm_verbosity               32    UVM_FULL
+      arbitration_queue       array                       0     -       
+      lock_queue              array                       0     -       
+      num_last_reqs           integral                    32    'd1     
+      num_last_rsps           integral                    32    'd1     
+    recording_detail          uvm_verbosity               32    UVM_FULL
+  recording_detail            uvm_verbosity               32    UVM_FULL
+------------------------------------------------------------------------
+
+*Verdi* Enable Verdi Recorder.
+Info: Verdi UVM-1.2 Hooks File 2022/05/26 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 0: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 0: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(25) @ 0: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=8
+UVM_INFO lk_slave_monitor.sv(44) @ 15000: uvm_test_top.env.slave_agent.monitor [SLV_MON123] REQ   READ: addr=0x1000 size=8
+UVM_INFO lk_slave_sequence.sv(46) @ 15000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP  READ: addr=0x1000 size=8 data='{'hfe, 'hda, 'hd5, 'h13, 'hbc, 'h35, 'h66, 'h5c} 
+1
+2
+UVM_INFO lk_slave_driver.sv(47) @ 15000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing READ transaction
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 25000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 35000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 45000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 55000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 65000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 75000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 85000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_master_monitor.sv(83) @ 95000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE  READ: addr=0x1000 size=8 data='{'hfe, 'hda, 'hd5, 'h13, 'hbc, 'h35, 'h66, 'h5c} 
+UVM_INFO lk_slave_monitor.sv(83) @ 95000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_driver.sv(23) @ 95000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=1 W=0 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0}  err=0
+3
+UVM_INFO lk_master_read_word_seq.sv(33) @ 95000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 95000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 95000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000, data={0x91,0x29,0x51,0xae,0x3c,0x87,0x95,0x1}
+UVM_INFO lk_slave_monitor.sv(44) @ 115000: uvm_test_top.env.slave_agent.monitor [SLV_MON123] REQ  WRITE: addr=0x1000 size=8
+UVM_INFO lk_slave_sequence.sv(46) @ 115000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP WRITE: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+1
+UVM_INFO lk_slave_driver.sv(65) @ 115000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing WRITE transaction
+UVM_INFO lk_slave_driver.sv(68) @ 115000: uvm_test_top.env.slave_agent.driver [SLV_DRV] WRITE rsp: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0}  err=0
+UVM_INFO lk_master_monitor.sv(83) @ 195000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0x1000 size=8 data='{'h91, 'hb9, 'h27, 'h45, 'h2b, 'h91, 'h3c, 'h77} 
+UVM_INFO lk_master_driver.sv(23) @ 195000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=0 W=1 data='{'h91, 'hb9, 'h27, 'h45, 'h2b, 'h91, 'h3c, 'h77}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 195000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=8 data='{'h91, 'hb9, 'h27, 'h45, 'h2b, 'h91, 'h3c, 'h77} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 195000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(25) @ 195000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=8
+UVM_INFO lk_slave_monitor.sv(55) @ 205000: uvm_test_top.env.slave_agent.monitor [SLV_MON1234] CAP  WRITE: addr=0x1000 size=8 data='{'h91, 'hb9, 'h27, 'h45, 'h2b, 'h91, 'h3c, 'h77} 
+UVM_INFO lk_slave_monitor.sv(44) @ 215000: uvm_test_top.env.slave_agent.monitor [SLV_MON123] REQ   READ: addr=0x1000 size=8
+UVM_INFO lk_slave_sequence.sv(46) @ 215000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP  READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+1
+2
+UVM_INFO lk_slave_driver.sv(47) @ 215000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing READ transaction
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 225000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 235000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 245000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 255000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 265000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 275000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 285000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_master_monitor.sv(83) @ 295000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE  READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1000: exp=0x91 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1001: exp=0xb9 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1002: exp=0x27 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1003: exp=0x45 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1004: exp=0x2b got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1005: exp=0x91 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1006: exp=0x3c got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 295000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1007: exp=0x77 got=0x0
+UVM_INFO lk_slave_monitor.sv(83) @ 295000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_driver.sv(23) @ 295000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=1 W=0 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0}  err=0
+3
+UVM_INFO lk_master_read_word_seq.sv(33) @ 295000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 295000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 295000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(25) @ 295000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=8
+UVM_INFO lk_slave_monitor.sv(44) @ 315000: uvm_test_top.env.slave_agent.monitor [SLV_MON123] REQ   READ: addr=0x1000 size=8
+UVM_INFO lk_slave_sequence.sv(46) @ 315000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP  READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+1
+2
+UVM_INFO lk_slave_driver.sv(47) @ 315000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing READ transaction
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 325000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 335000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 345000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 355000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 365000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 375000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 385000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_master_monitor.sv(83) @ 395000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE  READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1000: exp=0x91 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1001: exp=0xb9 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1002: exp=0x27 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1003: exp=0x45 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1004: exp=0x2b got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1005: exp=0x91 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1006: exp=0x3c got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 395000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1007: exp=0x77 got=0x0
+UVM_INFO lk_slave_monitor.sv(83) @ 395000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_driver.sv(23) @ 395000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=1 W=0 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0}  err=0
+3
+UVM_INFO lk_master_read_word_seq.sv(33) @ 395000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 395000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 395000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000, data={0xc4,0x9e,0x64,0x41,0x5d,0x11,0x68,0x49}
+UVM_INFO lk_slave_monitor.sv(44) @ 415000: uvm_test_top.env.slave_agent.monitor [SLV_MON123] REQ  WRITE: addr=0x1000 size=8
+UVM_INFO lk_slave_sequence.sv(46) @ 415000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP WRITE: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+1
+UVM_INFO lk_slave_driver.sv(65) @ 415000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing WRITE transaction
+UVM_INFO lk_slave_driver.sv(68) @ 415000: uvm_test_top.env.slave_agent.driver [SLV_DRV] WRITE rsp: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0}  err=0
+UVM_INFO lk_master_monitor.sv(83) @ 495000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0x1000 size=8 data='{'hc4, 'h3f, 'h4c, 'h11, 'h29, 'hba, 'ha4, 'hed} 
+UVM_INFO lk_master_driver.sv(23) @ 495000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=0 W=1 data='{'hc4, 'h3f, 'h4c, 'h11, 'h29, 'hba, 'ha4, 'hed}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 495000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=8 data='{'hc4, 'h3f, 'h4c, 'h11, 'h29, 'hba, 'ha4, 'hed} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 495000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(25) @ 495000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=8
+UVM_INFO lk_slave_monitor.sv(55) @ 505000: uvm_test_top.env.slave_agent.monitor [SLV_MON1234] CAP  WRITE: addr=0x1000 size=8 data='{'hc4, 'h3f, 'h4c, 'h11, 'h29, 'hba, 'ha4, 'hed} 
+UVM_INFO lk_slave_monitor.sv(44) @ 515000: uvm_test_top.env.slave_agent.monitor [SLV_MON123] REQ   READ: addr=0x1000 size=8
+UVM_INFO lk_slave_sequence.sv(46) @ 515000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP  READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+1
+2
+UVM_INFO lk_slave_driver.sv(47) @ 515000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing READ transaction
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 525000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 535000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 545000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 555000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 565000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 575000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_slave_monitor.sv(83) @ 585000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+4
+UVM_INFO lk_master_monitor.sv(83) @ 595000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE  READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1000: exp=0xc4 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1001: exp=0x3f got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1002: exp=0x4c got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1003: exp=0x11 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1004: exp=0x29 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1005: exp=0xba got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1006: exp=0xa4 got=0x0
+UVM_ERROR lk_scoreboard.sv(44) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Mismatch at 0x1007: exp=0xed got=0x0
+UVM_INFO lk_slave_monitor.sv(83) @ 595000: uvm_test_top.env.slave_agent.monitor [SLV_MON5566] CAP   READ: addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_driver.sv(23) @ 595000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=1 W=0 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0}  err=0
+3
+UVM_INFO lk_master_read_word_seq.sv(33) @ 595000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 595000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO lk_coverage.sv(203) @ 595000: uvm_test_top.env.coverage [LK_COVERAGE] === Coverage Report ===
+UVM_INFO lk_coverage.sv(204) @ 595000: uvm_test_top.env.coverage [LK_COVERAGE] Transaction CG: 41.67 %
+UVM_INFO lk_coverage.sv(205) @ 595000: uvm_test_top.env.coverage [LK_COVERAGE] Data Beat CG  : 58.33 %
+UVM_INFO lk_scoreboard.sv(62) @ 595000: uvm_test_top.env.scoreboard [SCOREBOARD] Final Report: 16 writes, 32 reads, 24 mismatches
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 595000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 595000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   96
+UVM_WARNING :    0
+UVM_ERROR :   24
+UVM_FATAL :    0
+** Report counts by id
+[LK_COVERAGE]     3
+[MSTR_DRV]     6
+[MSTR_MON]     6
+[MSTR_SEQ]    12
+[RNTST]     1
+[SCOREBOARD]    25
+[SLV_DRV]     8
+[SLV_MON123]     6
+[SLV_MON1234]     2
+[SLV_MON5566]    32
+[SLV_SEQ]     6
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+[VERDI_TR_AUTO]     1
+[incr_read_byte_seq]     4
+[incr_read_write_read_seq]     2
+[incr_write_byte_seq]     2
+
+$finish called from file "/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time               595000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 595000 ps
+CPU Time:      0.260 seconds;       Data structure size:   0.7Mb
+Thu Nov 20 14:44:40 2025

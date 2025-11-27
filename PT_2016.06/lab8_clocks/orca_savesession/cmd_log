@@ -1,0 +1,25 @@
+source /tools/synopsys/pts/L-2016.06-SP2/admin/setup/.synopsys_pt.setup
+source /DATA/home/edu035/PT_2016.06/lab8_clocks/.synopsys_pt.setup
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# PrimeTime STA run script for ORCA
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+########################
+# Setup
+set search_path {. ../ref/libs ../ref/scripts ../ref/design_data}
+lappend link_path sc_max.db io_max.db mem_max.db special.db
+source ./scripts/orca_pt_variables.tcl
+########################
+# READ and LINK
+read_verilog orca_routed.v.gz
+link_design -keep ORCA
+read_parasitics ORCA.SPEF.gz
+########################
+# Apply constraints and check
+source orca_pt_constraints.tcl
+set timing_remove_clock_reconvergence_pessimism true
+update_timing
+########################
+# Generate initial reports
+########################
+# Save the session
+file delete -force orca_savesession

@@ -1,0 +1,2 @@
+  CREATE_STREAM @0 {NAME:lk_master_write_word_seq T:Transactions SCOPE:uvm_test_top.env.master_agent.sequencer STREAM:903}
+  CREATE_STREAM @0 {NAME:lk_slave_sequence T:Transactions SCOPE:uvm_test_top.env.slave_agent.sequencer STREAM:906}

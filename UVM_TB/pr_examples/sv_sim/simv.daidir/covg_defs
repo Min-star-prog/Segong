@@ -1,0 +1,109 @@
+global coverage_group 0 0 $unit::fcoverage::tr_cg __coverage_fcoverage.tr_cg unused_fcoverage_tr_cg_loop_label $unit 0 1 0 1 $unit::../dut/data_fifo.sv::../sv_tb/din_interface.sv...@2648368244 0  ( 0 
+)
+ 1 1
+ 0 65 /DATA/home/edu035/UVM_TB/pr_examples/sv_sim/../sv_tb/fcoverage.sv
+ 8 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+0
+0
+0
+64
+0
+ 0
+
+3
+0
+1
+0
+ 7 op_cvpt 9 0 0 0 0 0 0 51 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn 51 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 4 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 3 AND 10 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 OR 11 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 NOR 12 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 XOR 13 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_3 0 0 0 0 0 0 0
+ 0
+
+ 11 a_data_cvpt 15 0 0 0 0 0 0 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_4 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_4 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 8 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_5 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 11 b_data_cvpt 16 0 0 0 0 0 0 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_6 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_6 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 8 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 53 fcoverage::_vcs_unit__2648368244_fcoverage_tr_cg_fn_5 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 8 tr_cg_cc 0 17 0 0 -1 0 0 0 0 3 0 1 2 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group

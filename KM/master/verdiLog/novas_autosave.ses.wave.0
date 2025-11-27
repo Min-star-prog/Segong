@@ -1,0 +1,78 @@
+Magic 271485
+Revision Verdi_V-2023.12-SP2-8
+
+; Window Layout <x> <y> <width> <height> <signalwidth> <valuewidth>
+viewPort 0 25 1920 412 155 65
+
+; File list:
+; openDirFile [-d delimiter] [-s time_offset] [-rf auto_bus_rule_file] path_name file_name
+openDirFile -d / "" "/DATA/home/edu035/LM/lk/lk_project/master/test.fsdb"
+
+; file time scale:
+; fileTimeScale ### s|ms|us|ns|ps
+
+; signal spacing:
+signalSpacing 5
+
+; windowTimeUnit is used for zoom, cursor & marker
+; waveform viewport range
+zoom 0.000000 388.850000
+cursor 0.000000
+marker 0.000000
+
+; user define markers
+; userMarker time_pos marker_name color linestyle
+; visible top row signal index
+top 0
+; marker line index
+markerPos 10
+
+; event list
+; addEvent event_name event_expression
+; curEvent event_name
+
+
+
+COMPLEX_EVENT_BEGIN
+
+
+COMPLEX_EVENT_END
+
+
+
+; toolbar current search type
+; curSTATUS search_type
+curSTATUS ByChange
+
+
+addGroup "G1"
+activeDirFile "" "/DATA/home/edu035/LM/lk/lk_project/master/test.fsdb"
+addSignal -h 15 -UNSIGNED -HEX /lk_tb_top/vif/lk_addr[15:0]
+addSignal -h 15 -holdScope lk_bip
+addSignal -h 15 -holdScope lk_clock
+addSignal -h 15 -UNSIGNED -HEX -holdScope lk_data[7:0]
+addSignal -h 15 -holdScope lk_error
+addSignal -h 15 -holdScope lk_read
+addSignal -h 15 -holdScope lk_reset
+addSignal -h 15 -UNSIGNED -HEX -holdScope lk_size[1:0]
+addSignal -h 15 -holdScope lk_wait
+addSignal -h 15 -holdScope lk_write
+addGroup "G2"
+
+; getSignalForm Scope Hierarchy Status
+; active file of getSignalForm
+activeDirFile "" "/DATA/home/edu035/LM/lk/lk_project/master/test.fsdb"
+
+GETSIGNALFORM_SCOPE_HIERARCHY_BEGIN
+getSignalForm close
+
+"/lk_tb_top"
+
+SCOPE_LIST_BEGIN
+"/lk_tb_top"
+"/lk_tb_top/vif"
+SCOPE_LIST_END
+
+GETSIGNALFORM_SCOPE_HIERARCHY_END
+
+

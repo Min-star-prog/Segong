@@ -1,0 +1,532 @@
+global coverage_group 0 0 router_stimulus_pkg::ral_reg_HOST_ID::cg_bits __coverage_ral_reg_HOST_ID.cg_bits unused_ral_reg_HOST_ID_cg_bits_loop_label router_stimulus_pkg 0 1 0 0 0  ( 0 
+)
+ 1 1
+ 0 72 /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab6/ral_host_regmodel.sv
+ 13 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_15
+ 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_14
+0
+0
+0
+64
+0
+ 0
+
+2
+0
+0
+0
+ 6 REV_ID 16 0 0 0 0 0 0 63 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn 63 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn 0 0 0 0 0 0 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 9 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_12
+ 0
+ 0
+ 0
+ 0
+ 24 1 1 0 1 1 1 13 bit_0_wr_as_0 17 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_wr_as_1 18 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_0_rd 19 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_0 20 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_4 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_1 21 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_5 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_1_rd 22 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_0 23 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_6 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_1 24 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_7 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_2_rd 25 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_0 26 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_8 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_1 27 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_3_rd 28 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_0 29 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_1 30 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_4_rd 31 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_0 32 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_1 33 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_5_rd 34 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_0 35 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_1 36 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_6_rd 37 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_0 38 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_10 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_1 39 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_11 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_7_rd 40 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+
+ 7 CHIP_ID 43 0 0 0 0 0 0 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_13 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_13 0 0 0 0 0 0 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 9 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_12
+ 0
+ 0
+ 0
+ 0
+ 24 1 1 0 1 1 1 13 bit_0_wr_as_0 44 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_wr_as_1 45 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_0_rd 46 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_0 47 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_4 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_1 48 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_5 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_1_rd 49 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_0 50 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_6 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_1 51 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_7 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_2_rd 52 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_0 53 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_8 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_1 54 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_3_rd 55 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_0 56 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_1 57 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_4_rd 58 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_0 59 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_1 60 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_5_rd 61 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_0 62 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_1 63 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_6_rd 64 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_0 65 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_10 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_1 66 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_11 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 8 bit_7_rd 67 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_HOST_ID::router_stimulus_pkg_ral_reg_HOST_ID_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+
+end_coverage_group
+global coverage_group 0 0 router_stimulus_pkg::ral_reg_LOCK::cg_bits __coverage_ral_reg_LOCK.cg_bits unused_ral_reg_LOCK_cg_bits_loop_label router_stimulus_pkg 0 1 0 0 0  ( 0 
+)
+ 0 113 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_43
+ 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_42
+0
+0
+0
+64
+0
+ 0
+
+1
+0
+0
+0
+ 4 LOCK 116 0 0 0 0 0 0 57 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn 57 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn 0 0 0 0 0 0 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 17 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_41
+ 0
+ 0
+ 0
+ 0
+ 64 1 1 0 1 1 1 13 bit_0_wr_as_0 117 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_wr_as_1 118 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_rd_as_0 119 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_rd_as_1 120 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_4 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_0 121 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_5 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_1 122 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_6 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_rd_as_0 123 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_7 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_rd_as_1 124 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_8 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_0 125 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_1 126 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_rd_as_0 127 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_rd_as_1 128 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_0 129 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_1 130 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_rd_as_0 131 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 59 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_rd_as_1 132 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_10 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_0 133 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_11 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_1 134 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_12 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_rd_as_0 135 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_13 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_rd_as_1 136 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_14 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_0 137 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_15 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_1 138 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_16 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_rd_as_0 139 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_17 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_rd_as_1 140 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_18 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_0 141 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_19 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_1 142 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_rd_as_0 143 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_rd_as_1 144 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_0 145 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_1 146 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_rd_as_0 147 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_1f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_rd_as_1 148 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_20 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_wr_as_0 149 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_21 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_wr_as_1 150 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_22 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_rd_as_0 151 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_23 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_rd_as_1 152 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_24 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_wr_as_0 153 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_25 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_wr_as_1 154 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_26 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_rd_as_0 155 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_27 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_rd_as_1 156 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_28 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_wr_as_0 157 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_29 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_wr_as_1 158 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_rd_as_0 159 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_rd_as_1 160 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_wr_as_0 161 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_wr_as_1 162 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_rd_as_0 163 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_2f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_rd_as_1 164 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_30 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_wr_as_0 165 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_31 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_wr_as_1 166 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_32 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_rd_as_0 167 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_33 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_rd_as_1 168 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_34 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_wr_as_0 169 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_35 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_wr_as_1 170 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_36 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_rd_as_0 171 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_37 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_rd_as_1 172 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_38 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_wr_as_0 173 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_39 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_wr_as_1 174 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_rd_as_0 175 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_rd_as_1 176 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_wr_as_0 177 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_wr_as_1 178 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_rd_as_0 179 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_3f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_rd_as_1 180 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 60 ral_reg_LOCK::router_stimulus_pkg_ral_reg_LOCK_cg_bits_fn_40 0 0 0 0 0 0 0
+ 0
+
+end_coverage_group
+global coverage_group 0 0 router_stimulus_pkg::ral_reg_R_ARRAY::cg_bits __coverage_ral_reg_R_ARRAY.cg_bits unused_ral_reg_R_ARRAY_cg_bits_loop_label router_stimulus_pkg 0 1 0 0 0  ( 0 
+)
+ 0 224 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_43
+ 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_42
+0
+0
+0
+64
+0
+ 0
+
+1
+0
+0
+0
+ 5 H_REG 227 0 0 0 0 0 0 63 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn 63 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn 0 0 0 0 0 0 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 17 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_41
+ 0
+ 0
+ 0
+ 0
+ 64 1 1 0 1 1 1 13 bit_0_wr_as_0 228 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_wr_as_1 229 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_rd_as_0 230 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_0_rd_as_1 231 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_4 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_0 232 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_5 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_wr_as_1 233 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_6 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_rd_as_0 234 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_7 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_1_rd_as_1 235 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_8 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_0 236 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_wr_as_1 237 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_rd_as_0 238 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_2_rd_as_1 239 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_0 240 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_wr_as_1 241 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_rd_as_0 242 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 65 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_3_rd_as_1 243 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_10 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_0 244 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_11 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_wr_as_1 245 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_12 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_rd_as_0 246 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_13 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_4_rd_as_1 247 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_14 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_0 248 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_15 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_wr_as_1 249 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_16 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_rd_as_0 250 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_17 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_5_rd_as_1 251 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_18 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_0 252 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_19 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_wr_as_1 253 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_rd_as_0 254 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_6_rd_as_1 255 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_0 256 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_wr_as_1 257 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_rd_as_0 258 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_1f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_7_rd_as_1 259 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_20 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_wr_as_0 260 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_21 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_wr_as_1 261 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_22 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_rd_as_0 262 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_23 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_8_rd_as_1 263 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_24 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_wr_as_0 264 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_25 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_wr_as_1 265 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_26 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_rd_as_0 266 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_27 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 13 bit_9_rd_as_1 267 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_28 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_wr_as_0 268 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_29 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_wr_as_1 269 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_rd_as_0 270 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_10_rd_as_1 271 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_wr_as_0 272 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_wr_as_1 273 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_rd_as_0 274 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_2f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_11_rd_as_1 275 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_30 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_wr_as_0 276 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_31 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_wr_as_1 277 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_32 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_rd_as_0 278 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_33 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_12_rd_as_1 279 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_34 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_wr_as_0 280 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_35 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_wr_as_1 281 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_36 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_rd_as_0 282 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_37 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_13_rd_as_1 283 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_38 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_wr_as_0 284 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_39 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_wr_as_1 285 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3a 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_rd_as_0 286 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_14_rd_as_1 287 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_wr_as_0 288 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_wr_as_1 289 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3e 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_rd_as_0 290 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_3f 0 0 0 0 0 0 0
+ 0
+ 1 1 0 1 1 1 14 bit_15_rd_as_1 291 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 66 ral_reg_R_ARRAY::router_stimulus_pkg_ral_reg_R_ARRAY_cg_bits_fn_40 0 0 0 0 0 0 0
+ 0
+
+end_coverage_group

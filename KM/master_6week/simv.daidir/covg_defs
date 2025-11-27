@@ -1,0 +1,238 @@
+global coverage_group 0 0 $unit::lk_coverage::trans_cg __coverage_lk_coverage.trans_cg unused_lk_coverage_trans_cg_loop_label $unit 0 1 0 1 $unit::/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/macros/snps_macros.svp::/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/macros/uvm_callback_defines.svh...@2597621661 0  ( 0 
+)
+ 1 1
+ 0 48 /DATA/home/edu035/KM/master_6week/lk_coverage.sv
+ 101 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 132 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_11
+0
+0
+0
+64
+0
+ 0
+
+4
+0
+2
+0
+ 7 cp_addr 106 0 0 0 0 0 0 129 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn 129 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 16 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 8 addr_low 107 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_0 0 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_1 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 8 addr_mid 108 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_2 0 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_3 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 9 addr_high 109 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_4 0 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_5 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 6 others 110 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 8 0 0 0 0 0 0 0 0 0
+
+ 13 cp_addr_align 114 0 0 0 0 0 0 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_6 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_6 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 2 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 12 word_aligned 115 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_7 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 12 half_aligned 116 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_8 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 12 byte_aligned 117 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 2 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_9 0 0 0 0 0 0 0
+ 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_a 0 0 0 0 0 0 0
+ 0
+
+ 7 cp_size 121 0 0 0 0 0 0 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_b 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_b 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 1 32 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 1 0 1 1 5 sizes 122 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 4 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_c 0 0 0 0 0 0 0
+ 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_d 0 0 0 0 0 0 0
+ 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_e 0 0 0 0 0 0 0
+ 1 1 131 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_f 0 0 0 0 0 0 0
+ 0
+ 1 3 0 0 1 1 12 illegal_size 123 0 0 3 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 8 0 0 0 0 0 0 0 0 0
+
+ 6 cp_dir 127 0 0 0 0 0 0 132 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_10 132 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_trans_cg_fn_10 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 7 32 1 40 vcs_paramclassrepository::lk_direction_e 1 1 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 14 cross_dir_size 0 130 0 0 -1 0 0 0 0 2 3 2 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 14 cross_dir_addr 0 133 0 0 -1 0 0 0 0 2 3 0 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group
+global coverage_group 0 0 $unit::lk_coverage::data_beat_cg __coverage_lk_coverage.data_beat_cg unused_lk_coverage_data_beat_cg_loop_label $unit 0 1 0 1 $unit::/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/macros/snps_macros.svp::/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/macros/uvm_callback_defines.svh...@2597621661 0  ( 0 
+)
+ 0 138 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 135 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn_4
+0
+0
+0
+64
+0
+ 0
+
+2
+0
+1
+0
+ 7 cp_data 142 0 0 0 0 0 0 133 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn 133 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 8 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 135 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn_2 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 5 zeros 145 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 135 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 ones 146 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 135 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 6 others 150 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 8 0 0 0 0 0 0 0 0 0
+
+ 11 cp_data_dir 154 0 0 0 0 0 0 135 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn_3 135 _vcs_unit__2597621661_lk_coverage_11_0::_vcs_unit__2597621661_lk_coverage_11_0__vcs_unit__2597621661_lk_coverage_11_0_data_beat_cg_fn_3 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 7 32 1 40 vcs_paramclassrepository::lk_direction_e 1 1 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 14 cross_data_dir 0 157 0 0 -1 0 0 0 0 2 0 1 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group

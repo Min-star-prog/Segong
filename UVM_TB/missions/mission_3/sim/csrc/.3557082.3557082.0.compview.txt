@@ -1,0 +1,5 @@
+{"vcs1":{"timestamp_begin":1758654631.464685369, "rt":0.08, "ut":0.04, "st":0.01}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1758654631.235166070}
+{"VCS_COMP_START_TIME": 1758654631.235166070}
+{"VCS_COMP_END_TIME": 1758654631.569596676}
+{"VCS_USER_OPTIONS": "-full64 -kdb -debug_access+all -f filelist.f -l comp.log -o simv -sverilog -timescale=1ns/1ps"}

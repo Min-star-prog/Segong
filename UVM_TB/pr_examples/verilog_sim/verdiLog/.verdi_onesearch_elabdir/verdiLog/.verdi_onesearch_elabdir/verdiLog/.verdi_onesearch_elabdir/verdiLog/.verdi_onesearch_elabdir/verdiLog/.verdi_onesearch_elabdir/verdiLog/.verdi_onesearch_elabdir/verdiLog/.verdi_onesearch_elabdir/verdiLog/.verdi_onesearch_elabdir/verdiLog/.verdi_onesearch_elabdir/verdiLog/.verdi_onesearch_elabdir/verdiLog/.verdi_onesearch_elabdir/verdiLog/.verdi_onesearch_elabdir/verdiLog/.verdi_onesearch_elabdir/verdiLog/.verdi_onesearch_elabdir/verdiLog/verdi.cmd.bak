@@ -1,0 +1,13 @@
+verdiSetActWin -dock widgetDock_<Message>
+debImport "simv"
+verdiSetActWin -dock widgetDock_MTB_SOURCE_TAB_1
+verdiWindowResize -win $_Verdi_1 "510" "190" "900" "700"
+nsMsgSelect -range {0-0}
+verdiSetActWin -dock widgetDock_<Message>
+nsMsgSelect -range {0 0-0}
+nsMsgSelect -range {0-0}
+nsMsgAction -tab cmpl -index {0}
+nsMsgSelect -range {0-0}
+verdiSetActWin -win $_nText_2
+srcCloseWindow -win $_nTrace2
+debExit

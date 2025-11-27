@@ -1,0 +1,840 @@
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_ff_1p32v_0c.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_ss_1p08v_125c.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_ff_1p32v_m40c.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_tt_1p2v_25c.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slbc1.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slbc.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sllt2.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sltc1.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sltc.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slwc2.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slbc2.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sllt1.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sllt.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sltc2.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slwc1.db'
+Loading db file '/DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slwc.db'
+
+#BEGIN_XCHECK_LIBRARY
+
+Logic Library:    scx2_tsmc_cl013g_ff_1p32v_0c 
+                  scx2_tsmc_cl013g_ss_1p08v_125c 
+                  scx2_tsmc_cl013g_ff_1p32v_m40c 
+                  scx2_tsmc_cl013g_tt_1p2v_25c 
+                  tph013nv3_slbc1 
+                  tph013nv3_slbc 
+                  tph013nv3_sllt2 
+                  tph013nv3_sltc1 
+                  tph013nv3_sltc 
+                  tph013nv3_slwc2 
+                  tph013nv3_slbc2 
+                  tph013nv3_sllt1 
+                  tph013nv3_sllt 
+                  tph013nv3_sltc2 
+                  tph013nv3_slwc1 
+                  tph013nv3_slwc 
+Physical Library: /DATA/home/edu035/tsmc_vcs_lab/lib/stdcell/milkyway/tsmc13gfsg 
+check_library options: 	
+Version: 				V-2023.12-SP5-5
+Check date and time:	Wed Sep  3 10:38:51 2025
+
+          List of logic library and file names
+------------------------------------------------------------------------------
+Logic library name           Logic library file name
+------------------------------------------------------------------------------
+scx2_tsmc_cl013g_ff_1p32v_0c /DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_ff_1p32v_0c.db
+scx2_tsmc_cl013g_ss_1p08v_125c /DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_ss_1p08v_125c.db
+scx2_tsmc_cl013g_ff_1p32v_m40c /DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_ff_1p32v_m40c.db
+scx2_tsmc_cl013g_tt_1p2v_25c /DATA/home/edu035/tsmc_vcs_lab/lib/SG/db/scx2_tsmc_cl013g_tt_1p2v_25c.db
+tph013nv3_slbc1              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slbc1.db
+tph013nv3_slbc               /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slbc.db
+tph013nv3_sllt2              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sllt2.db
+tph013nv3_sltc1              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sltc1.db
+tph013nv3_sltc               /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sltc.db
+tph013nv3_slwc2              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slwc2.db
+tph013nv3_slbc2              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slbc2.db
+tph013nv3_sllt1              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sllt1.db
+tph013nv3_sllt               /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sllt.db
+tph013nv3_sltc2              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_sltc2.db
+tph013nv3_slwc1              /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slwc1.db
+tph013nv3_slwc               /DATA/home/edu035/tsmc_vcs_lab/lib/dbs_nwell/db/tph013nv3_slwc.db
+------------------------------------------------------------------------------
+
+#BEGIN_XCHECK_LOGICCELLS
+
+Number of cells missing in logic library:	1 (out of 2828)
+
+Information: List of cells missing in logic library (LIBCHK-210)
+-------------------------------------------------------------------------
+Cell name                  Cell type             Physical library
+-------------------------------------------------------------------------
+ANTENNA                    Unknown               tsmc13gfsg
+-------------------------------------------------------------------------
+
+Information: List of physical only cells (LIBCHK-119)
+-------------------------------------------------------------------------
+Cell name                  Cell type             Physical library
+-------------------------------------------------------------------------
+FILL1                      Filler                tsmc13gfsg
+FILL16                     Filler                tsmc13gfsg
+FILL2                      Filler                tsmc13gfsg
+FILL32                     Filler                tsmc13gfsg
+FILL4                      Filler                tsmc13gfsg
+FILL64                     Filler                tsmc13gfsg
+FILL8                      Filler                tsmc13gfsg
+-------------------------------------------------------------------------
+
+#END_XCHECK_LOGICCELLS
+
+#BEGIN_XCHECK_PHYSICALCELLS
+
+Number of cells missing in physical library:	720 (out of 535)
+
+Warning: List of cells missing in physical library (LIBCHK-211)
+-------------------------------------------------------------------------
+Cell name                  Cell type             Logic library
+-------------------------------------------------------------------------
+PCLAMP1ANA                 pad_cell              tph013nv3_slbc1
+PCLAMP2ANA                 pad_cell              tph013nv3_slbc1
+PCLAMPA                    pad_cell              tph013nv3_slbc1
+PCLAMPAC                   pad_cell              tph013nv3_slbc1
+PDB3A                      pad_cell              tph013nv3_slbc1
+PDB3AC                     pad_cell              tph013nv3_slbc1
+PDDW0204CDG                pad_cell              tph013nv3_slbc1
+PDDW0204SCDG               pad_cell              tph013nv3_slbc1
+PDDW0408CDG                pad_cell              tph013nv3_slbc1
+PDDW0408SCDG               pad_cell              tph013nv3_slbc1
+PDDW0812CDG                pad_cell              tph013nv3_slbc1
+PDDW0812SCDG               pad_cell              tph013nv3_slbc1
+PDDW1216CDG                pad_cell              tph013nv3_slbc1
+PDDW1216SCDG               pad_cell              tph013nv3_slbc1
+PDUW0204CDG                pad_cell              tph013nv3_slbc1
+PDUW0204SCDG               pad_cell              tph013nv3_slbc1
+PDUW0408CDG                pad_cell              tph013nv3_slbc1
+PDUW0408SCDG               pad_cell              tph013nv3_slbc1
+PDUW0812CDG                pad_cell              tph013nv3_slbc1
+PDUW0812SCDG               pad_cell              tph013nv3_slbc1
+PDUW1216CDG                pad_cell              tph013nv3_slbc1
+PDUW1216SCDG               pad_cell              tph013nv3_slbc1
+PENDCAP                    non pad_cell          tph013nv3_slbc1
+PENDCAPA                   non pad_cell          tph013nv3_slbc1
+PRCUT                      non pad_cell          tph013nv3_slbc1
+PRCUTA                     non pad_cell          tph013nv3_slbc1
+PRDW0204CDG                pad_cell              tph013nv3_slbc1
+PRDW0204SCDG               pad_cell              tph013nv3_slbc1
+PRDW0408CDG                pad_cell              tph013nv3_slbc1
+PRDW0408SCDG               pad_cell              tph013nv3_slbc1
+PRDW0812CDG                pad_cell              tph013nv3_slbc1
+PRDW0812SCDG               pad_cell              tph013nv3_slbc1
+PRDW1216CDG                pad_cell              tph013nv3_slbc1
+PRDW1216SCDG               pad_cell              tph013nv3_slbc1
+PRUW0204CDG                pad_cell              tph013nv3_slbc1
+PRUW0204SCDG               pad_cell              tph013nv3_slbc1
+PRUW0408CDG                pad_cell              tph013nv3_slbc1
+PRUW0408SCDG               pad_cell              tph013nv3_slbc1
+PRUW0812CDG                pad_cell              tph013nv3_slbc1
+PRUW0812SCDG               pad_cell              tph013nv3_slbc1
+PRUW1216CDG                pad_cell              tph013nv3_slbc1
+PRUW1216SCDG               pad_cell              tph013nv3_slbc1
+PVDD1ANA                   pad_cell              tph013nv3_slbc1
+PVDD1CDG                   pad_cell              tph013nv3_slbc1
+PVDD2ANA                   pad_cell              tph013nv3_slbc1
+PVDD2CDG                   pad_cell              tph013nv3_slbc1
+PVDD2POC                   pad_cell              tph013nv3_slbc1
+PVDD3A                     pad_cell              tph013nv3_slbc1
+PVDD3AC                    pad_cell              tph013nv3_slbc1
+PVSS1ANA                   pad_cell              tph013nv3_slbc1
+PVSS1CDG                   pad_cell              tph013nv3_slbc1
+PVSS2A                     pad_cell              tph013nv3_slbc1
+PVSS2AC                    pad_cell              tph013nv3_slbc1
+PVSS2ANA                   pad_cell              tph013nv3_slbc1
+PVSS2CDG                   pad_cell              tph013nv3_slbc1
+PVSS3A                     pad_cell              tph013nv3_slbc1
+PVSS3AC                    pad_cell              tph013nv3_slbc1
+PVSS3CDG                   pad_cell              tph013nv3_slbc1
+PXOE1CDG                   pad_cell              tph013nv3_slbc1
+PXOE2CDG                   pad_cell              tph013nv3_slbc1
+PCLAMP1ANA                 pad_cell              tph013nv3_slbc
+PCLAMP2ANA                 pad_cell              tph013nv3_slbc
+PCLAMPA                    pad_cell              tph013nv3_slbc
+PCLAMPAC                   pad_cell              tph013nv3_slbc
+PDB3A                      pad_cell              tph013nv3_slbc
+PDB3AC                     pad_cell              tph013nv3_slbc
+PDDW0204CDG                pad_cell              tph013nv3_slbc
+PDDW0204SCDG               pad_cell              tph013nv3_slbc
+PDDW0408CDG                pad_cell              tph013nv3_slbc
+PDDW0408SCDG               pad_cell              tph013nv3_slbc
+PDDW0812CDG                pad_cell              tph013nv3_slbc
+PDDW0812SCDG               pad_cell              tph013nv3_slbc
+PDDW1216CDG                pad_cell              tph013nv3_slbc
+PDDW1216SCDG               pad_cell              tph013nv3_slbc
+PDUW0204CDG                pad_cell              tph013nv3_slbc
+PDUW0204SCDG               pad_cell              tph013nv3_slbc
+PDUW0408CDG                pad_cell              tph013nv3_slbc
+PDUW0408SCDG               pad_cell              tph013nv3_slbc
+PDUW0812CDG                pad_cell              tph013nv3_slbc
+PDUW0812SCDG               pad_cell              tph013nv3_slbc
+PDUW1216CDG                pad_cell              tph013nv3_slbc
+PDUW1216SCDG               pad_cell              tph013nv3_slbc
+PENDCAP                    non pad_cell          tph013nv3_slbc
+PENDCAPA                   non pad_cell          tph013nv3_slbc
+PRCUT                      non pad_cell          tph013nv3_slbc
+PRCUTA                     non pad_cell          tph013nv3_slbc
+PRDW0204CDG                pad_cell              tph013nv3_slbc
+PRDW0204SCDG               pad_cell              tph013nv3_slbc
+PRDW0408CDG                pad_cell              tph013nv3_slbc
+PRDW0408SCDG               pad_cell              tph013nv3_slbc
+PRDW0812CDG                pad_cell              tph013nv3_slbc
+PRDW0812SCDG               pad_cell              tph013nv3_slbc
+PRDW1216CDG                pad_cell              tph013nv3_slbc
+PRDW1216SCDG               pad_cell              tph013nv3_slbc
+PRUW0204CDG                pad_cell              tph013nv3_slbc
+PRUW0204SCDG               pad_cell              tph013nv3_slbc
+PRUW0408CDG                pad_cell              tph013nv3_slbc
+PRUW0408SCDG               pad_cell              tph013nv3_slbc
+PRUW0812CDG                pad_cell              tph013nv3_slbc
+PRUW0812SCDG               pad_cell              tph013nv3_slbc
+PRUW1216CDG                pad_cell              tph013nv3_slbc
+PRUW1216SCDG               pad_cell              tph013nv3_slbc
+PVDD1ANA                   pad_cell              tph013nv3_slbc
+PVDD1CDG                   pad_cell              tph013nv3_slbc
+PVDD2ANA                   pad_cell              tph013nv3_slbc
+PVDD2CDG                   pad_cell              tph013nv3_slbc
+PVDD2POC                   pad_cell              tph013nv3_slbc
+PVDD3A                     pad_cell              tph013nv3_slbc
+PVDD3AC                    pad_cell              tph013nv3_slbc
+PVSS1ANA                   pad_cell              tph013nv3_slbc
+PVSS1CDG                   pad_cell              tph013nv3_slbc
+PVSS2A                     pad_cell              tph013nv3_slbc
+PVSS2AC                    pad_cell              tph013nv3_slbc
+PVSS2ANA                   pad_cell              tph013nv3_slbc
+PVSS2CDG                   pad_cell              tph013nv3_slbc
+PVSS3A                     pad_cell              tph013nv3_slbc
+PVSS3AC                    pad_cell              tph013nv3_slbc
+PVSS3CDG                   pad_cell              tph013nv3_slbc
+PXOE1CDG                   pad_cell              tph013nv3_slbc
+PXOE2CDG                   pad_cell              tph013nv3_slbc
+PCLAMP1ANA                 pad_cell              tph013nv3_sllt2
+PCLAMP2ANA                 pad_cell              tph013nv3_sllt2
+PCLAMPA                    pad_cell              tph013nv3_sllt2
+PCLAMPAC                   pad_cell              tph013nv3_sllt2
+PDB3A                      pad_cell              tph013nv3_sllt2
+PDB3AC                     pad_cell              tph013nv3_sllt2
+PDDW0204CDG                pad_cell              tph013nv3_sllt2
+PDDW0204SCDG               pad_cell              tph013nv3_sllt2
+PDDW0408CDG                pad_cell              tph013nv3_sllt2
+PDDW0408SCDG               pad_cell              tph013nv3_sllt2
+PDDW0812CDG                pad_cell              tph013nv3_sllt2
+PDDW0812SCDG               pad_cell              tph013nv3_sllt2
+PDDW1216CDG                pad_cell              tph013nv3_sllt2
+PDDW1216SCDG               pad_cell              tph013nv3_sllt2
+PDUW0204CDG                pad_cell              tph013nv3_sllt2
+PDUW0204SCDG               pad_cell              tph013nv3_sllt2
+PDUW0408CDG                pad_cell              tph013nv3_sllt2
+PDUW0408SCDG               pad_cell              tph013nv3_sllt2
+PDUW0812CDG                pad_cell              tph013nv3_sllt2
+PDUW0812SCDG               pad_cell              tph013nv3_sllt2
+PDUW1216CDG                pad_cell              tph013nv3_sllt2
+PDUW1216SCDG               pad_cell              tph013nv3_sllt2
+PENDCAP                    non pad_cell          tph013nv3_sllt2
+PENDCAPA                   non pad_cell          tph013nv3_sllt2
+PRCUT                      non pad_cell          tph013nv3_sllt2
+PRCUTA                     non pad_cell          tph013nv3_sllt2
+PRDW0204CDG                pad_cell              tph013nv3_sllt2
+PRDW0204SCDG               pad_cell              tph013nv3_sllt2
+PRDW0408CDG                pad_cell              tph013nv3_sllt2
+PRDW0408SCDG               pad_cell              tph013nv3_sllt2
+PRDW0812CDG                pad_cell              tph013nv3_sllt2
+PRDW0812SCDG               pad_cell              tph013nv3_sllt2
+PRDW1216CDG                pad_cell              tph013nv3_sllt2
+PRDW1216SCDG               pad_cell              tph013nv3_sllt2
+PRUW0204CDG                pad_cell              tph013nv3_sllt2
+PRUW0204SCDG               pad_cell              tph013nv3_sllt2
+PRUW0408CDG                pad_cell              tph013nv3_sllt2
+PRUW0408SCDG               pad_cell              tph013nv3_sllt2
+PRUW0812CDG                pad_cell              tph013nv3_sllt2
+PRUW0812SCDG               pad_cell              tph013nv3_sllt2
+PRUW1216CDG                pad_cell              tph013nv3_sllt2
+PRUW1216SCDG               pad_cell              tph013nv3_sllt2
+PVDD1ANA                   pad_cell              tph013nv3_sllt2
+PVDD1CDG                   pad_cell              tph013nv3_sllt2
+PVDD2ANA                   pad_cell              tph013nv3_sllt2
+PVDD2CDG                   pad_cell              tph013nv3_sllt2
+PVDD2POC                   pad_cell              tph013nv3_sllt2
+PVDD3A                     pad_cell              tph013nv3_sllt2
+PVDD3AC                    pad_cell              tph013nv3_sllt2
+PVSS1ANA                   pad_cell              tph013nv3_sllt2
+PVSS1CDG                   pad_cell              tph013nv3_sllt2
+PVSS2A                     pad_cell              tph013nv3_sllt2
+PVSS2AC                    pad_cell              tph013nv3_sllt2
+PVSS2ANA                   pad_cell              tph013nv3_sllt2
+PVSS2CDG                   pad_cell              tph013nv3_sllt2
+PVSS3A                     pad_cell              tph013nv3_sllt2
+PVSS3AC                    pad_cell              tph013nv3_sllt2
+PVSS3CDG                   pad_cell              tph013nv3_sllt2
+PXOE1CDG                   pad_cell              tph013nv3_sllt2
+PXOE2CDG                   pad_cell              tph013nv3_sllt2
+PCLAMP1ANA                 pad_cell              tph013nv3_sltc1
+PCLAMP2ANA                 pad_cell              tph013nv3_sltc1
+PCLAMPA                    pad_cell              tph013nv3_sltc1
+PCLAMPAC                   pad_cell              tph013nv3_sltc1
+PDB3A                      pad_cell              tph013nv3_sltc1
+PDB3AC                     pad_cell              tph013nv3_sltc1
+PDDW0204CDG                pad_cell              tph013nv3_sltc1
+PDDW0204SCDG               pad_cell              tph013nv3_sltc1
+PDDW0408CDG                pad_cell              tph013nv3_sltc1
+PDDW0408SCDG               pad_cell              tph013nv3_sltc1
+PDDW0812CDG                pad_cell              tph013nv3_sltc1
+PDDW0812SCDG               pad_cell              tph013nv3_sltc1
+PDDW1216CDG                pad_cell              tph013nv3_sltc1
+PDDW1216SCDG               pad_cell              tph013nv3_sltc1
+PDUW0204CDG                pad_cell              tph013nv3_sltc1
+PDUW0204SCDG               pad_cell              tph013nv3_sltc1
+PDUW0408CDG                pad_cell              tph013nv3_sltc1
+PDUW0408SCDG               pad_cell              tph013nv3_sltc1
+PDUW0812CDG                pad_cell              tph013nv3_sltc1
+PDUW0812SCDG               pad_cell              tph013nv3_sltc1
+PDUW1216CDG                pad_cell              tph013nv3_sltc1
+PDUW1216SCDG               pad_cell              tph013nv3_sltc1
+PENDCAP                    non pad_cell          tph013nv3_sltc1
+PENDCAPA                   non pad_cell          tph013nv3_sltc1
+PRCUT                      non pad_cell          tph013nv3_sltc1
+PRCUTA                     non pad_cell          tph013nv3_sltc1
+PRDW0204CDG                pad_cell              tph013nv3_sltc1
+PRDW0204SCDG               pad_cell              tph013nv3_sltc1
+PRDW0408CDG                pad_cell              tph013nv3_sltc1
+PRDW0408SCDG               pad_cell              tph013nv3_sltc1
+PRDW0812CDG                pad_cell              tph013nv3_sltc1
+PRDW0812SCDG               pad_cell              tph013nv3_sltc1
+PRDW1216CDG                pad_cell              tph013nv3_sltc1
+PRDW1216SCDG               pad_cell              tph013nv3_sltc1
+PRUW0204CDG                pad_cell              tph013nv3_sltc1
+PRUW0204SCDG               pad_cell              tph013nv3_sltc1
+PRUW0408CDG                pad_cell              tph013nv3_sltc1
+PRUW0408SCDG               pad_cell              tph013nv3_sltc1
+PRUW0812CDG                pad_cell              tph013nv3_sltc1
+PRUW0812SCDG               pad_cell              tph013nv3_sltc1
+PRUW1216CDG                pad_cell              tph013nv3_sltc1
+PRUW1216SCDG               pad_cell              tph013nv3_sltc1
+PVDD1ANA                   pad_cell              tph013nv3_sltc1
+PVDD1CDG                   pad_cell              tph013nv3_sltc1
+PVDD2ANA                   pad_cell              tph013nv3_sltc1
+PVDD2CDG                   pad_cell              tph013nv3_sltc1
+PVDD2POC                   pad_cell              tph013nv3_sltc1
+PVDD3A                     pad_cell              tph013nv3_sltc1
+PVDD3AC                    pad_cell              tph013nv3_sltc1
+PVSS1ANA                   pad_cell              tph013nv3_sltc1
+PVSS1CDG                   pad_cell              tph013nv3_sltc1
+PVSS2A                     pad_cell              tph013nv3_sltc1
+PVSS2AC                    pad_cell              tph013nv3_sltc1
+PVSS2ANA                   pad_cell              tph013nv3_sltc1
+PVSS2CDG                   pad_cell              tph013nv3_sltc1
+PVSS3A                     pad_cell              tph013nv3_sltc1
+PVSS3AC                    pad_cell              tph013nv3_sltc1
+PVSS3CDG                   pad_cell              tph013nv3_sltc1
+PXOE1CDG                   pad_cell              tph013nv3_sltc1
+PXOE2CDG                   pad_cell              tph013nv3_sltc1
+PCLAMP1ANA                 pad_cell              tph013nv3_sltc
+PCLAMP2ANA                 pad_cell              tph013nv3_sltc
+PCLAMPA                    pad_cell              tph013nv3_sltc
+PCLAMPAC                   pad_cell              tph013nv3_sltc
+PDB3A                      pad_cell              tph013nv3_sltc
+PDB3AC                     pad_cell              tph013nv3_sltc
+PDDW0204CDG                pad_cell              tph013nv3_sltc
+PDDW0204SCDG               pad_cell              tph013nv3_sltc
+PDDW0408CDG                pad_cell              tph013nv3_sltc
+PDDW0408SCDG               pad_cell              tph013nv3_sltc
+PDDW0812CDG                pad_cell              tph013nv3_sltc
+PDDW0812SCDG               pad_cell              tph013nv3_sltc
+PDDW1216CDG                pad_cell              tph013nv3_sltc
+PDDW1216SCDG               pad_cell              tph013nv3_sltc
+PDUW0204CDG                pad_cell              tph013nv3_sltc
+PDUW0204SCDG               pad_cell              tph013nv3_sltc
+PDUW0408CDG                pad_cell              tph013nv3_sltc
+PDUW0408SCDG               pad_cell              tph013nv3_sltc
+PDUW0812CDG                pad_cell              tph013nv3_sltc
+PDUW0812SCDG               pad_cell              tph013nv3_sltc
+PDUW1216CDG                pad_cell              tph013nv3_sltc
+PDUW1216SCDG               pad_cell              tph013nv3_sltc
+PENDCAP                    non pad_cell          tph013nv3_sltc
+PENDCAPA                   non pad_cell          tph013nv3_sltc
+PRCUT                      non pad_cell          tph013nv3_sltc
+PRCUTA                     non pad_cell          tph013nv3_sltc
+PRDW0204CDG                pad_cell              tph013nv3_sltc
+PRDW0204SCDG               pad_cell              tph013nv3_sltc
+PRDW0408CDG                pad_cell              tph013nv3_sltc
+PRDW0408SCDG               pad_cell              tph013nv3_sltc
+PRDW0812CDG                pad_cell              tph013nv3_sltc
+PRDW0812SCDG               pad_cell              tph013nv3_sltc
+PRDW1216CDG                pad_cell              tph013nv3_sltc
+PRDW1216SCDG               pad_cell              tph013nv3_sltc
+PRUW0204CDG                pad_cell              tph013nv3_sltc
+PRUW0204SCDG               pad_cell              tph013nv3_sltc
+PRUW0408CDG                pad_cell              tph013nv3_sltc
+PRUW0408SCDG               pad_cell              tph013nv3_sltc
+PRUW0812CDG                pad_cell              tph013nv3_sltc
+PRUW0812SCDG               pad_cell              tph013nv3_sltc
+PRUW1216CDG                pad_cell              tph013nv3_sltc
+PRUW1216SCDG               pad_cell              tph013nv3_sltc
+PVDD1ANA                   pad_cell              tph013nv3_sltc
+PVDD1CDG                   pad_cell              tph013nv3_sltc
+PVDD2ANA                   pad_cell              tph013nv3_sltc
+PVDD2CDG                   pad_cell              tph013nv3_sltc
+PVDD2POC                   pad_cell              tph013nv3_sltc
+PVDD3A                     pad_cell              tph013nv3_sltc
+PVDD3AC                    pad_cell              tph013nv3_sltc
+PVSS1ANA                   pad_cell              tph013nv3_sltc
+PVSS1CDG                   pad_cell              tph013nv3_sltc
+PVSS2A                     pad_cell              tph013nv3_sltc
+PVSS2AC                    pad_cell              tph013nv3_sltc
+PVSS2ANA                   pad_cell              tph013nv3_sltc
+PVSS2CDG                   pad_cell              tph013nv3_sltc
+PVSS3A                     pad_cell              tph013nv3_sltc
+PVSS3AC                    pad_cell              tph013nv3_sltc
+PVSS3CDG                   pad_cell              tph013nv3_sltc
+PXOE1CDG                   pad_cell              tph013nv3_sltc
+PXOE2CDG                   pad_cell              tph013nv3_sltc
+PCLAMP1ANA                 pad_cell              tph013nv3_slwc2
+PCLAMP2ANA                 pad_cell              tph013nv3_slwc2
+PCLAMPA                    pad_cell              tph013nv3_slwc2
+PCLAMPAC                   pad_cell              tph013nv3_slwc2
+PDB3A                      pad_cell              tph013nv3_slwc2
+PDB3AC                     pad_cell              tph013nv3_slwc2
+PDDW0204CDG                pad_cell              tph013nv3_slwc2
+PDDW0204SCDG               pad_cell              tph013nv3_slwc2
+PDDW0408CDG                pad_cell              tph013nv3_slwc2
+PDDW0408SCDG               pad_cell              tph013nv3_slwc2
+PDDW0812CDG                pad_cell              tph013nv3_slwc2
+PDDW0812SCDG               pad_cell              tph013nv3_slwc2
+PDDW1216CDG                pad_cell              tph013nv3_slwc2
+PDDW1216SCDG               pad_cell              tph013nv3_slwc2
+PDUW0204CDG                pad_cell              tph013nv3_slwc2
+PDUW0204SCDG               pad_cell              tph013nv3_slwc2
+PDUW0408CDG                pad_cell              tph013nv3_slwc2
+PDUW0408SCDG               pad_cell              tph013nv3_slwc2
+PDUW0812CDG                pad_cell              tph013nv3_slwc2
+PDUW0812SCDG               pad_cell              tph013nv3_slwc2
+PDUW1216CDG                pad_cell              tph013nv3_slwc2
+PDUW1216SCDG               pad_cell              tph013nv3_slwc2
+PENDCAP                    non pad_cell          tph013nv3_slwc2
+PENDCAPA                   non pad_cell          tph013nv3_slwc2
+PRCUT                      non pad_cell          tph013nv3_slwc2
+PRCUTA                     non pad_cell          tph013nv3_slwc2
+PRDW0204CDG                pad_cell              tph013nv3_slwc2
+PRDW0204SCDG               pad_cell              tph013nv3_slwc2
+PRDW0408CDG                pad_cell              tph013nv3_slwc2
+PRDW0408SCDG               pad_cell              tph013nv3_slwc2
+PRDW0812CDG                pad_cell              tph013nv3_slwc2
+PRDW0812SCDG               pad_cell              tph013nv3_slwc2
+PRDW1216CDG                pad_cell              tph013nv3_slwc2
+PRDW1216SCDG               pad_cell              tph013nv3_slwc2
+PRUW0204CDG                pad_cell              tph013nv3_slwc2
+PRUW0204SCDG               pad_cell              tph013nv3_slwc2
+PRUW0408CDG                pad_cell              tph013nv3_slwc2
+PRUW0408SCDG               pad_cell              tph013nv3_slwc2
+PRUW0812CDG                pad_cell              tph013nv3_slwc2
+PRUW0812SCDG               pad_cell              tph013nv3_slwc2
+PRUW1216CDG                pad_cell              tph013nv3_slwc2
+PRUW1216SCDG               pad_cell              tph013nv3_slwc2
+PVDD1ANA                   pad_cell              tph013nv3_slwc2
+PVDD1CDG                   pad_cell              tph013nv3_slwc2
+PVDD2ANA                   pad_cell              tph013nv3_slwc2
+PVDD2CDG                   pad_cell              tph013nv3_slwc2
+PVDD2POC                   pad_cell              tph013nv3_slwc2
+PVDD3A                     pad_cell              tph013nv3_slwc2
+PVDD3AC                    pad_cell              tph013nv3_slwc2
+PVSS1ANA                   pad_cell              tph013nv3_slwc2
+PVSS1CDG                   pad_cell              tph013nv3_slwc2
+PVSS2A                     pad_cell              tph013nv3_slwc2
+PVSS2AC                    pad_cell              tph013nv3_slwc2
+PVSS2ANA                   pad_cell              tph013nv3_slwc2
+PVSS2CDG                   pad_cell              tph013nv3_slwc2
+PVSS3A                     pad_cell              tph013nv3_slwc2
+PVSS3AC                    pad_cell              tph013nv3_slwc2
+PVSS3CDG                   pad_cell              tph013nv3_slwc2
+PXOE1CDG                   pad_cell              tph013nv3_slwc2
+PXOE2CDG                   pad_cell              tph013nv3_slwc2
+PCLAMP1ANA                 pad_cell              tph013nv3_slbc2
+PCLAMP2ANA                 pad_cell              tph013nv3_slbc2
+PCLAMPA                    pad_cell              tph013nv3_slbc2
+PCLAMPAC                   pad_cell              tph013nv3_slbc2
+PDB3A                      pad_cell              tph013nv3_slbc2
+PDB3AC                     pad_cell              tph013nv3_slbc2
+PDDW0204CDG                pad_cell              tph013nv3_slbc2
+PDDW0204SCDG               pad_cell              tph013nv3_slbc2
+PDDW0408CDG                pad_cell              tph013nv3_slbc2
+PDDW0408SCDG               pad_cell              tph013nv3_slbc2
+PDDW0812CDG                pad_cell              tph013nv3_slbc2
+PDDW0812SCDG               pad_cell              tph013nv3_slbc2
+PDDW1216CDG                pad_cell              tph013nv3_slbc2
+PDDW1216SCDG               pad_cell              tph013nv3_slbc2
+PDUW0204CDG                pad_cell              tph013nv3_slbc2
+PDUW0204SCDG               pad_cell              tph013nv3_slbc2
+PDUW0408CDG                pad_cell              tph013nv3_slbc2
+PDUW0408SCDG               pad_cell              tph013nv3_slbc2
+PDUW0812CDG                pad_cell              tph013nv3_slbc2
+PDUW0812SCDG               pad_cell              tph013nv3_slbc2
+PDUW1216CDG                pad_cell              tph013nv3_slbc2
+PDUW1216SCDG               pad_cell              tph013nv3_slbc2
+PENDCAP                    non pad_cell          tph013nv3_slbc2
+PENDCAPA                   non pad_cell          tph013nv3_slbc2
+PRCUT                      non pad_cell          tph013nv3_slbc2
+PRCUTA                     non pad_cell          tph013nv3_slbc2
+PRDW0204CDG                pad_cell              tph013nv3_slbc2
+PRDW0204SCDG               pad_cell              tph013nv3_slbc2
+PRDW0408CDG                pad_cell              tph013nv3_slbc2
+PRDW0408SCDG               pad_cell              tph013nv3_slbc2
+PRDW0812CDG                pad_cell              tph013nv3_slbc2
+PRDW0812SCDG               pad_cell              tph013nv3_slbc2
+PRDW1216CDG                pad_cell              tph013nv3_slbc2
+PRDW1216SCDG               pad_cell              tph013nv3_slbc2
+PRUW0204CDG                pad_cell              tph013nv3_slbc2
+PRUW0204SCDG               pad_cell              tph013nv3_slbc2
+PRUW0408CDG                pad_cell              tph013nv3_slbc2
+PRUW0408SCDG               pad_cell              tph013nv3_slbc2
+PRUW0812CDG                pad_cell              tph013nv3_slbc2
+PRUW0812SCDG               pad_cell              tph013nv3_slbc2
+PRUW1216CDG                pad_cell              tph013nv3_slbc2
+PRUW1216SCDG               pad_cell              tph013nv3_slbc2
+PVDD1ANA                   pad_cell              tph013nv3_slbc2
+PVDD1CDG                   pad_cell              tph013nv3_slbc2
+PVDD2ANA                   pad_cell              tph013nv3_slbc2
+PVDD2CDG                   pad_cell              tph013nv3_slbc2
+PVDD2POC                   pad_cell              tph013nv3_slbc2
+PVDD3A                     pad_cell              tph013nv3_slbc2
+PVDD3AC                    pad_cell              tph013nv3_slbc2
+PVSS1ANA                   pad_cell              tph013nv3_slbc2
+PVSS1CDG                   pad_cell              tph013nv3_slbc2
+PVSS2A                     pad_cell              tph013nv3_slbc2
+PVSS2AC                    pad_cell              tph013nv3_slbc2
+PVSS2ANA                   pad_cell              tph013nv3_slbc2
+PVSS2CDG                   pad_cell              tph013nv3_slbc2
+PVSS3A                     pad_cell              tph013nv3_slbc2
+PVSS3AC                    pad_cell              tph013nv3_slbc2
+PVSS3CDG                   pad_cell              tph013nv3_slbc2
+PXOE1CDG                   pad_cell              tph013nv3_slbc2
+PXOE2CDG                   pad_cell              tph013nv3_slbc2
+PCLAMP1ANA                 pad_cell              tph013nv3_sllt1
+PCLAMP2ANA                 pad_cell              tph013nv3_sllt1
+PCLAMPA                    pad_cell              tph013nv3_sllt1
+PCLAMPAC                   pad_cell              tph013nv3_sllt1
+PDB3A                      pad_cell              tph013nv3_sllt1
+PDB3AC                     pad_cell              tph013nv3_sllt1
+PDDW0204CDG                pad_cell              tph013nv3_sllt1
+PDDW0204SCDG               pad_cell              tph013nv3_sllt1
+PDDW0408CDG                pad_cell              tph013nv3_sllt1
+PDDW0408SCDG               pad_cell              tph013nv3_sllt1
+PDDW0812CDG                pad_cell              tph013nv3_sllt1
+PDDW0812SCDG               pad_cell              tph013nv3_sllt1
+PDDW1216CDG                pad_cell              tph013nv3_sllt1
+PDDW1216SCDG               pad_cell              tph013nv3_sllt1
+PDUW0204CDG                pad_cell              tph013nv3_sllt1
+PDUW0204SCDG               pad_cell              tph013nv3_sllt1
+PDUW0408CDG                pad_cell              tph013nv3_sllt1
+PDUW0408SCDG               pad_cell              tph013nv3_sllt1
+PDUW0812CDG                pad_cell              tph013nv3_sllt1
+PDUW0812SCDG               pad_cell              tph013nv3_sllt1
+PDUW1216CDG                pad_cell              tph013nv3_sllt1
+PDUW1216SCDG               pad_cell              tph013nv3_sllt1
+PENDCAP                    non pad_cell          tph013nv3_sllt1
+PENDCAPA                   non pad_cell          tph013nv3_sllt1
+PRCUT                      non pad_cell          tph013nv3_sllt1
+PRCUTA                     non pad_cell          tph013nv3_sllt1
+PRDW0204CDG                pad_cell              tph013nv3_sllt1
+PRDW0204SCDG               pad_cell              tph013nv3_sllt1
+PRDW0408CDG                pad_cell              tph013nv3_sllt1
+PRDW0408SCDG               pad_cell              tph013nv3_sllt1
+PRDW0812CDG                pad_cell              tph013nv3_sllt1
+PRDW0812SCDG               pad_cell              tph013nv3_sllt1
+PRDW1216CDG                pad_cell              tph013nv3_sllt1
+PRDW1216SCDG               pad_cell              tph013nv3_sllt1
+PRUW0204CDG                pad_cell              tph013nv3_sllt1
+PRUW0204SCDG               pad_cell              tph013nv3_sllt1
+PRUW0408CDG                pad_cell              tph013nv3_sllt1
+PRUW0408SCDG               pad_cell              tph013nv3_sllt1
+PRUW0812CDG                pad_cell              tph013nv3_sllt1
+PRUW0812SCDG               pad_cell              tph013nv3_sllt1
+PRUW1216CDG                pad_cell              tph013nv3_sllt1
+PRUW1216SCDG               pad_cell              tph013nv3_sllt1
+PVDD1ANA                   pad_cell              tph013nv3_sllt1
+PVDD1CDG                   pad_cell              tph013nv3_sllt1
+PVDD2ANA                   pad_cell              tph013nv3_sllt1
+PVDD2CDG                   pad_cell              tph013nv3_sllt1
+PVDD2POC                   pad_cell              tph013nv3_sllt1
+PVDD3A                     pad_cell              tph013nv3_sllt1
+PVDD3AC                    pad_cell              tph013nv3_sllt1
+PVSS1ANA                   pad_cell              tph013nv3_sllt1
+PVSS1CDG                   pad_cell              tph013nv3_sllt1
+PVSS2A                     pad_cell              tph013nv3_sllt1
+PVSS2AC                    pad_cell              tph013nv3_sllt1
+PVSS2ANA                   pad_cell              tph013nv3_sllt1
+PVSS2CDG                   pad_cell              tph013nv3_sllt1
+PVSS3A                     pad_cell              tph013nv3_sllt1
+PVSS3AC                    pad_cell              tph013nv3_sllt1
+PVSS3CDG                   pad_cell              tph013nv3_sllt1
+PXOE1CDG                   pad_cell              tph013nv3_sllt1
+PXOE2CDG                   pad_cell              tph013nv3_sllt1
+PCLAMP1ANA                 pad_cell              tph013nv3_sllt
+PCLAMP2ANA                 pad_cell              tph013nv3_sllt
+PCLAMPA                    pad_cell              tph013nv3_sllt
+PCLAMPAC                   pad_cell              tph013nv3_sllt
+PDB3A                      pad_cell              tph013nv3_sllt
+PDB3AC                     pad_cell              tph013nv3_sllt
+PDDW0204CDG                pad_cell              tph013nv3_sllt
+PDDW0204SCDG               pad_cell              tph013nv3_sllt
+PDDW0408CDG                pad_cell              tph013nv3_sllt
+PDDW0408SCDG               pad_cell              tph013nv3_sllt
+PDDW0812CDG                pad_cell              tph013nv3_sllt
+PDDW0812SCDG               pad_cell              tph013nv3_sllt
+PDDW1216CDG                pad_cell              tph013nv3_sllt
+PDDW1216SCDG               pad_cell              tph013nv3_sllt
+PDUW0204CDG                pad_cell              tph013nv3_sllt
+PDUW0204SCDG               pad_cell              tph013nv3_sllt
+PDUW0408CDG                pad_cell              tph013nv3_sllt
+PDUW0408SCDG               pad_cell              tph013nv3_sllt
+PDUW0812CDG                pad_cell              tph013nv3_sllt
+PDUW0812SCDG               pad_cell              tph013nv3_sllt
+PDUW1216CDG                pad_cell              tph013nv3_sllt
+PDUW1216SCDG               pad_cell              tph013nv3_sllt
+PENDCAP                    non pad_cell          tph013nv3_sllt
+PENDCAPA                   non pad_cell          tph013nv3_sllt
+PRCUT                      non pad_cell          tph013nv3_sllt
+PRCUTA                     non pad_cell          tph013nv3_sllt
+PRDW0204CDG                pad_cell              tph013nv3_sllt
+PRDW0204SCDG               pad_cell              tph013nv3_sllt
+PRDW0408CDG                pad_cell              tph013nv3_sllt
+PRDW0408SCDG               pad_cell              tph013nv3_sllt
+PRDW0812CDG                pad_cell              tph013nv3_sllt
+PRDW0812SCDG               pad_cell              tph013nv3_sllt
+PRDW1216CDG                pad_cell              tph013nv3_sllt
+PRDW1216SCDG               pad_cell              tph013nv3_sllt
+PRUW0204CDG                pad_cell              tph013nv3_sllt
+PRUW0204SCDG               pad_cell              tph013nv3_sllt
+PRUW0408CDG                pad_cell              tph013nv3_sllt
+PRUW0408SCDG               pad_cell              tph013nv3_sllt
+PRUW0812CDG                pad_cell              tph013nv3_sllt
+PRUW0812SCDG               pad_cell              tph013nv3_sllt
+PRUW1216CDG                pad_cell              tph013nv3_sllt
+PRUW1216SCDG               pad_cell              tph013nv3_sllt
+PVDD1ANA                   pad_cell              tph013nv3_sllt
+PVDD1CDG                   pad_cell              tph013nv3_sllt
+PVDD2ANA                   pad_cell              tph013nv3_sllt
+PVDD2CDG                   pad_cell              tph013nv3_sllt
+PVDD2POC                   pad_cell              tph013nv3_sllt
+PVDD3A                     pad_cell              tph013nv3_sllt
+PVDD3AC                    pad_cell              tph013nv3_sllt
+PVSS1ANA                   pad_cell              tph013nv3_sllt
+PVSS1CDG                   pad_cell              tph013nv3_sllt
+PVSS2A                     pad_cell              tph013nv3_sllt
+PVSS2AC                    pad_cell              tph013nv3_sllt
+PVSS2ANA                   pad_cell              tph013nv3_sllt
+PVSS2CDG                   pad_cell              tph013nv3_sllt
+PVSS3A                     pad_cell              tph013nv3_sllt
+PVSS3AC                    pad_cell              tph013nv3_sllt
+PVSS3CDG                   pad_cell              tph013nv3_sllt
+PXOE1CDG                   pad_cell              tph013nv3_sllt
+PXOE2CDG                   pad_cell              tph013nv3_sllt
+PCLAMP1ANA                 pad_cell              tph013nv3_sltc2
+PCLAMP2ANA                 pad_cell              tph013nv3_sltc2
+PCLAMPA                    pad_cell              tph013nv3_sltc2
+PCLAMPAC                   pad_cell              tph013nv3_sltc2
+PDB3A                      pad_cell              tph013nv3_sltc2
+PDB3AC                     pad_cell              tph013nv3_sltc2
+PDDW0204CDG                pad_cell              tph013nv3_sltc2
+PDDW0204SCDG               pad_cell              tph013nv3_sltc2
+PDDW0408CDG                pad_cell              tph013nv3_sltc2
+PDDW0408SCDG               pad_cell              tph013nv3_sltc2
+PDDW0812CDG                pad_cell              tph013nv3_sltc2
+PDDW0812SCDG               pad_cell              tph013nv3_sltc2
+PDDW1216CDG                pad_cell              tph013nv3_sltc2
+PDDW1216SCDG               pad_cell              tph013nv3_sltc2
+PDUW0204CDG                pad_cell              tph013nv3_sltc2
+PDUW0204SCDG               pad_cell              tph013nv3_sltc2
+PDUW0408CDG                pad_cell              tph013nv3_sltc2
+PDUW0408SCDG               pad_cell              tph013nv3_sltc2
+PDUW0812CDG                pad_cell              tph013nv3_sltc2
+PDUW0812SCDG               pad_cell              tph013nv3_sltc2
+PDUW1216CDG                pad_cell              tph013nv3_sltc2
+PDUW1216SCDG               pad_cell              tph013nv3_sltc2
+PENDCAP                    non pad_cell          tph013nv3_sltc2
+PENDCAPA                   non pad_cell          tph013nv3_sltc2
+PRCUT                      non pad_cell          tph013nv3_sltc2
+PRCUTA                     non pad_cell          tph013nv3_sltc2
+PRDW0204CDG                pad_cell              tph013nv3_sltc2
+PRDW0204SCDG               pad_cell              tph013nv3_sltc2
+PRDW0408CDG                pad_cell              tph013nv3_sltc2
+PRDW0408SCDG               pad_cell              tph013nv3_sltc2
+PRDW0812CDG                pad_cell              tph013nv3_sltc2
+PRDW0812SCDG               pad_cell              tph013nv3_sltc2
+PRDW1216CDG                pad_cell              tph013nv3_sltc2
+PRDW1216SCDG               pad_cell              tph013nv3_sltc2
+PRUW0204CDG                pad_cell              tph013nv3_sltc2
+PRUW0204SCDG               pad_cell              tph013nv3_sltc2
+PRUW0408CDG                pad_cell              tph013nv3_sltc2
+PRUW0408SCDG               pad_cell              tph013nv3_sltc2
+PRUW0812CDG                pad_cell              tph013nv3_sltc2
+PRUW0812SCDG               pad_cell              tph013nv3_sltc2
+PRUW1216CDG                pad_cell              tph013nv3_sltc2
+PRUW1216SCDG               pad_cell              tph013nv3_sltc2
+PVDD1ANA                   pad_cell              tph013nv3_sltc2
+PVDD1CDG                   pad_cell              tph013nv3_sltc2
+PVDD2ANA                   pad_cell              tph013nv3_sltc2
+PVDD2CDG                   pad_cell              tph013nv3_sltc2
+PVDD2POC                   pad_cell              tph013nv3_sltc2
+PVDD3A                     pad_cell              tph013nv3_sltc2
+PVDD3AC                    pad_cell              tph013nv3_sltc2
+PVSS1ANA                   pad_cell              tph013nv3_sltc2
+PVSS1CDG                   pad_cell              tph013nv3_sltc2
+PVSS2A                     pad_cell              tph013nv3_sltc2
+PVSS2AC                    pad_cell              tph013nv3_sltc2
+PVSS2ANA                   pad_cell              tph013nv3_sltc2
+PVSS2CDG                   pad_cell              tph013nv3_sltc2
+PVSS3A                     pad_cell              tph013nv3_sltc2
+PVSS3AC                    pad_cell              tph013nv3_sltc2
+PVSS3CDG                   pad_cell              tph013nv3_sltc2
+PXOE1CDG                   pad_cell              tph013nv3_sltc2
+PXOE2CDG                   pad_cell              tph013nv3_sltc2
+PCLAMP1ANA                 pad_cell              tph013nv3_slwc1
+PCLAMP2ANA                 pad_cell              tph013nv3_slwc1
+PCLAMPA                    pad_cell              tph013nv3_slwc1
+PCLAMPAC                   pad_cell              tph013nv3_slwc1
+PDB3A                      pad_cell              tph013nv3_slwc1
+PDB3AC                     pad_cell              tph013nv3_slwc1
+PDDW0204CDG                pad_cell              tph013nv3_slwc1
+PDDW0204SCDG               pad_cell              tph013nv3_slwc1
+PDDW0408CDG                pad_cell              tph013nv3_slwc1
+PDDW0408SCDG               pad_cell              tph013nv3_slwc1
+PDDW0812CDG                pad_cell              tph013nv3_slwc1
+PDDW0812SCDG               pad_cell              tph013nv3_slwc1
+PDDW1216CDG                pad_cell              tph013nv3_slwc1
+PDDW1216SCDG               pad_cell              tph013nv3_slwc1
+PDUW0204CDG                pad_cell              tph013nv3_slwc1
+PDUW0204SCDG               pad_cell              tph013nv3_slwc1
+PDUW0408CDG                pad_cell              tph013nv3_slwc1
+PDUW0408SCDG               pad_cell              tph013nv3_slwc1
+PDUW0812CDG                pad_cell              tph013nv3_slwc1
+PDUW0812SCDG               pad_cell              tph013nv3_slwc1
+PDUW1216CDG                pad_cell              tph013nv3_slwc1
+PDUW1216SCDG               pad_cell              tph013nv3_slwc1
+PENDCAP                    non pad_cell          tph013nv3_slwc1
+PENDCAPA                   non pad_cell          tph013nv3_slwc1
+PRCUT                      non pad_cell          tph013nv3_slwc1
+PRCUTA                     non pad_cell          tph013nv3_slwc1
+PRDW0204CDG                pad_cell              tph013nv3_slwc1
+PRDW0204SCDG               pad_cell              tph013nv3_slwc1
+PRDW0408CDG                pad_cell              tph013nv3_slwc1
+PRDW0408SCDG               pad_cell              tph013nv3_slwc1
+PRDW0812CDG                pad_cell              tph013nv3_slwc1
+PRDW0812SCDG               pad_cell              tph013nv3_slwc1
+PRDW1216CDG                pad_cell              tph013nv3_slwc1
+PRDW1216SCDG               pad_cell              tph013nv3_slwc1
+PRUW0204CDG                pad_cell              tph013nv3_slwc1
+PRUW0204SCDG               pad_cell              tph013nv3_slwc1
+PRUW0408CDG                pad_cell              tph013nv3_slwc1
+PRUW0408SCDG               pad_cell              tph013nv3_slwc1
+PRUW0812CDG                pad_cell              tph013nv3_slwc1
+PRUW0812SCDG               pad_cell              tph013nv3_slwc1
+PRUW1216CDG                pad_cell              tph013nv3_slwc1
+PRUW1216SCDG               pad_cell              tph013nv3_slwc1
+PVDD1ANA                   pad_cell              tph013nv3_slwc1
+PVDD1CDG                   pad_cell              tph013nv3_slwc1
+PVDD2ANA                   pad_cell              tph013nv3_slwc1
+PVDD2CDG                   pad_cell              tph013nv3_slwc1
+PVDD2POC                   pad_cell              tph013nv3_slwc1
+PVDD3A                     pad_cell              tph013nv3_slwc1
+PVDD3AC                    pad_cell              tph013nv3_slwc1
+PVSS1ANA                   pad_cell              tph013nv3_slwc1
+PVSS1CDG                   pad_cell              tph013nv3_slwc1
+PVSS2A                     pad_cell              tph013nv3_slwc1
+PVSS2AC                    pad_cell              tph013nv3_slwc1
+PVSS2ANA                   pad_cell              tph013nv3_slwc1
+PVSS2CDG                   pad_cell              tph013nv3_slwc1
+PVSS3A                     pad_cell              tph013nv3_slwc1
+PVSS3AC                    pad_cell              tph013nv3_slwc1
+PVSS3CDG                   pad_cell              tph013nv3_slwc1
+PXOE1CDG                   pad_cell              tph013nv3_slwc1
+PXOE2CDG                   pad_cell              tph013nv3_slwc1
+PCLAMP1ANA                 pad_cell              tph013nv3_slwc
+PCLAMP2ANA                 pad_cell              tph013nv3_slwc
+PCLAMPA                    pad_cell              tph013nv3_slwc
+PCLAMPAC                   pad_cell              tph013nv3_slwc
+PDB3A                      pad_cell              tph013nv3_slwc
+PDB3AC                     pad_cell              tph013nv3_slwc
+PDDW0204CDG                pad_cell              tph013nv3_slwc
+PDDW0204SCDG               pad_cell              tph013nv3_slwc
+PDDW0408CDG                pad_cell              tph013nv3_slwc
+PDDW0408SCDG               pad_cell              tph013nv3_slwc
+PDDW0812CDG                pad_cell              tph013nv3_slwc
+PDDW0812SCDG               pad_cell              tph013nv3_slwc
+PDDW1216CDG                pad_cell              tph013nv3_slwc
+PDDW1216SCDG               pad_cell              tph013nv3_slwc
+PDUW0204CDG                pad_cell              tph013nv3_slwc
+PDUW0204SCDG               pad_cell              tph013nv3_slwc
+PDUW0408CDG                pad_cell              tph013nv3_slwc
+PDUW0408SCDG               pad_cell              tph013nv3_slwc
+PDUW0812CDG                pad_cell              tph013nv3_slwc
+PDUW0812SCDG               pad_cell              tph013nv3_slwc
+PDUW1216CDG                pad_cell              tph013nv3_slwc
+PDUW1216SCDG               pad_cell              tph013nv3_slwc
+PENDCAP                    non pad_cell          tph013nv3_slwc
+PENDCAPA                   non pad_cell          tph013nv3_slwc
+PRCUT                      non pad_cell          tph013nv3_slwc
+PRCUTA                     non pad_cell          tph013nv3_slwc
+PRDW0204CDG                pad_cell              tph013nv3_slwc
+PRDW0204SCDG               pad_cell              tph013nv3_slwc
+PRDW0408CDG                pad_cell              tph013nv3_slwc
+PRDW0408SCDG               pad_cell              tph013nv3_slwc
+PRDW0812CDG                pad_cell              tph013nv3_slwc
+PRDW0812SCDG               pad_cell              tph013nv3_slwc
+PRDW1216CDG                pad_cell              tph013nv3_slwc
+PRDW1216SCDG               pad_cell              tph013nv3_slwc
+PRUW0204CDG                pad_cell              tph013nv3_slwc
+PRUW0204SCDG               pad_cell              tph013nv3_slwc
+PRUW0408CDG                pad_cell              tph013nv3_slwc
+PRUW0408SCDG               pad_cell              tph013nv3_slwc
+PRUW0812CDG                pad_cell              tph013nv3_slwc
+PRUW0812SCDG               pad_cell              tph013nv3_slwc
+PRUW1216CDG                pad_cell              tph013nv3_slwc
+PRUW1216SCDG               pad_cell              tph013nv3_slwc
+PVDD1ANA                   pad_cell              tph013nv3_slwc
+PVDD1CDG                   pad_cell              tph013nv3_slwc
+PVDD2ANA                   pad_cell              tph013nv3_slwc
+PVDD2CDG                   pad_cell              tph013nv3_slwc
+PVDD2POC                   pad_cell              tph013nv3_slwc
+PVDD3A                     pad_cell              tph013nv3_slwc
+PVDD3AC                    pad_cell              tph013nv3_slwc
+PVSS1ANA                   pad_cell              tph013nv3_slwc
+PVSS1CDG                   pad_cell              tph013nv3_slwc
+PVSS2A                     pad_cell              tph013nv3_slwc
+PVSS2AC                    pad_cell              tph013nv3_slwc
+PVSS2ANA                   pad_cell              tph013nv3_slwc
+PVSS2CDG                   pad_cell              tph013nv3_slwc
+PVSS3A                     pad_cell              tph013nv3_slwc
+PVSS3AC                    pad_cell              tph013nv3_slwc
+PVSS3CDG                   pad_cell              tph013nv3_slwc
+PXOE1CDG                   pad_cell              tph013nv3_slwc
+PXOE2CDG                   pad_cell              tph013nv3_slwc
+-------------------------------------------------------------------------
+
+#END_XCHECK_PHYSICALCELLS
+
+#BEGIN_XCHECK_PINS
+
+Number of cells with missing or mismatched pins in libraries:	0
+
+#END_XCHECK_PINS
+
+#BEGIN_XCHECK_CELLANTENNADIODETYPE
+
+Number of cells with inconsistent antenna_diode_type:	0
+
+#END_XCHECK_CELLANTENNADIODETYPE
+
+Logic vs. physical library check summary:
+Number of cells missing in logic library:	1 
+Number of cells missing in physical library:	720 
+Information: Logic library is INCONSISTENT with physical library (LIBCHK-220)
+
+#END_XCHECK_LIBRARY
+
+0

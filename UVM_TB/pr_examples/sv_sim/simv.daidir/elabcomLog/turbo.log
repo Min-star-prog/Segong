@@ -1,0 +1,3 @@
+Command Line: /tools/synopsys/vcs/V-2023.12-SP2-8/linux64/bin/elabcom -logdir simv.daidir/elabcomLog -simvdaidir simv.daidir -lib simv.daidir/work -saveLevel -elab simv.daidir/kdb -simflow -simdir simv.daidir/kdb_libs -topfile simv.daidir/.elabcomTopFile -ssv -ssy -Lf work +disable_message+C00380+C00381 +disable_message+C00388+C00389
+uname(Linux SGP3 4.18.0-372.9.1.el8.x86_64 #1 SMP Fri Apr 15 22:12:19 EDT 2022 x86_64)
+au time 0.048128 0.005734 0.009180 delta 86085632 86085632 total 337899520 337899520

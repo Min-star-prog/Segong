@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1758709045.766509130, "rt":0.28, "ut":0.16, "st":0.09}}
+{"vcselab":{"timestamp_begin":1758709046.089899136, "rt":0.19, "ut":0.14, "st":0.03}}
+{"link":{"timestamp_begin":1758709046.311292016, "rt":0.13, "ut":0.09, "st":0.02}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1758709045.535372726}
+{"VCS_COMP_START_TIME": 1758709045.535372726}
+{"VCS_COMP_END_TIME": 1758709046.516367759}
+{"VCS_USER_OPTIONS": "-full64 -kdb -debug_access+all -f filelist.f -l comp.log -o simv -sverilog -timescale=1ns/1ps"}
+{"vcs1": {"peak_mem": 552528}}
+{"vcselab": {"peak_mem": 255424}}

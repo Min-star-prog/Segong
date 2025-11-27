@@ -1,0 +1,86 @@
+verdiSetActWin -dock widgetDock_<Decl._Tree>
+simSetSimulator "-vcssv" -exec "simv" -args
+debImport "-dbdir" "simv.daidir"
+debLoadSimResult /DATA/home/edu035/UVM_TB/missions/mission_1/sim/verilog_sim.fsdb
+wvCreateWindow
+verdiWindowResize -win $_Verdi_1 "510" "190" "900" "700"
+verdiSetActWin -dock widgetDock_MTB_SOURCE_TAB_1
+verdiSetActWin -win $_nWave2
+wvGetSignalOpen -win $_nWave2
+wvGetSignalSetScope -win $_nWave2 "/tb_verilog"
+wvSetPosition -win $_nWave2 {("G1" 8)}
+wvSetPosition -win $_nWave2 {("G1" 8)}
+wvAddSignal -win $_nWave2 -clear
+wvAddSignal -win $_nWave2 -group {"G1" \
+{/tb_verilog/pclk} \
+{/tb_verilog/presetn} \
+{/tb_verilog/pselx} \
+{/tb_verilog/penable} \
+{/tb_verilog/pready} \
+{/tb_verilog/pwrite} \
+{/tb_verilog/paddr\[7:0\]} \
+{/tb_verilog/pwdata\[31:0\]} \
+}
+wvAddSignal -win $_nWave2 -group {"G2" \
+}
+wvSelectSignal -win $_nWave2 {( "G1" 8 )} 
+wvSetPosition -win $_nWave2 {("G1" 8)}
+wvSetPosition -win $_nWave2 {("G1" 8)}
+wvSetPosition -win $_nWave2 {("G1" 8)}
+wvAddSignal -win $_nWave2 -clear
+wvAddSignal -win $_nWave2 -group {"G1" \
+{/tb_verilog/pclk} \
+{/tb_verilog/presetn} \
+{/tb_verilog/pselx} \
+{/tb_verilog/penable} \
+{/tb_verilog/pready} \
+{/tb_verilog/pwrite} \
+{/tb_verilog/paddr\[7:0\]} \
+{/tb_verilog/pwdata\[31:0\]} \
+}
+wvAddSignal -win $_nWave2 -group {"G2" \
+}
+wvSelectSignal -win $_nWave2 {( "G1" 8 )} 
+wvSetPosition -win $_nWave2 {("G1" 8)}
+wvGetSignalClose -win $_nWave2
+wvScrollDown -win $_nWave2 0
+wvScrollDown -win $_nWave2 0
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomIn -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoom -win $_nWave2 284665.863454 516745.668388
+wvZoom -win $_nWave2 351506.977669 450969.751212
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvSearchNext -win $_nWave2
+wvSearchNext -win $_nWave2
+wvZoom -win $_nWave2 108677.854274 239792.426850
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+wvZoomOut -win $_nWave2
+verdiSetActWin -dock widgetDock_<Inst._Tree>
+verdiDockWidgetSetCurTab -dock widgetDock_<Decl._Tree>
+verdiSetActWin -dock widgetDock_<Decl._Tree>
+verdiDockWidgetSetCurTab -dock widgetDock_<Inst._Tree>
+verdiSetActWin -dock widgetDock_<Inst._Tree>
+verdiDockWidgetSetCurTab -dock widgetDock_<Message>
+verdiSetActWin -dock widgetDock_<Message>
+nsMsgSwitchTab -tab cmpl
+nsMsgSwitchTab -tab general
+nsMsgSwitchTab -tab trace
+nsMsgSwitchTab -tab search
+nsMsgSwitchTab -tab intercon
+nsMsgSwitchTab -tab cmpl
+nsMsgSwitchTab -tab general
+debExit

@@ -1,0 +1,50 @@
+DESIGN KIT INFORMATION
+======================
+
+1) Design Kit Information
+
+   Design Kit Name:		tph013nv3_sl_230a_syn
+   Applicable EDA Tool:		Design Compiler, PrimeTime
+   Library Name:		tph013nv3_sl
+   Library Version:		230a
+   Library Type:		io
+   Cell Number:			60
+
+2) Tools used for generation of this design-kit
+
+   Tool name		Version
+   ---------		-------
+   Library Compiler	V-2004.06-SP2-6
+   Hspice         	2008.03-SP1
+
+3) Design Kit Contents
+
+   File/Directory		Description
+   ---------------		-----------
+
+4) Special Notes
+
+   4.1 The synopsys_dc.setup file: 
+       * Copy the synopsys_dc.setup file to your .synopsys_dc.setup file. 
+       * Please modify the search_path variable in your .synopsys_dc.setup file. 
+         The variable contains an ordered list of directories searched by Design 
+         Compiler. 
+       * Please edit the link_library, target_library, symbol_library, designer, 
+         and company variables in your .synopsys_dc.setup file. 
+       * The "include TSMC_naming_rule.script" statement appears in the 
+         synopsys_dc.setup file. The TSMC_naming_rule.script file describes the 
+         naming rule of TSMC. 
+   4.2 How to change the names of ports, cells, and nets in a design by TSMC 
+       naming rules 
+       * In DC shell, to change the names of ports, cells, and nets in a design 
+         by TSMC naming rules, use the command: 
+              change_names -rules asic_core_rules -verbose -hierarchy; 
+              change_names -rules asic_top_rules -verbose 
+       * In Design Analyzer, to change the names of ports, cells, and nets in a 
+         design by TSMC naming rules, push "Apply TSMC Name Rules" button in 
+         "Setup pulldown menu items". 
+
+5) Known Problems and Limitations
+
+
+----------------------------------------------------

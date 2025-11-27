@@ -1,0 +1,3 @@
+Command Line: /tools/synopsys/verdi/V-2023.12-SP2-8/platform/LINUXAMD64/bin/Novas -ssf test.fsdb
+uname(Linux SGP3 4.18.0-553.69.1.el8_10.x86_64 #1 SMP Thu Aug 7 18:10:00 EDT 2025 x86_64)
+au time 2141.920689 12.418232 23.434857 delta 332361728 332361728 total 1007579136 1007579136

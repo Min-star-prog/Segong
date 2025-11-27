@@ -1,0 +1,8 @@
+#@ # 
+#@ # Running icc2_shell Version V-2023.12 for linux64 -- Nov 23, 2023
+#@ # Date:   Wed Apr 17 01:08:53 2024
+#@ # Run by: root@localhost.localdomain
+#@ 
+
+source /home/user/Desktop/VCS_32nm_Lab/tools/icc2/.synopsys_icc2.setup
+exit

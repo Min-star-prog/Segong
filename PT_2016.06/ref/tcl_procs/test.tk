@@ -1,0 +1,7 @@
+#!/bin/sh 
+# \
+exec wish "$0" "$@"
+
+button .bla -text "hello"
+pack .bla
+

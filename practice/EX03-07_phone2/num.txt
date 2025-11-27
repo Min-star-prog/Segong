@@ -1,0 +1,13 @@
+## print phone number seperated by SPACE
+./phone2.sh '010 123 4567'
+./phone2.sh '010-2235-2234'
+./phone2.sh '011:234:2345'
+
+
+## print "wrong number"
+./phone2.sh '014-234-6789'
+./phone2.sh '1234-4567-1111'
+./phone2.sh '0123456789'
+./phone2.sh '010 334:2345'
+./phone2.sh 'HP:010-123-4567'
+

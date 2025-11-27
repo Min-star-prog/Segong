@@ -1,0 +1,129 @@
+Information: Checking 'no_clock'.
+Information: Checking 'no_input_delay'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Warning: There are 2 endpoints which are not constrained for maximum delay.
+
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'generic'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+****************************************
+Report : analysis_coverage
+Design : ORCA
+****************************************
+
+Type of Check         Total              Met         Violated         Untested
+--------------------------------------------------------------------------------
+setup                  9629      3500 ( 36%)        88 (  1%)      6041 ( 63%)
+hold                   9629      3588 ( 37%)         0 (  0%)      6041 ( 63%)
+recovery               1316      1210 ( 92%)         0 (  0%)       106 (  8%)
+removal                1316      1210 ( 92%)         0 (  0%)       106 (  8%)
+min_period               20        20 (100%)         0 (  0%)         0 (  0%)
+min_pulse_width        7273      5957 ( 82%)         0 (  0%)      1316 ( 18%)
+out_setup                75        75 (100%)         0 (  0%)         0 (  0%)
+out_hold                 75        75 (100%)         0 (  0%)         0 (  0%)
+--------------------------------------------------------------------------------
+All Checks            29333     15635 ( 53%)        88 (  0%)     13610 ( 46%)
+
+****************************************
+Report : timing
+	-path short
+	-delay max
+	-max_paths 1
+	-path_group SYS_CLK
+Design : ORCA
+****************************************
+
+
+  Startpoint: I_ORCA_TOP/I_BLENDER/s3_op2_reg[18]
+               (rising edge-triggered flip-flop clocked by SYS_CLK)
+  Endpoint: I_ORCA_TOP/I_BLENDER/s4_op2_reg[31]
+               (rising edge-triggered flip-flop clocked by SYS_CLK)
+  Path Group: SYS_CLK
+  Path Type: max
+  Max Data Paths Derating Factor  : 1.100
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock SYS_CLK (rise edge)                              0.000      0.000
+  clock network delay (propagated)                       2.832 *    2.832
+  I_ORCA_TOP/I_BLENDER/s3_op2_reg[18]/CP (sdnrb1)        0.000      2.832 r
+  I_ORCA_TOP/I_BLENDER/s3_op2_reg[18]/Q (sdnrb1)         0.408 *    3.240 r
+  ...
+  I_ORCA_TOP/I_BLENDER/s4_op2_reg[31]/D (sdnrb1)         8.142 *   11.382 f
+  data arrival time                                                11.382
+
+  clock SYS_CLK (rise edge)                              8.000      8.000
+  clock network delay (propagated)                       2.831 *   10.831
+  I_ORCA_TOP/I_BLENDER/s4_op2_reg[31]/CP (sdnrb1)                  10.831 r
+  library setup time                                    -0.169 *   10.663
+  data required time                                               10.663
+  ------------------------------------------------------------------------------
+  data required time                                               10.663
+  data arrival time                                               -11.382
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                 -0.719
+
+
+****************************************
+Report : timing
+	-path short
+	-delay min
+	-max_paths 1
+	-path_group SYS_CLK
+Design : ORCA
+****************************************
+
+
+  Startpoint: I_ORCA_TOP/I_PCI_WRITE_FIFO/count_int_reg[0]1
+               (rising edge-triggered flip-flop clocked by SYS_CLK)
+  Endpoint: I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM
+               (rising edge-triggered flip-flop clocked by SYS_CLK)
+  Path Group: SYS_CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock SYS_CLK (rise edge)                              0.000      0.000
+  clock network delay (propagated)                       2.713 *    2.713
+  I_ORCA_TOP/I_PCI_WRITE_FIFO/count_int_reg[0]1/CP (sdcrq1)
+                                                         0.000      2.713 r
+  I_ORCA_TOP/I_PCI_WRITE_FIFO/count_int_reg[0]1/Q (sdcrq1)
+                                                         0.678 *    3.390 r
+  I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/A1[0] (ram32x32)
+                                                         0.008 *    3.398 r
+  data arrival time                                                 3.398
+
+  clock SYS_CLK (rise edge)                              0.000      0.000
+  clock network delay (propagated)                       2.711 *    2.711
+  I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/CE1 (ram32x32)          2.711 r
+  library hold time                                      0.282 *    2.992
+  data required time                                                2.992
+  ------------------------------------------------------------------------------
+  data required time                                                2.992
+  data arrival time                                                -3.398
+  ------------------------------------------------------------------------------
+  slack (MET)                                                       0.406
+
+
+1
+
+Id               Limit    Occurrences   Suppressed
+--------------------------------------------------------------------
+CMD-029              0              1            1
+CMD-085              0              1            0
+ENV-003              0              2            2
+PTE-003              0              2            0
+PTE-012              0             16            0
+PTE-016              0              8            0
+PTE-018              0              1            0
+PTE-037              0              1            0
+PTE-064              0             10            0
+PTE-065              0              5            0
+PTSR-002             0              1            0
+UITE-214             0             26            0
+
+Diagnostics summary: 19 warnings, 52 informationals

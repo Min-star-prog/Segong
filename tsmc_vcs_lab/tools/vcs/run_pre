@@ -1,0 +1,1 @@
+vcs -R -full64 -gui <netlist_file> <testbench_file> -v ./src/* -o <simulation_run_file_name> -negdelay +neg_tchk +maxdelays -timescale=1ns/1ps

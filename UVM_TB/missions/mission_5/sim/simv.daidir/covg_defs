@@ -1,0 +1,113 @@
+global coverage_group 0 0 $unit::fcoverage::tr_cg __coverage_fcoverage.tr_cg unused_fcoverage_tr_cg_loop_label $unit 0 1 0 1 $unit::../../dut/apb_completer.sv::../tb/apb_interface.sv...@674512512 0  ( 0 
+)
+ 1 1
+ 0 66 /DATA/home/edu035/UVM_TB/missions/mission_5/sim/../tb/fcoverage.sv
+ 25 0 0 0 1 0 0 0 0  1
+0
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+0
+0
+0
+64
+0
+ 0
+
+3
+0
+1
+0
+ 7 rw_cvpt 26 0 0 0 0 0 0 50 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn 50 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 4 READ 27 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 WRITE 28 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_1 0 0 0 0 0 0 0
+ 0
+
+ 9 addr_cvpt 31 0 0 0 0 0 0 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_2 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_2 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 8 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 3 LOW 32 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_3 0 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_4 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 7 MID_LOW 33 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_5 0 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_6 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 8 MID_HIGH 34 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_7 0 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_8 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 HIGH 35 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_9 0 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_a 0 0 0 0 0
+ 0
+
+ 9 data_cvpt 38 0 0 0 0 0 0 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_b 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_b 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 32 0 0 1 0 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 52 fcoverage::_vcs_unit__674512512_fcoverage_tr_cg_fn_c 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 5 cr_cc 0 39 0 0 -1 0 0 0 0 2 1 0 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group

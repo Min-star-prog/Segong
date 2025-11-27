@@ -1,0 +1,693 @@
+Command: /DATA/home/edu035/my_test/exampleexample/./simv +UVM_TESTNAME=lk_virtual_sequence_test -l logs/run_lk_virtual_sequence_test.log +UVM_TR_RECORD +UVM_LOG_RECORD +UVM_VERDI_TRACE
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Nov 21 10:09 2025
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+*Verdi* Enable Verdi Message Catcher.
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv(300) @ 0: reporter [VERDI_TR_AUTO] +UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'test.fsdb'
+*Verdi* : Begin traversing the scope (lk_tb_top), layer (0).
+*Verdi* : End of traversing.
+UVM_INFO @ 0: reporter [RNTST] Running test lk_virtual_sequence_test...
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------------
+Name                          Type                        Size  Value   
+------------------------------------------------------------------------
+uvm_test_top                  lk_virtual_sequence_test    -     @351    
+  env                         lk_env                      -     @363    
+    coverage                  lk_coverage                 -     @518    
+      analysis_imp            uvm_analysis_imp            -     @526    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    master_agent              lk_master_agent             -     @371    
+      driver                  lk_master_driver            -     @659    
+        rsp_port              uvm_analysis_port           -     @676    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_port         uvm_seq_item_pull_port      -     @667    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      monitor                 lk_master_monitor           -     @685    
+        item_collected_port   uvm_analysis_port           -     @693    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      sequencer               lk_master_sequencer         -     @536    
+        rsp_export            uvm_analysis_export         -     @544    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_export       uvm_seq_item_pull_imp       -     @650    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+        arbitration_queue     array                       0     -       
+        lock_queue            array                       0     -       
+        num_last_reqs         integral                    32    'd1     
+        num_last_rsps         integral                    32    'd1     
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    scoreboard                lk_scoreboard               -     @387    
+      item_collected_export   uvm_analysis_imp            -     @711    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      num_writes              integral                    32    'd0     
+      num_reads               integral                    32    'd0     
+      num_mismatch            integral                    32    'd0     
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    slave_agent               lk_slave_agent              -     @379    
+      driver                  lk_slave_driver             -     @844    
+        rsp_port              uvm_analysis_port           -     @861    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_port         uvm_seq_item_pull_port      -     @852    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      monitor                 lk_slave_monitor            -     @870    
+        item_collected_port   uvm_analysis_port           -     @878    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        request_aport         uvm_analysis_port           -     @887    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      sequencer               lk_slave_sequencer          -     @721    
+        request_fifo          uvm_tlm_analysis_fifo #(T)  -     @903    
+          analysis_export     uvm_analysis_imp            -     @947    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          get_ap              uvm_analysis_port           -     @938    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          get_peek_export     uvm_get_peek_imp            -     @920    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          put_ap              uvm_analysis_port           -     @929    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          put_export          uvm_put_imp                 -     @911    
+            recording_detail  uvm_verbosity               32    UVM_FULL
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        rsp_export            uvm_analysis_export         -     @729    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        seq_item_export       uvm_seq_item_pull_imp       -     @835    
+          recording_detail    uvm_verbosity               32    UVM_FULL
+        recording_detail      uvm_verbosity               32    UVM_FULL
+        arbitration_queue     array                       0     -       
+        lock_queue            array                       0     -       
+        num_last_reqs         integral                    32    'd1     
+        num_last_rsps         integral                    32    'd1     
+      recording_detail        uvm_verbosity               32    UVM_FULL
+    virtual_sequencer         lk_virtual_sequencer        -     @395    
+      rsp_export              uvm_analysis_export         -     @403    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      seq_item_export         uvm_seq_item_pull_imp       -     @509    
+        recording_detail      uvm_verbosity               32    UVM_FULL
+      recording_detail        uvm_verbosity               32    UVM_FULL
+      arbitration_queue       array                       0     -       
+      lock_queue              array                       0     -       
+      num_last_reqs           integral                    32    'd1     
+      num_last_rsps           integral                    32    'd1     
+    recording_detail          uvm_verbosity               32    UVM_FULL
+  recording_detail            uvm_verbosity               32    UVM_FULL
+------------------------------------------------------------------------
+
+*Verdi* Enable Verdi Recorder.
+Info: Verdi UVM-1.2 Hooks File 2022/05/26 
+UVM_INFO incr_read_byte_seq.sv(21) @ 0: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq [incr_read_byte_seq] m_incr_read_seq starting with count = 3
+UVM_INFO lk_master_read_word_seq.sv(27) @ 0: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xe157 size=2
+UVM_INFO lk_master_driver.sv(21) @ 0: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xe157 size=2 R=1 W=0 data='{'hee, 'h77}  err=0
+UVM_INFO lk_slave_monitor.sv(44) @ 15000: uvm_test_top.env.slave_agent.monitor [SLV_MON] REQ   READ: addr=0xe157 size=2
+UVM_INFO lk_slave_sequence.sv(43) @ 15000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP  READ: addr=0xe157 size=2 data='{'hfe, 'hda} 
+UVM_INFO lk_slave_driver.sv(28) @ 15000: uvm_test_top.env.slave_agent.driver [SLV_DRV]  READ rsp: addr=0xe157 size=2 data='{'hfe, 'hda}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 35000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xe157 size=2 data='{'h0, 'hfe} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 35000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xe15f size=2
+UVM_INFO lk_master_driver.sv(21) @ 35000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xe15f size=2 R=1 W=0 data='{'hb0, 'hf1}  err=0
+UVM_INFO lk_slave_monitor.sv(58) @ 55000: uvm_test_top.env.slave_agent.monitor [SLV_MON] CAP   READ: addr=0xe157 size=2 data='{'hfe, 'hda} 
+UVM_INFO lk_master_monitor.sv(97) @ 55000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE  READ: addr=0xe157 size=2 data='{'hfe, 'hda} 
+UVM_INFO lk_master_read_word_seq.sv(35) @ 75000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xe15f size=2 data='{'hda, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 75000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xe167 size=1
+UVM_INFO lk_master_driver.sv(21) @ 75000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xe167 size=1 R=1 W=0 data='{'h52}  err=0
+UVM_INFO lk_slave_monitor.sv(44) @ 95000: uvm_test_top.env.slave_agent.monitor [SLV_MON] REQ   READ: addr=0xe167 size=1
+UVM_INFO lk_slave_sequence.sv(43) @ 95000: uvm_test_top.env.slave_agent.sequencer@@s_slave_seq [SLV_SEQ] RESP  READ: addr=0xe167 size=1 data='{'h13} 
+UVM_INFO lk_slave_driver.sv(28) @ 95000: uvm_test_top.env.slave_agent.driver [SLV_DRV]  READ rsp: addr=0xe167 size=1 data='{'h13}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 105000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xe167 size=1 data='{'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 105000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq [incr_write_byte_seq] m_incr_write_seq starting with count = 16
+UVM_INFO lk_master_write_word_seq.sv(16) @ 105000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef13 data={0x12,0x21,0x2c,0xd0,0x88,0x13,0x4a,0x6a}
+UVM_INFO lk_master_driver.sv(21) @ 105000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef13 size=8 R=0 W=1 data='{'h12, 'h34, 'h14, 'hae, 'h53, 'h63, 'h52, 'h17}  err=0
+UVM_INFO lk_slave_monitor.sv(58) @ 115000: uvm_test_top.env.slave_agent.monitor [SLV_MON] CAP   READ: addr=0xe167 size=1 data='{'h13} 
+UVM_INFO lk_master_monitor.sv(97) @ 115000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE  READ: addr=0xe167 size=1 data='{'h13} 
+UVM_INFO lk_slave_monitor.sv(44) @ 125000: uvm_test_top.env.slave_agent.monitor [SLV_MON] REQ  WRITE: addr=0xef13 size=8
+UVM_INFO lk_master_monitor.sv(97) @ 205000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef13 size=8 data='{'h12, 'h34, 'h14, 'hae, 'h53, 'h63, 'h52, 'h17} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 205000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef13 size=8 data='{'h12, 'h34, 'h14, 'hae, 'h53, 'h63, 'h52, 'h17} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 205000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef1b data={0xaa,0xe1,0xa8,0xa0,0x2a,0x98,0x9c,0x21}
+UVM_INFO lk_master_driver.sv(21) @ 205000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef1b size=2 R=0 W=1 data='{'haa, 'h6}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 245000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef1b size=2 data='{'haa, 'h6} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 245000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef1b size=2 data='{'haa, 'h6} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 245000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef23 data={0xaa,0x9f,0xca,0x6b,0x49,0xe,0x4e,0x9}
+UVM_INFO lk_master_driver.sv(21) @ 245000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef23 size=2 R=0 W=1 data='{'haa, 'hc8}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 285000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef23 size=2 data='{'haa, 'hc8} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 285000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef23 size=2 data='{'haa, 'hc8} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 285000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef2b data={0x9c,0x64,0x1d,0x2f,0xe8,0x47,0xc3,0x7d}
+UVM_INFO lk_master_driver.sv(21) @ 285000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef2b size=8 R=0 W=1 data='{'h40, 'h64, 'h1c, 'h7c, 'hf6, 'h40, 'h70, 'h2b}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 385000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef2b size=8 data='{'h40, 'h64, 'h1c, 'h7c, 'hf6, 'h40, 'h70, 'h2b} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 385000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef2b size=8 data='{'h40, 'h64, 'h1c, 'h7c, 'hf6, 'h40, 'h70, 'h2b} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 385000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef33 data={0xd7,0x18,0x43,0x3a,0xc5,0x8f,0x9c,0x5b}
+UVM_INFO lk_master_driver.sv(21) @ 385000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef33 size=2 R=0 W=1 data='{'hd7, 'h50}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 425000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef33 size=2 data='{'hd7, 'h50} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 425000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef33 size=2 data='{'hd7, 'h50} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 425000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef3b data={0x60,0xa6,0x56,0xa0,0x40,0x5,0x8a,0xe2}
+UVM_INFO lk_master_driver.sv(21) @ 425000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef3b size=4 R=0 W=1 data='{'h60, 'h5f, 'hba, 'h85}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 485000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef3b size=4 data='{'h60, 'h5f, 'hba, 'h85} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 485000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef3b size=4 data='{'h60, 'h5f, 'hba, 'h85} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 485000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef43 data={0xed,0x7c,0x6,0x95,0x84,0x1,0x5d,0xbf}
+UVM_INFO lk_master_driver.sv(21) @ 485000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef43 size=2 R=0 W=1 data='{'hed, 'h7e}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 525000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef43 size=2 data='{'hed, 'h7e} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 525000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef43 size=2 data='{'hed, 'h7e} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 525000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef4b data={0xa7,0xad,0x8d,0x28,0x6c,0x2a,0x51,0xe5}
+UVM_INFO lk_master_driver.sv(21) @ 525000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef4b size=8 R=0 W=1 data='{'ha7, 'hc2, 'hd5, 'h22, 'hee, 'hc, 'h60, 'h0}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 625000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef4b size=8 data='{'ha7, 'hc2, 'hd5, 'h22, 'hee, 'hc, 'h60, 'h0} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 625000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef4b size=8 data='{'ha7, 'hc2, 'hd5, 'h22, 'hee, 'hc, 'h60, 'h0} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 625000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef53 data={0xda,0xe1,0xd4,0x45,0x6e,0xfc,0xa3,0x2d}
+UVM_INFO lk_master_driver.sv(21) @ 625000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef53 size=4 R=0 W=1 data='{'hda, 'hf6, 'h98, 'hf2}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 685000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef53 size=4 data='{'hda, 'hf6, 'h98, 'hf2} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 685000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef53 size=4 data='{'hda, 'hf6, 'h98, 'hf2} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 685000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef5b data={0x2f,0xd7,0x75,0x38,0xba,0xea,0x87,0x84}
+UVM_INFO lk_master_driver.sv(21) @ 685000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef5b size=2 R=0 W=1 data='{'h2f, 'hcb}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 725000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef5b size=2 data='{'h2f, 'hcb} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 725000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef5b size=2 data='{'h2f, 'hcb} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 725000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef63 data={0x7b,0x1,0x76,0x24,0x7f,0xd5,0xc0,0x5b}
+UVM_INFO lk_master_driver.sv(21) @ 725000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef63 size=8 R=0 W=1 data='{'h7b, 'h8c, 'h5c, 'h8f, 'h54, 'hee, 'h34, 'h43}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 825000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef63 size=8 data='{'h7b, 'h8c, 'h5c, 'h8f, 'h54, 'hee, 'h34, 'h43} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 825000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef63 size=8 data='{'h7b, 'h8c, 'h5c, 'h8f, 'h54, 'hee, 'h34, 'h43} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 825000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef6b data={0xae,0xc1,0x97,0xa,0x40,0xec,0x32,0x89}
+UVM_INFO lk_master_driver.sv(21) @ 825000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef6b size=2 R=0 W=1 data='{'hae, 'h7f}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 865000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef6b size=2 data='{'hae, 'h7f} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 865000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef6b size=2 data='{'hae, 'h7f} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 865000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef73 data={0x30,0xc6,0x3e,0xbe,0x7a,0x30,0x2,0xd5}
+UVM_INFO lk_master_driver.sv(21) @ 865000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef73 size=4 R=0 W=1 data='{'h30, 'h5, 'h41, 'hb4}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 925000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef73 size=4 data='{'h30, 'h5, 'h41, 'hb4} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 925000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef73 size=4 data='{'h30, 'h5, 'h41, 'hb4} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 925000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef7b data={0x8a,0x55,0xf2,0x64,0xa5,0xc1,0xbf,0x36}
+UVM_INFO lk_master_driver.sv(21) @ 925000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef7b size=1 R=0 W=1 data='{'h8a}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 955000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef7b size=1 data='{'h8a} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 955000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef7b size=1 data='{'h8a} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 955000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef83 data={0xfb,0xba,0xcb,0xb5,0x1,0x1c,0x68,0xeb}
+UVM_INFO lk_master_driver.sv(21) @ 955000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef83 size=2 R=0 W=1 data='{'hfb, 'hdc}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 995000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef83 size=2 data='{'hfb, 'hdc} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 995000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef83 size=2 data='{'hfb, 'hdc} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 995000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xef8b data={0x45,0x9b,0xa8,0x90,0x97,0xd8,0x63,0x4d}
+UVM_INFO lk_master_driver.sv(21) @ 995000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xef8b size=1 R=0 W=1 data='{'h45}  err=0
+UVM_INFO lk_master_monitor.sv(97) @ 1025000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0xef8b size=1 data='{'h45} 
+UVM_INFO lk_master_write_word_seq.sv(63) @ 1025000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xef8b size=1 data='{'h45} 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 1025000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 1025000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1025000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=1
+UVM_INFO lk_master_driver.sv(21) @ 1025000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=1 R=1 W=0 data='{'hb2}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1055000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=1 data='{'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 1055000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 1055000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000 data={0x91,0x29,0x51,0xae,0x3c,0x87,0x95,0x1}
+UVM_INFO lk_master_driver.sv(21) @ 1055000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=0 W=1 data='{'h91, 'hb9, 'h27, 'h45, 'h2b, 'h91, 'h3c, 'h77}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 1155000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=8 data='{'h91, 'hb9, 'h27, 'h45, 'h2b, 'h91, 'h3c, 'h77} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 1155000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1155000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=8
+UVM_INFO lk_master_driver.sv(21) @ 1155000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=1 W=0 data='{'h5c, 'hd3, 'h7d, 'h41, 'h72, 'h32, 'hef, 'he8}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1255000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(23) @ 1255000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] m_rmw_seq starting: R-M-W test at 0x0
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1255000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=2
+UVM_INFO lk_master_driver.sv(21) @ 1255000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=1 W=0 data='{'h92, 'h51}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1295000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=2 data='{'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(34) @ 1295000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W initial READ at 0x0
+UVM_INFO lk_master_write_word_seq.sv(16) @ 1295000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x0 data={0x51,0x64,0xe4,0x5b,0xc0,0x7,0xf6,0xbd}
+UVM_INFO lk_master_driver.sv(21) @ 1295000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=1 R=0 W=1 data='{'h51}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 1325000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] SENT WRITE: addr=0x0 size=1 data='{'h51} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1325000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=2
+UVM_INFO lk_master_driver.sv(21) @ 1325000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=1 W=0 data='{'ha0, 'h4b}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1365000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=2 data='{'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(73) @ 1365000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W test PASSED at 0x0
+UVM_INFO incr_read_byte_seq.sv(21) @ 1365000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq [incr_read_byte_seq] m_incr_read_seq starting with count = 18
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1365000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8ba size=4
+UVM_INFO lk_master_driver.sv(21) @ 1365000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8ba size=4 R=1 W=0 data='{'h58, 'h62, 'h24, 'hf7}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1425000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8ba size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1425000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8c2 size=2
+UVM_INFO lk_master_driver.sv(21) @ 1425000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8c2 size=2 R=1 W=0 data='{'h6f, 'h4b}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1465000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8c2 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1465000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8ca size=2
+UVM_INFO lk_master_driver.sv(21) @ 1465000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8ca size=2 R=1 W=0 data='{'h1c, 'h19}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1505000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8ca size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1505000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8d2 size=1
+UVM_INFO lk_master_driver.sv(21) @ 1505000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8d2 size=1 R=1 W=0 data='{'h71}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1535000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8d2 size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1535000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8da size=8
+UVM_INFO lk_master_driver.sv(21) @ 1535000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8da size=8 R=1 W=0 data='{'h1d, 'he9, 'hac, 'h2b, 'h91, 'h3b, 'hd1, 'he2}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1635000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8da size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1635000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8e2 size=1
+UVM_INFO lk_master_driver.sv(21) @ 1635000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8e2 size=1 R=1 W=0 data='{'hdf}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1665000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8e2 size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1665000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8ea size=2
+UVM_INFO lk_master_driver.sv(21) @ 1665000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8ea size=2 R=1 W=0 data='{'hb3, 'h22}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1705000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8ea size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1705000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8f2 size=4
+UVM_INFO lk_master_driver.sv(21) @ 1705000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8f2 size=4 R=1 W=0 data='{'h4, 'hb7, 'hdc, 'hbf}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1765000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8f2 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1765000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x8fa size=4
+UVM_INFO lk_master_driver.sv(21) @ 1765000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x8fa size=4 R=1 W=0 data='{'h76, 'hbd, 'h21, 'hf}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1825000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x8fa size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1825000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x902 size=2
+UVM_INFO lk_master_driver.sv(21) @ 1825000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x902 size=2 R=1 W=0 data='{'h95, 'h44}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1865000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x902 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1865000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x90a size=1
+UVM_INFO lk_master_driver.sv(21) @ 1865000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x90a size=1 R=1 W=0 data='{'h76}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1895000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x90a size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1895000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x912 size=2
+UVM_INFO lk_master_driver.sv(21) @ 1895000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x912 size=2 R=1 W=0 data='{'h9, 'he}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1935000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x912 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1935000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x91a size=2
+UVM_INFO lk_master_driver.sv(21) @ 1935000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x91a size=2 R=1 W=0 data='{'h11, 'hb1}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 1975000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x91a size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 1975000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x922 size=8
+UVM_INFO lk_master_driver.sv(21) @ 1975000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x922 size=8 R=1 W=0 data='{'hb3, 'h2f, 'h1c, 'hfb, 'h36, 'h9, 'hdb, 'h67}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2075000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x922 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2075000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x92a size=4
+UVM_INFO lk_master_driver.sv(21) @ 2075000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x92a size=4 R=1 W=0 data='{'h86, 'hce, 'hb8, 'hb6}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2135000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x92a size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2135000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x932 size=2
+UVM_INFO lk_master_driver.sv(21) @ 2135000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x932 size=2 R=1 W=0 data='{'he1, 'h89}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2175000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x932 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2175000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x93a size=2
+UVM_INFO lk_master_driver.sv(21) @ 2175000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x93a size=2 R=1 W=0 data='{'h1d, 'h3b}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2215000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x93a size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2215000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x942 size=1
+UVM_INFO lk_master_driver.sv(21) @ 2215000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x942 size=1 R=1 W=0 data='{'h56}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2245000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x942 size=1 data='{'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 2245000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq [incr_write_byte_seq] m_incr_write_seq starting with count = 5
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2245000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xbf30 data={0xee,0x18,0x56,0x64,0x17,0xb8,0x77,0xa4}
+UVM_INFO lk_master_driver.sv(21) @ 2245000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xbf30 size=2 R=0 W=1 data='{'hee, 'h4f}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2285000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xbf30 size=2 data='{'hee, 'h4f} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2285000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xbf38 data={0x8e,0x8a,0xc3,0xab,0xf4,0x3e,0xe0,0x2e}
+UVM_INFO lk_master_driver.sv(21) @ 2285000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xbf38 size=8 R=0 W=1 data='{'h8e, 'h1d, 'h4b, 'h8c, 'h65, 'h7f, 'h8f, 'h82}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2385000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xbf38 size=8 data='{'h8e, 'h1d, 'h4b, 'h8c, 'h65, 'h7f, 'h8f, 'h82} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2385000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xbf40 data={0x94,0x7f,0x48,0x2d,0xd,0x1f,0x44,0x36}
+UVM_INFO lk_master_driver.sv(21) @ 2385000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xbf40 size=1 R=0 W=1 data='{'h94}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2415000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xbf40 size=1 data='{'h94} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2415000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xbf48 data={0xf7,0xed,0xd1,0x6c,0x5f,0xa5,0xbb,0xfe}
+UVM_INFO lk_master_driver.sv(21) @ 2415000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xbf48 size=8 R=0 W=1 data='{'hf7, 'h67, 'h6f, 'haa, 'h25, 'h47, 'h4f, 'h21}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2515000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xbf48 size=8 data='{'hf7, 'h67, 'h6f, 'haa, 'h25, 'h47, 'h4f, 'h21} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2515000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xbf50 data={0x12,0x83,0x7,0xb4,0x18,0xc3,0xa7,0x91}
+UVM_INFO lk_master_driver.sv(21) @ 2515000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xbf50 size=8 R=0 W=1 data='{'hb1, 'h46, 'h7, 'ha8, 'h5d, 'hdf, 'h1d, 'hd0}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2615000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xbf50 size=8 data='{'hb1, 'h46, 'h7, 'ha8, 'h5d, 'hdf, 'h1d, 'hd0} 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 2615000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 2615000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2615000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=4
+UVM_INFO lk_master_driver.sv(21) @ 2615000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=4 R=1 W=0 data='{'h88, 'hee, 'h82, 'hc9}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2675000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 2675000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2675000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000 data={0xc4,0x9e,0x64,0x41,0x5d,0x11,0x68,0x49}
+UVM_INFO lk_master_driver.sv(21) @ 2675000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=0 W=1 data='{'hc4, 'h3f, 'h4c, 'h11, 'h29, 'hba, 'ha4, 'hed}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2775000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=8 data='{'hc4, 'h3f, 'h4c, 'h11, 'h29, 'hba, 'ha4, 'hed} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 2775000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2775000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=4
+UVM_INFO lk_master_driver.sv(21) @ 2775000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=4 R=1 W=0 data='{'hd7, 'hc7, 'hfc, 'hfb}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2835000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(23) @ 2835000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] m_rmw_seq starting: R-M-W test at 0x0
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2835000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=1
+UVM_INFO lk_master_driver.sv(21) @ 2835000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=1 R=1 W=0 data='{'hd3}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2865000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=1 data='{'h0} 
+UVM_INFO read_modify_write_seq.sv(34) @ 2865000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W initial READ at 0x0
+UVM_INFO lk_master_write_word_seq.sv(16) @ 2865000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x0 data={0x1,0x3b,0x1a,0xc5,0x99,0xcb,0x8,0x9e}
+UVM_INFO lk_master_driver.sv(21) @ 2865000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=4 R=0 W=1 data='{'h1, 'h77, 'hfb, 'hb5}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 2925000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] SENT WRITE: addr=0x0 size=4 data='{'h1, 'h77, 'hfb, 'hb5} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2925000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=2
+UVM_INFO lk_master_driver.sv(21) @ 2925000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=1 W=0 data='{'h1c, 'h3b}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 2965000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=2 data='{'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(73) @ 2965000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W test PASSED at 0x0
+UVM_INFO incr_read_byte_seq.sv(21) @ 2965000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq [incr_read_byte_seq] m_incr_read_seq starting with count = 17
+UVM_INFO lk_master_read_word_seq.sv(27) @ 2965000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf107 size=2
+UVM_INFO lk_master_driver.sv(21) @ 2965000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf107 size=2 R=1 W=0 data='{'hd3, 'he6}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3005000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf107 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3005000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf10f size=1
+UVM_INFO lk_master_driver.sv(21) @ 3005000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf10f size=1 R=1 W=0 data='{'h3c}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3035000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf10f size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3035000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf117 size=8
+UVM_INFO lk_master_driver.sv(21) @ 3035000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf117 size=8 R=1 W=0 data='{'h1b, 'ha1, 'h28, 'h9a, 'hd9, 'hd, 'h10, 'h71}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3135000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf117 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3135000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf11f size=1
+UVM_INFO lk_master_driver.sv(21) @ 3135000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf11f size=1 R=1 W=0 data='{'h47}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3165000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf11f size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3165000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf127 size=1
+UVM_INFO lk_master_driver.sv(21) @ 3165000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf127 size=1 R=1 W=0 data='{'hb3}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3195000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf127 size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3195000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf12f size=8
+UVM_INFO lk_master_driver.sv(21) @ 3195000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf12f size=8 R=1 W=0 data='{'hac, 'h3c, 'hc8, 'h16, 'hbc, 'he4, 'h1c, 'hcc}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3295000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf12f size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3295000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf137 size=4
+UVM_INFO lk_master_driver.sv(21) @ 3295000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf137 size=4 R=1 W=0 data='{'h22, 'h60, 'hfa, 'h6d}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3355000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf137 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3355000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf13f size=1
+UVM_INFO lk_master_driver.sv(21) @ 3355000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf13f size=1 R=1 W=0 data='{'hb5}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3385000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf13f size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3385000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf147 size=8
+UVM_INFO lk_master_driver.sv(21) @ 3385000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf147 size=8 R=1 W=0 data='{'h20, 'h49, 'h5f, 'h89, 'h8c, 'h57, 'hd4, 'h15}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3485000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf147 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3485000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf14f size=4
+UVM_INFO lk_master_driver.sv(21) @ 3485000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf14f size=4 R=1 W=0 data='{'hb1, 'h92, 'h42, 'hde}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3545000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf14f size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3545000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf157 size=2
+UVM_INFO lk_master_driver.sv(21) @ 3545000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf157 size=2 R=1 W=0 data='{'hf1, 'h70}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3585000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf157 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3585000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf15f size=4
+UVM_INFO lk_master_driver.sv(21) @ 3585000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf15f size=4 R=1 W=0 data='{'h52, 'h7d, 'haa, 'hf0}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3645000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf15f size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3645000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf167 size=8
+UVM_INFO lk_master_driver.sv(21) @ 3645000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf167 size=8 R=1 W=0 data='{'h68, 'hb0, 'had, 'hd3, 'h93, 'h85, 'h3b, 'hce}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3745000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf167 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3745000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf16f size=2
+UVM_INFO lk_master_driver.sv(21) @ 3745000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf16f size=2 R=1 W=0 data='{'hd, 'h17}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3785000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf16f size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3785000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf177 size=8
+UVM_INFO lk_master_driver.sv(21) @ 3785000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf177 size=8 R=1 W=0 data='{'hf, 'hc1, 'h6a, 'h2e, 'h58, 'hb6, 'he9, 'h11}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3885000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf177 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3885000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf17f size=2
+UVM_INFO lk_master_driver.sv(21) @ 3885000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf17f size=2 R=1 W=0 data='{'h5d, 'h1e}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3925000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf17f size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 3925000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xf187 size=4
+UVM_INFO lk_master_driver.sv(21) @ 3925000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xf187 size=4 R=1 W=0 data='{'h5d, 'h72, 'hef, 'hd0}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 3985000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xf187 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 3985000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq [incr_write_byte_seq] m_incr_write_seq starting with count = 3
+UVM_INFO lk_master_write_word_seq.sv(16) @ 3985000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x10d9 data={0xe1,0x3f,0x2d,0x19,0x28,0x12,0xd6,0xfb}
+UVM_INFO lk_master_driver.sv(21) @ 3985000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x10d9 size=1 R=0 W=1 data='{'he1}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 4015000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x10d9 size=1 data='{'he1} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 4015000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x10e1 data={0xf3,0xad,0x96,0x75,0x9b,0x4e,0xa5,0x34}
+UVM_INFO lk_master_driver.sv(21) @ 4015000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x10e1 size=8 R=0 W=1 data='{'hf3, 'hef, 'hcc, 'h5d, 'h74, 'h60, 'hc9, 'h42}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 4115000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x10e1 size=8 data='{'hf3, 'hef, 'hcc, 'h5d, 'h74, 'h60, 'hc9, 'h42} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 4115000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x10e9 data={0x8c,0x43,0xa9,0xc3,0x37,0x65,0xea,0x60}
+UVM_INFO lk_master_driver.sv(21) @ 4115000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x10e9 size=1 R=0 W=1 data='{'h8c}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 4145000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x10e9 size=1 data='{'h8c} 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 4145000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 4145000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4145000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=1
+UVM_INFO lk_master_driver.sv(21) @ 4145000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=1 R=1 W=0 data='{'hdb}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4175000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=1 data='{'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 4175000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 4175000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000 data={0x4a,0x16,0x5f,0xda,0x91,0x5f,0x92,0x98}
+UVM_INFO lk_master_driver.sv(21) @ 4175000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=2 R=0 W=1 data='{'h4a, 'ha6}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 4215000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=2 data='{'h4a, 'ha6} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 4215000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4215000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=1
+UVM_INFO lk_master_driver.sv(21) @ 4215000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=1 R=1 W=0 data='{'ha6}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4245000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=1 data='{'h0} 
+UVM_INFO read_modify_write_seq.sv(23) @ 4245000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] m_rmw_seq starting: R-M-W test at 0x0
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4245000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=2
+UVM_INFO lk_master_driver.sv(21) @ 4245000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=1 W=0 data='{'h84, 'he2}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4285000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=2 data='{'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(34) @ 4285000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W initial READ at 0x0
+UVM_INFO lk_master_write_word_seq.sv(16) @ 4285000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x0 data={0xb9,0xa9,0xd8,0x77,0xc8,0x57,0x2c,0x22}
+UVM_INFO lk_master_driver.sv(21) @ 4285000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=0 W=1 data='{'hb9, 'h1f}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 4325000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] SENT WRITE: addr=0x0 size=2 data='{'hb9, 'h1f} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4325000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=2
+UVM_INFO lk_master_driver.sv(21) @ 4325000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=1 W=0 data='{'h30, 'h4a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4365000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=2 data='{'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(73) @ 4365000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W test PASSED at 0x0
+UVM_INFO incr_read_byte_seq.sv(21) @ 4365000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq [incr_read_byte_seq] m_incr_read_seq starting with count = 19
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4365000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fbd size=8
+UVM_INFO lk_master_driver.sv(21) @ 4365000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fbd size=8 R=1 W=0 data='{'h4c, 'h8b, 'h2d, 'hde, 'h8a, 'h99, 'hfe, 'h3f}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4465000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fbd size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4465000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fc5 size=1
+UVM_INFO lk_master_driver.sv(21) @ 4465000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fc5 size=1 R=1 W=0 data='{'h6e}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4495000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fc5 size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4495000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fcd size=8
+UVM_INFO lk_master_driver.sv(21) @ 4495000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fcd size=8 R=1 W=0 data='{'haa, 'ha6, 'h6c, 'h72, 'h1e, 'h31, 'h85, 'ha8}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4595000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fcd size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4595000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fd5 size=4
+UVM_INFO lk_master_driver.sv(21) @ 4595000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fd5 size=4 R=1 W=0 data='{'hd7, 'h0, 'h50, 'h6a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4655000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fd5 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4655000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fdd size=8
+UVM_INFO lk_master_driver.sv(21) @ 4655000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fdd size=8 R=1 W=0 data='{'hca, 'h8f, 'ha8, 'hb1, 'h71, 'hb3, 'h5b, 'h73}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4755000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fdd size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4755000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fe5 size=1
+UVM_INFO lk_master_driver.sv(21) @ 4755000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fe5 size=1 R=1 W=0 data='{'h79}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4785000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fe5 size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4785000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9fed size=2
+UVM_INFO lk_master_driver.sv(21) @ 4785000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9fed size=2 R=1 W=0 data='{'h38, 'h45}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4825000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9fed size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4825000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9ff5 size=8
+UVM_INFO lk_master_driver.sv(21) @ 4825000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9ff5 size=8 R=1 W=0 data='{'ha4, 'h80, 'h81, 'hb7, 'h36, 'h46, 'hd1, 'h32}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4925000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9ff5 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4925000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x9ffd size=1
+UVM_INFO lk_master_driver.sv(21) @ 4925000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9ffd size=1 R=1 W=0 data='{'h2a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 4955000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x9ffd size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 4955000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa005 size=8
+UVM_INFO lk_master_driver.sv(21) @ 4955000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa005 size=8 R=1 W=0 data='{'h95, 'hf8, 'h38, 'h80, 'h91, 'h39, 'h39, 'hf0}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5055000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa005 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5055000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa00d size=1
+UVM_INFO lk_master_driver.sv(21) @ 5055000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa00d size=1 R=1 W=0 data='{'h65}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5085000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa00d size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5085000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa015 size=8
+UVM_INFO lk_master_driver.sv(21) @ 5085000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa015 size=8 R=1 W=0 data='{'h5b, 'he9, 'hb7, 'hd8, 'hac, 'h81, 'hcb, 'hd7}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5185000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa015 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5185000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa01d size=4
+UVM_INFO lk_master_driver.sv(21) @ 5185000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa01d size=4 R=1 W=0 data='{'hfb, 'h95, 'h44, 'he8}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5245000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa01d size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5245000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa025 size=8
+UVM_INFO lk_master_driver.sv(21) @ 5245000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa025 size=8 R=1 W=0 data='{'h2a, 'h4a, 'hc, 'h48, 'h4f, 'h7a, 'hc8, 'hce}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5345000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa025 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5345000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa02d size=8
+UVM_INFO lk_master_driver.sv(21) @ 5345000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa02d size=8 R=1 W=0 data='{'h58, 'h18, 'h4, 'h69, 'h35, 'h9, 'hc, 'hf8}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5445000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa02d size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5445000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa035 size=4
+UVM_INFO lk_master_driver.sv(21) @ 5445000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa035 size=4 R=1 W=0 data='{'hff, 'h23, 'he7, 'h57}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5505000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa035 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5505000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa03d size=1
+UVM_INFO lk_master_driver.sv(21) @ 5505000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa03d size=1 R=1 W=0 data='{'h19}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5535000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa03d size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5535000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa045 size=2
+UVM_INFO lk_master_driver.sv(21) @ 5535000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa045 size=2 R=1 W=0 data='{'hb2, 'h39}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5575000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa045 size=2 data='{'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 5575000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0xa04d size=4
+UVM_INFO lk_master_driver.sv(21) @ 5575000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xa04d size=4 R=1 W=0 data='{'h7f, 'h6d, 'hfe, 'h61}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 5635000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0xa04d size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 5635000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq [incr_write_byte_seq] m_incr_write_seq starting with count = 11
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5635000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xfe0 data={0xa3,0x8b,0xfb,0xff,0x55,0x39,0x4b,0x80}
+UVM_INFO lk_master_driver.sv(21) @ 5635000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xfe0 size=8 R=0 W=1 data='{'ha3, 'hfb, 'heb, 'h9b, 'ha9, 'hdc, 'h72, 'he1}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 5735000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xfe0 size=8 data='{'ha3, 'hfb, 'heb, 'h9b, 'ha9, 'hdc, 'h72, 'he1} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5735000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xfe8 data={0x62,0x12,0xc,0xd1,0xea,0x84,0xab,0x7d}
+UVM_INFO lk_master_driver.sv(21) @ 5735000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xfe8 size=2 R=0 W=1 data='{'h62, 'h6a}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 5775000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xfe8 size=2 data='{'h62, 'h6a} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5775000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xff0 data={0x53,0x8d,0x9c,0x59,0xbe,0xc3,0xc3,0xad}
+UVM_INFO lk_master_driver.sv(21) @ 5775000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xff0 size=2 R=0 W=1 data='{'h53, 'h56}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 5815000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xff0 size=2 data='{'h53, 'h56} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5815000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0xff8 data={0xde,0xaf,0x85,0xd2,0x1e,0xaa,0x8d,0x6d}
+UVM_INFO lk_master_driver.sv(21) @ 5815000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0xff8 size=2 R=0 W=1 data='{'hde, 'h3c}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 5855000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0xff8 size=2 data='{'hde, 'h3c} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5855000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000 data={0xa6,0xbb,0x3b,0x50,0xb2,0x64,0x8c,0x62}
+UVM_INFO lk_master_driver.sv(21) @ 5855000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=0 W=1 data='{'ha6, 'hb9, 'hfd, 'hf6, 'h19, 'h5e, 'he7, 'h95}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 5955000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=8 data='{'ha6, 'hb9, 'hfd, 'hf6, 'h19, 'h5e, 'he7, 'h95} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5955000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1008 data={0x2e,0x58,0x81,0x49,0x94,0x48,0xd4,0x25}
+UVM_INFO lk_master_driver.sv(21) @ 5955000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1008 size=2 R=0 W=1 data='{'h2e, 'he6}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 5995000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1008 size=2 data='{'h2e, 'he6} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 5995000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1010 data={0xc9,0x7a,0x6d,0x4f,0x1c,0xec,0xfa,0x54}
+UVM_INFO lk_master_driver.sv(21) @ 5995000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1010 size=1 R=0 W=1 data='{'hc9}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6025000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1010 size=1 data='{'hc9} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 6025000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1018 data={0x58,0xaf,0xbc,0x13,0x8c,0x26,0x86,0x9c}
+UVM_INFO lk_master_driver.sv(21) @ 6025000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1018 size=8 R=0 W=1 data='{'h58, 'h52, 'h11, 'hd4, 'hef, 'hfa, 'h7d, 'hfc}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6125000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1018 size=8 data='{'h58, 'h52, 'h11, 'hd4, 'hef, 'hfa, 'h7d, 'hfc} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 6125000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1020 data={0x1f,0xf8,0xd7,0xdb,0x58,0x11,0x9a,0x19}
+UVM_INFO lk_master_driver.sv(21) @ 6125000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1020 size=8 R=0 W=1 data='{'h1f, 'h5b, 'h73, 'h29, 'h64, 'hdf, 'h8, 'h56}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6225000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1020 size=8 data='{'h1f, 'h5b, 'h73, 'h29, 'h64, 'hdf, 'h8, 'h56} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 6225000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1028 data={0x6e,0xda,0x21,0xd,0x21,0x4,0x9d,0x41}
+UVM_INFO lk_master_driver.sv(21) @ 6225000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1028 size=8 R=0 W=1 data='{'h6e, 'hbf, 'hb4, 'h8, 'h1, 'h18, 'h65, 'h5a}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6325000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1028 size=8 data='{'h6e, 'hbf, 'hb4, 'h8, 'h1, 'h18, 'h65, 'h5a} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 6325000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1030 data={0xec,0xfe,0xca,0xd4,0x32,0xdc,0xbf,0x42}
+UVM_INFO lk_master_driver.sv(21) @ 6325000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1030 size=2 R=0 W=1 data='{'hec, 'hcd}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6365000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1030 size=2 data='{'hec, 'hcd} 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 6365000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 6365000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6365000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=1
+UVM_INFO lk_master_driver.sv(21) @ 6365000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=1 R=1 W=0 data='{'hf6}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6395000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=1 data='{'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 6395000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 6395000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000 data={0xbd,0x42,0x8d,0xff,0x9e,0x54,0x87,0xb7}
+UVM_INFO lk_master_driver.sv(21) @ 6395000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=1 R=0 W=1 data='{'hbd}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6425000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=1 data='{'hbd} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 6425000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6425000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=4
+UVM_INFO lk_master_driver.sv(21) @ 6425000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=4 R=1 W=0 data='{'h75, 'hbc, 'hda, 'h9c}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6485000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(23) @ 6485000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] m_rmw_seq starting: R-M-W test at 0x0
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6485000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=1
+UVM_INFO lk_master_driver.sv(21) @ 6485000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=1 R=1 W=0 data='{'h8a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6515000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=1 data='{'h0} 
+UVM_INFO read_modify_write_seq.sv(34) @ 6515000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W initial READ at 0x0
+UVM_INFO lk_master_write_word_seq.sv(16) @ 6515000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x0 data={0x2c,0xa7,0x15,0x5a,0x2b,0x5c,0x55,0x4f}
+UVM_INFO lk_master_driver.sv(21) @ 6515000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=0 W=1 data='{'h2c, 'h42}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 6555000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] SENT WRITE: addr=0x0 size=2 data='{'h2c, 'h42} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6555000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=1
+UVM_INFO lk_master_driver.sv(21) @ 6555000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=1 R=1 W=0 data='{'h4a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6585000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=1 data='{'h0} 
+UVM_INFO read_modify_write_seq.sv(73) @ 6585000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W test PASSED at 0x0
+UVM_INFO incr_read_byte_seq.sv(21) @ 6585000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq [incr_read_byte_seq] m_incr_read_seq starting with count = 11
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6585000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28c7 size=4
+UVM_INFO lk_master_driver.sv(21) @ 6585000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28c7 size=4 R=1 W=0 data='{'h69, 'h63, 'hbb, 'hb4}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6645000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28c7 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6645000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28cf size=4
+UVM_INFO lk_master_driver.sv(21) @ 6645000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28cf size=4 R=1 W=0 data='{'hbe, 'h5e, 'h9d, 'ha9}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6705000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28cf size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6705000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28d7 size=8
+UVM_INFO lk_master_driver.sv(21) @ 6705000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28d7 size=8 R=1 W=0 data='{'ha8, 'h7b, 'h2d, 'h71, 'h60, 'h99, 'h6e, 'h85}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6805000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28d7 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6805000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28df size=4
+UVM_INFO lk_master_driver.sv(21) @ 6805000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28df size=4 R=1 W=0 data='{'h6c, 'he6, 'hee, 'hf1}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6865000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28df size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6865000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28e7 size=1
+UVM_INFO lk_master_driver.sv(21) @ 6865000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28e7 size=1 R=1 W=0 data='{'hf1}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6895000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28e7 size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6895000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28ef size=4
+UVM_INFO lk_master_driver.sv(21) @ 6895000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28ef size=4 R=1 W=0 data='{'hf4, 'h92, 'h6c, 'h6a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 6955000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28ef size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 6955000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28f7 size=8
+UVM_INFO lk_master_driver.sv(21) @ 6955000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28f7 size=8 R=1 W=0 data='{'h28, 'h6e, 'h5, 'h30, 'h2c, 'h27, 'hd5, 'hea}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 7055000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28f7 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 7055000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x28ff size=8
+UVM_INFO lk_master_driver.sv(21) @ 7055000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x28ff size=8 R=1 W=0 data='{'h8f, 'h5, 'h70, 'h95, 'h6c, 'h4b, 'hb4, 'ha5}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 7155000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x28ff size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 7155000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x2907 size=8
+UVM_INFO lk_master_driver.sv(21) @ 7155000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x2907 size=8 R=1 W=0 data='{'hac, 'ha4, 'h4f, 'h4c, 'h3d, 'h9c, 'hd2, 'h33}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 7255000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x2907 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 7255000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x290f size=1
+UVM_INFO lk_master_driver.sv(21) @ 7255000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x290f size=1 R=1 W=0 data='{'ha2}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 7285000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x290f size=1 data='{'h0} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 7285000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x2917 size=4
+UVM_INFO lk_master_driver.sv(21) @ 7285000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x2917 size=4 R=1 W=0 data='{'h63, 'h8c, 'hfd, 'hc5}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 7345000: uvm_test_top.env.master_agent.sequencer@@m_incr_read_seq.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x2917 size=4 data='{'h0, 'h0, 'h0, 'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 7345000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq [incr_write_byte_seq] m_incr_write_seq starting with count = 15
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7345000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94ab data={0x51,0xcd,0x50,0xf0,0x3d,0xc1,0x1e,0x4c}
+UVM_INFO lk_master_driver.sv(21) @ 7345000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94ab size=4 R=0 W=1 data='{'h51, 'hb, 'hd9, 'hfc}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7405000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94ab size=4 data='{'h51, 'hb, 'hd9, 'hfc} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7405000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94b3 data={0x7b,0xb2,0x96,0xf3,0x84,0x34,0x29,0x2d}
+UVM_INFO lk_master_driver.sv(21) @ 7405000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94b3 size=4 R=0 W=1 data='{'h7b, 'h99, 'h6b, 'h21}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7465000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94b3 size=4 data='{'h7b, 'h99, 'h6b, 'h21} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7465000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94bb data={0xe1,0xea,0xef,0x14,0x2a,0x21,0x2b,0x38}
+UVM_INFO lk_master_driver.sv(21) @ 7465000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94bb size=2 R=0 W=1 data='{'he1, 'he}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7505000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94bb size=2 data='{'he1, 'he} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7505000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94c3 data={0x65,0xf6,0x18,0xb4,0xf0,0x24,0x8a,0xc0}
+UVM_INFO lk_master_driver.sv(21) @ 7505000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94c3 size=1 R=0 W=1 data='{'h65}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7535000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94c3 size=1 data='{'h65} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7535000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94cb data={0x62,0x3f,0x55,0x81,0xa2,0x68,0x7a,0xf}
+UVM_INFO lk_master_driver.sv(21) @ 7535000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94cb size=1 R=0 W=1 data='{'h62}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7565000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94cb size=1 data='{'h62} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7565000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94d3 data={0x58,0x4b,0x4c,0x75,0x6d,0x32,0x16,0xe7}
+UVM_INFO lk_master_driver.sv(21) @ 7565000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94d3 size=1 R=0 W=1 data='{'h58}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7595000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94d3 size=1 data='{'h58} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7595000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94db data={0xd9,0x4d,0x12,0xe6,0x87,0xeb,0x73,0x7e}
+UVM_INFO lk_master_driver.sv(21) @ 7595000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94db size=2 R=0 W=1 data='{'hd9, 'h60}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7635000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94db size=2 data='{'hd9, 'h60} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7635000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94e3 data={0x70,0x4c,0x7b,0x64,0x72,0xe4,0x19,0x1f}
+UVM_INFO lk_master_driver.sv(21) @ 7635000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94e3 size=8 R=0 W=1 data='{'h70, 'h74, 'h9d, 'h7e, 'h59, 'h98, 'h24, 'h75}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7735000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94e3 size=8 data='{'h70, 'h74, 'h9d, 'h7e, 'h59, 'h98, 'h24, 'h75} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7735000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94eb data={0x17,0x1e,0x86,0x6c,0x99,0x34,0xbb,0x40}
+UVM_INFO lk_master_driver.sv(21) @ 7735000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94eb size=8 R=0 W=1 data='{'h17, 'hf9, 'hc, 'h2f, 'hbe, 'h91, 'hb8, 'h9}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7835000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94eb size=8 data='{'h17, 'hf9, 'hc, 'h2f, 'hbe, 'h91, 'hb8, 'h9} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7835000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94f3 data={0xbb,0xee,0x2b,0xeb,0x28,0xad,0xa4,0x9e}
+UVM_INFO lk_master_driver.sv(21) @ 7835000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94f3 size=8 R=0 W=1 data='{'hbb, 'h1f, 'h30, 'h9b, 'hc7, 'h67, 'h9f, 'hfb}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7935000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94f3 size=8 data='{'hbb, 'h1f, 'h30, 'h9b, 'hc7, 'h67, 'h9f, 'hfb} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7935000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x94fb data={0x93,0x6,0x44,0x7b,0x1a,0x73,0x51,0xbc}
+UVM_INFO lk_master_driver.sv(21) @ 7935000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x94fb size=2 R=0 W=1 data='{'h93, 'hd0}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 7975000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x94fb size=2 data='{'h93, 'hd0} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 7975000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x9503 data={0xc9,0xdf,0xf7,0x95,0x98,0xac,0xa3,0xa0}
+UVM_INFO lk_master_driver.sv(21) @ 7975000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9503 size=8 R=0 W=1 data='{'hc9, 'ha2, 'h23, 'h99, 'hbd, 'h95, 'h8f, 'hff}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 8075000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x9503 size=8 data='{'hc9, 'ha2, 'h23, 'h99, 'hbd, 'h95, 'h8f, 'hff} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 8075000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x950b data={0xef,0xb1,0xf0,0x30,0x36,0x1d,0x13,0x28}
+UVM_INFO lk_master_driver.sv(21) @ 8075000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x950b size=8 R=0 W=1 data='{'h30, 'hb1, 'hda, 'hca, 'he1, 'h13, 'hcd, 'hbe}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 8175000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x950b size=8 data='{'h30, 'hb1, 'hda, 'hca, 'he1, 'h13, 'hcd, 'hbe} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 8175000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x9513 data={0x46,0x3e,0x2c,0xa5,0x7a,0xe3,0x5c,0x8c}
+UVM_INFO lk_master_driver.sv(21) @ 8175000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x9513 size=8 R=0 W=1 data='{'h46, 'ha7, 'h4b, 'ha8, 'h27, 'he0, 'ha1, 'hfb}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 8275000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x9513 size=8 data='{'h46, 'ha7, 'h4b, 'ha8, 'h27, 'he0, 'ha1, 'hfb} 
+UVM_INFO lk_master_write_word_seq.sv(16) @ 8275000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x951b data={0x2f,0xbd,0x4d,0x7a,0x5e,0x3f,0xdf,0x6a}
+UVM_INFO lk_master_driver.sv(21) @ 8275000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x951b size=2 R=0 W=1 data='{'h2f, 'hed}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 8315000: uvm_test_top.env.master_agent.sequencer@@m_incr_write_seq.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x951b size=2 data='{'h2f, 'hed} 
+UVM_INFO incr_read_write_read_seq.sv(21) @ 8315000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq [incr_read_write_read_seq] m_incr_rwr_seq starting sequence
+UVM_INFO incr_read_byte_seq.sv(21) @ 8315000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0 [incr_read_byte_seq] m_incr_rwr_seq.read0 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 8315000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=1
+UVM_INFO lk_master_driver.sv(21) @ 8315000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=1 R=1 W=0 data='{'h47}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 8345000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read0.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=1 data='{'h0} 
+UVM_INFO incr_write_byte_seq.sv(22) @ 8345000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0 [incr_write_byte_seq] m_incr_rwr_seq.write0 starting with count = 1
+UVM_INFO lk_master_write_word_seq.sv(16) @ 8345000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x1000 data={0x4c,0x91,0xcb,0x5d,0x8,0xba,0x50,0xde}
+UVM_INFO lk_master_driver.sv(21) @ 8345000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=4 R=0 W=1 data='{'h4c, 'h63, 'hc1, 'h26}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 8405000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.write0.master_write_word_seq0 [MSTR_SEQ] SENT WRITE: addr=0x1000 size=4 data='{'h4c, 'h63, 'hc1, 'h26} 
+UVM_INFO incr_read_byte_seq.sv(21) @ 8405000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1 [incr_read_byte_seq] m_incr_rwr_seq.read1 starting with count = 1
+UVM_INFO lk_master_read_word_seq.sv(27) @ 8405000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] REQ  READ : addr=0x1000 size=8
+UVM_INFO lk_master_driver.sv(21) @ 8405000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x1000 size=8 R=1 W=0 data='{'h7f, 'h35, 'h83, 'he5, 'h64, 'h8a, 'he0, 'h1a}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 8505000: uvm_test_top.env.master_agent.sequencer@@m_incr_rwr_seq.read1.master_read_word_seq0 [MSTR_SEQ] RESP READ : addr=0x1000 size=8 data='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(23) @ 8505000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] m_rmw_seq starting: R-M-W test at 0x0
+UVM_INFO lk_master_read_word_seq.sv(27) @ 8505000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=2
+UVM_INFO lk_master_driver.sv(21) @ 8505000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=2 R=1 W=0 data='{'ha2, 'hc6}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 8545000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=2 data='{'h0, 'h0} 
+UVM_INFO read_modify_write_seq.sv(34) @ 8545000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W initial READ at 0x0
+UVM_INFO lk_master_write_word_seq.sv(16) @ 8545000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] REQ  WRITE: addr=0x0 data={0xbc,0x4e,0xa3,0x93,0x19,0x1f,0x40,0x5d}
+UVM_INFO lk_master_driver.sv(21) @ 8545000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=1 R=0 W=1 data='{'hbc}  err=0
+UVM_INFO lk_master_write_word_seq.sv(63) @ 8575000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.write_byte_seq0 [MSTR_SEQ] SENT WRITE: addr=0x0 size=1 data='{'hbc} 
+UVM_INFO lk_master_read_word_seq.sv(27) @ 8575000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] REQ  READ : addr=0x0 size=1
+UVM_INFO lk_master_driver.sv(21) @ 8575000: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x0 size=1 R=1 W=0 data='{'h3b}  err=0
+UVM_INFO lk_master_read_word_seq.sv(35) @ 8605000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq.read_byte_seq0 [MSTR_SEQ] RESP READ : addr=0x0 size=1 data='{'h0} 
+UVM_INFO read_modify_write_seq.sv(73) @ 8605000: uvm_test_top.env.master_agent.sequencer@@m_rmw_seq [read_modify_write_seq] R-M-W test PASSED at 0x0
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 8605000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO lk_coverage.sv(200) @ 8605000: uvm_test_top.env.coverage [LK_COVERAGE] === Coverage Report ===
+UVM_INFO lk_coverage.sv(201) @ 8605000: uvm_test_top.env.coverage [LK_COVERAGE] Transaction CG: 51.39 %
+UVM_INFO lk_coverage.sv(202) @ 8605000: uvm_test_top.env.coverage [LK_COVERAGE] Data Beat CG  : 58.33 %
+UVM_INFO lk_scoreboard.sv(62) @ 8605000: uvm_test_top.env.scoreboard [SCOREBOARD] Final Report: 60 writes, 3 reads, 0 mismatches
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 8605000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 8605000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  526
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[LK_COVERAGE]     3
+[MSTR_DRV]   148
+[MSTR_MON]    18
+[MSTR_SEQ]   296
+[RNTST]     1
+[SCOREBOARD]     1
+[SLV_DRV]     2
+[SLV_MON]     5
+[SLV_SEQ]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+[VERDI_TR_AUTO]     1
+[incr_read_byte_seq]    15
+[incr_read_write_read_seq]     5
+[incr_write_byte_seq]    10
+[read_modify_write_seq]    15
+
+$finish called from file "/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time              8605000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 8605000 ps
+CPU Time:      0.390 seconds;       Data structure size:   0.7Mb
+Fri Nov 21 10:09:23 2025

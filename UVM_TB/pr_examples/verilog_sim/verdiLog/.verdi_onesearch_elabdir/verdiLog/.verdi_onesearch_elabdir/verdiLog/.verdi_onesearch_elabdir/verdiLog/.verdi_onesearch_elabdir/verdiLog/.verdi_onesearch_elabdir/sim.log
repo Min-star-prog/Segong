@@ -1,0 +1,44 @@
+Command: /DATA/home/edu035/UVM_TB/pr_examples/verilog_sim/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 24 11:37 2025
+[                   0] start tracing verilog_sim.fsdb...
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'verilog_sim.fsdb'
+*Verdi* : Begin traversing the scopes, layer (0).
+*Verdi* : End of traversing.
+*Verdi* : Begin traversing the scope (tb_verilog.u0), layer (1).
+*Verdi* : Enable +mda dumping.
+*Verdi* : End of traversing.
+FIFO_WR, cnt :           0, data : 40248100    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           0, data : 4024815a
+FIFO_WR, cnt :           1, data : 10096300    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           1, data : 10096301
+FIFO_WR, cnt :           2, data : 200d8d00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           2, data : 200d8d8d
+FIFO_WR, cnt :           3, data : 40651200    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           3, data : 40651288
+FIFO_WR, cnt :           4, data : 80010d00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           4, data : 80010d0c
+FIFO_WR, cnt :           5, data : 80763d00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           5, data : 80763d4b
+FIFO_WR, cnt :           6, data : 10ed8c00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           6, data : 10ed8c8c
+FIFO_WR, cnt :           7, data : 80f9c600    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           7, data : 80f9c63f
+FIFO_WR, cnt :           8, data : 40c5aa00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           8, data : 40c5aa10
+FIFO_WR, cnt :           9, data : 80e57700    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :           9, data : 80e57792
+FIFO_WR, cnt :          10, data : 20128f00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :          10, data : 20128f9f
+FIFO_WR, cnt :          11, data : 40f2ce00    ----------------------------------------
+----------------------------------------    FIFO_RD, cnt :          11, data : 40f2ce01
+$finish called from file "../verilog_tb/tb_verilog.v", line 144.
+$finish at simulation time               390000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 390000 ps
+CPU Time:      0.150 seconds;       Data structure size:   0.0Mb
+Wed Sep 24 11:37:05 2025

@@ -1,0 +1,30 @@
+Command: /DATA/home/edu035/UVM_TB/SV_EXAMPLES/func_cov/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 24 11:43 2025
+sa =  0, da =  0
+sa =  1, da =  2
+sa =  2, da =  4
+sa =  3, da =  6
+sa =  4, da =  8
+sa =  5, da = 10
+sa =  6, da = 12
+sa =  7, da = 14
+sa =  8, da =  0
+sa =  9, da =  2
+sa = 10, da =  4
+sa = 11, da =  6
+sa = 12, da =  8
+sa = 13, da = 10
+sa = 14, da = 12
+sa = 15, da = 14
+sa =  0, da =  0
+sa =  1, da =  2
+sa =  2, da =  4
+sa =  3, da =  6
+$finish called from file "tb_top.sv", line 44.
+$finish at simulation time                  780
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 780 ns
+CPU Time:      0.150 seconds;       Data structure size:   0.0Mb
+Wed Sep 24 11:43:42 2025

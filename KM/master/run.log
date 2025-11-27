@@ -1,0 +1,307 @@
+Command: /DATA/home/edu035/LM/lk/lk_project/master/./simv +UVM_TESTNAME=lk_master_test -l run.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Nov  3 13:37 2025
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'test.fsdb'
+*Verdi* : Begin traversing the scope (lk_tb_top), layer (0).
+*Verdi* : End of traversing.
+UVM_INFO @ 0: reporter [RNTST] Running test lk_master_test...
+UVM_INFO lk_master_driver.sv(27) @ 0: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @576                                       
+  addr                         integral            16    'h134f                                     
+  read                         integral            1     'h0                                        
+  write                        integral            1     'h1                                        
+  size                         integral            32    'h4                                        
+  data                         da(integral)        4     -                                          
+    [0]                        integral            8     'hce                                       
+    [1]                        integral            8     'hc2                                       
+    [2]                        integral            8     'h5d                                       
+    [3]                        integral            8     'h96                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h1                                        
+  begin_time                   time                64    0                                          
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 35: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @608                                       
+  addr                         integral            16    'h5436                                     
+  read                         integral            1     'h0                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h4                                        
+  data                         da(integral)        4     -                                          
+    [0]                        integral            8     'hde                                       
+    [1]                        integral            8     'h5e                                       
+    [2]                        integral            8     'ha0                                       
+    [3]                        integral            8     'h8f                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    35                                         
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 75: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @614                                       
+  addr                         integral            16    'h17c8                                     
+  read                         integral            1     'h1                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h2                                        
+  data                         da(integral)        2     -                                          
+    [0]                        integral            8     'h74                                       
+    [1]                        integral            8     'h29                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    75                                         
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 95: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @620                                       
+  addr                         integral            16    'hbfc2                                     
+  read                         integral            1     'h0                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h4                                        
+  data                         da(integral)        4     -                                          
+    [0]                        integral            8     'h88                                       
+    [1]                        integral            8     'h73                                       
+    [2]                        integral            8     'h95                                       
+    [3]                        integral            8     'hf2                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    95                                         
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 135: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @626                                       
+  addr                         integral            16    'h7b7a                                     
+  read                         integral            1     'h1                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h2                                        
+  data                         da(integral)        2     -                                          
+    [0]                        integral            8     'h2b                                       
+    [1]                        integral            8     'ha6                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    135                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 155: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @632                                       
+  addr                         integral            16    'h4766                                     
+  read                         integral            1     'h0                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h8                                        
+  data                         da(integral)        8     -                                          
+    [0]                        integral            8     'h83                                       
+    [1]                        integral            8     'h8a                                       
+    [2]                        integral            8     'h69                                       
+    [3]                        integral            8     'h28                                       
+    [4]                        integral            8     'ha2                                       
+    [5]                        integral            8     'ha2                                       
+    [6]                        integral            8     'hde                                       
+    [7]                        integral            8     'he0                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    155                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 235: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @638                                       
+  addr                         integral            16    'hd188                                     
+  read                         integral            1     'h0                                        
+  write                        integral            1     'h1                                        
+  size                         integral            32    'h8                                        
+  data                         da(integral)        8     -                                          
+    [0]                        integral            8     'hbe                                       
+    [1]                        integral            8     'h8c                                       
+    [2]                        integral            8     'h2e                                       
+    [3]                        integral            8     'h8c                                       
+    [4]                        integral            8     'hb2                                       
+    [5]                        integral            8     'ha5                                       
+    [6]                        integral            8     'h65                                       
+    [7]                        integral            8     'h64                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    235                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 315: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @644                                       
+  addr                         integral            16    'h6161                                     
+  read                         integral            1     'h0                                        
+  write                        integral            1     'h1                                        
+  size                         integral            32    'h4                                        
+  data                         da(integral)        4     -                                          
+    [0]                        integral            8     'h6b                                       
+    [1]                        integral            8     'h43                                       
+    [2]                        integral            8     'hdd                                       
+    [3]                        integral            8     'h7e                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h1                                        
+  begin_time                   time                64    315                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 355: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @650                                       
+  addr                         integral            16    'h433a                                     
+  read                         integral            1     'h1                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h2                                        
+  data                         da(integral)        2     -                                          
+    [0]                        integral            8     'h75                                       
+    [1]                        integral            8     'hfd                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h1                                        
+  begin_time                   time                64    355                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_driver.sv(27) @ 375: uvm_test_top.env.master_agent.driver [DRIVER] Driving transaction: ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @656                                       
+  addr                         integral            16    'hdac7                                     
+  read                         integral            1     'h1                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h1                                        
+  data                         da(integral)        1     -                                          
+    [0]                        integral            8     'hf9                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    375                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO lk_master_sequence.sv(23) @ 385: uvm_test_top.env.master_agent.sequencer@@seq [SEQ] Randomized tr. ----------------------------------------------------------------------------------------------------
+Name                           Type                Size  Value                                      
+----------------------------------------------------------------------------------------------------
+tr                             lk_master_transfer  -     @656                                       
+  addr                         integral            16    'hdac7                                     
+  read                         integral            1     'h1                                        
+  write                        integral            1     'h0                                        
+  size                         integral            32    'h1                                        
+  data                         da(integral)        1     -                                          
+    [0]                        integral            8     'hf9                                       
+  wait_state                   da(integral)        0     -                                          
+  error                        integral            1     'h0                                        
+  begin_time                   time                64    375                                        
+  end_time                     time                64    385                                        
+  depth                        int                 32    'd2                                        
+  parent sequence (name)       string              3     seq                                        
+  parent sequence (full name)  string              43    uvm_test_top.env.master_agent.sequencer.seq
+  sequencer                    string              39    uvm_test_top.env.master_agent.sequencer    
+----------------------------------------------------------------------------------------------------
+
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 385: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 385: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 385: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   15
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[DRIVER]    10
+[RNTST]     1
+[SEQ]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+
+$finish called from file "/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time                  385
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 385
+CPU Time:      0.190 seconds;       Data structure size:   0.6Mb
+Mon Nov  3 13:37:12 2025

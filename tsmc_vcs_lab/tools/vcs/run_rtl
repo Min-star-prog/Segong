@@ -1,0 +1,1 @@
+vcs -R -full64 -gui <rtl_file> <testbench_file> -timescale=1ns/1ps

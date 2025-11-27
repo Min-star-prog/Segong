@@ -1,0 +1,10 @@
+Command: /DATA/home/edu035/UVM_TB/missions/mission_2/sim/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 23 09:30 2025
+$finish called from file "../tb/test_prog.sv", line 6.
+$finish at simulation time                25000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 25000 ps
+CPU Time:      0.140 seconds;       Data structure size:   0.0Mb
+Tue Sep 23 09:30:55 2025

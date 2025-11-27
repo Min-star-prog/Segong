@@ -1,0 +1,7 @@
+# YES
+./check_pw.sh '^$5678*A'
+./check_pw.sh '12345678$A'
+
+# NO
+./check_pw.sh '123456789#'
+./check_pw.sh '^$58*A'

@@ -1,0 +1,9 @@
+#@ # 
+#@ # Running lc_shell Version S-2021.06 for linux64 -- May 30, 2021
+#@ # Date:   Fri Jul 11 08:21:36 2025
+#@ # Run by: hyl5543@localhost.localdomain
+#@ 
+
+read_lib NanGate_15nm_OCL_typical_conditional_ccs.lib
+read_op_cond opcond_typical.ocd
+exit

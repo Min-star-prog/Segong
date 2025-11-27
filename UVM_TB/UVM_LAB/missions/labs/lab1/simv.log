@@ -1,0 +1,77 @@
+Command: /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab1/./simv +ntb_random_seed=1 -l simv.log +UVM_TESTNAME=test_base +UVM_VERBOSITY=UVM_HIGH +uvm_set_verbosity=*,TOPOLOGY,UVM_NONE,time,0 + +UVM_TR_RECORD +UVM_LOG_RECORD
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 25 09:56 2025
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO test_collection.sv(5) @ 0.0ns: uvm_test_top [TRACE] test.\test_base::new 
+UVM_INFO @ 0.0ns: reporter [RNTST] Running test test_base...
+UVM_INFO test_collection.sv(22) @ 0.0ns: uvm_test_top [TRACE] test.\test_base::build_phase 
+UVM_INFO router_env.sv(10) @ 0.0ns: uvm_test_top.env [TRACE] test.\router_env::new 
+UVM_INFO router_env.sv(15) @ 0.0ns: uvm_test_top.env [TRACE] test.\router_env::build_phase 
+UVM_INFO input_agent.sv(21) @ 0.0ns: uvm_test_top.env.i_agt [TRACE] test.\input_agent::new 
+UVM_INFO input_agent.sv(26) @ 0.0ns: uvm_test_top.env.i_agt [TRACE] test.\input_agent::build_phase 
+UVM_INFO driver.sv(24) @ 0.0ns: uvm_test_top.env.i_agt.drv [TRACE] test.\driver::new 
+UVM_INFO input_agent.sv(38) @ 0.0ns: uvm_test_top.env.i_agt [TRACE] test.\input_agent::connect_phase 
+UVM_INFO test_collection.sv(10) @ 0.0ns: uvm_test_top [TRACE] test.\test_base::start_of_simulation_phase 
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_factory.svh(1645) @ 0.0ns: reporter [UVM/FACTORY/PRINT] 
+#### Factory Configuration (*)
+
+  No instance or type overrides are registered with this factory
+
+All types registered with the factory: 58 total
+  Type Name
+  ---------
+  driver
+  input_agent
+  packet
+  router_env
+  snps_uvm_reg_bank_group
+  snps_uvm_reg_map
+  test_base
+(*) Types with no associated type name will be printed as <unknown>
+
+####
+
+
+UVM_INFO driver.sv(39) @ 0.0ns: uvm_test_top.env.i_agt.drv [TRACE] test.\driver::run_phase 
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 0.0ns: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   13
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TRACE]    10
+[UVM/FACTORY/PRINT]     1
+[UVM/RELNOTES]     1
+
+$finish called from file "/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time      0.0ns
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 0
+CPU Time:      0.160 seconds;       Data structure size:   0.2Mb
+Thu Sep 25 09:56:31 2025

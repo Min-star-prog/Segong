@@ -1,0 +1,5 @@
+{"vcs1":{"timestamp_begin":1756431986.802689483, "rt":0.07, "ut":0.04, "st":0.02}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1756431986.606443379}
+{"VCS_COMP_START_TIME": 1756431986.606443379}
+{"VCS_COMP_END_TIME": 1756431986.897051211}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -debug_acc+pp+dmptf -debug_region+cell+encrypt -timescale=1ns/1ps /DATA/home/edu035/lowpower_lab/01_rtl/adder.v /DATA/home/edu035/lowpower_lab/01_rtl/tb_adder.v -top tb_adder -o simv"}

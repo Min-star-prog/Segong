@@ -1,0 +1,12 @@
+## print 0
+./phone.sh 010-123-4567
+./phone.sh 010-2235-2234
+./phone.sh 011-234-2345
+./phone.sh 016-2234-6789
+
+## print 1
+./phone.sh 014-234-6789
+./phone.sh 1234-4567-1111
+./phone.sh 0123456789
+./phone.sh 010/334/2345
+./phone.sh HP:010-123-4567

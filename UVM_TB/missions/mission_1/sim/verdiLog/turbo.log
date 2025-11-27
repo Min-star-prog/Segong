@@ -1,0 +1,2 @@
+Command Line: /tools/synopsys/verdi/V-2023.12-SP2-8/platform/LINUXAMD64/bin/Novas -ssf verilog_sim.fsdb -dbdir simv.daidir
+uname(Linux SGP3 4.18.0-372.9.1.el8.x86_64 #1 SMP Fri Apr 15 22:12:19 EDT 2022 x86_64)Signal SIGHUP is received. Shutting down...delta 404717568 404717568 total 1079934976 1079934976

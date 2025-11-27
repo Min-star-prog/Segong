@@ -1,0 +1,26 @@
+<session version="1.1" release="V-2023.12-SP2-8" timestp="2025-09-24 02:37:37 GMT">
+  <info>
+    <attr name="datetime" value="Wed Sep 24 11:40:02 2025
+"/>
+    <attr name="command" value="urg -dir ./simv.vdb"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Group" value="46.0938%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="$unit::fcoverage::tr_cg">
+      <metric name="Group" value="46.0938%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+  </scope>
+  </old_coverage>
+</session>

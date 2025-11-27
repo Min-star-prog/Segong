@@ -1,0 +1,167 @@
+@verdi rc file Version 1.0
+[General]
+saveDB = TRUE
+relativePath = FALSE
+saveSingleView = FALSE
+saveNWaveWinId = 
+VerdiVersion = Verdi_V-2023.12-SP2-8
+[KeyNote]
+Line1 = Automatic Backup 0
+Line2 = Save Open Database Information: Yes
+Line3 = Path Option: Absolute Paths
+Line4 = Windows Option: All Windows
+[OneSearch]
+isExisted = TRUE
+[TestBench]
+ConstrViewShow = 0
+InherViewShow = 0
+FSDBMsgShow = 0
+AnnotationShow = 0
+Console = FALSE
+powerDumped = 0
+[Verdi_1]
+workMode = transactionDebug
+[fusa]
+fdb_server = 
+fdb_proj = 
+fdb_campaign = 
+fdb_tool = 
+[hb]
+postSimFile = /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab3/novas.fsdb
+syncTime = 0
+viewport = 8 31 1920 1009 0 0 166 899
+activeNode = "uvm_custom_install_verdi_recording.retrieve_mem_map_info._map.m_sequencer"
+activeScope = "uvm_custom_install_verdi_recording.retrieve_mem_map_info._map.m_sequencer.start_phase_sequence"
+activeFile = "/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/seq/uvm_sequencer_base.svh#inc__uvm_pkg__86#"
+interactiveMode = False
+viewType = Source
+simulatorMode = False
+sourceBeginLine = 1500
+baMode = False
+srcLineNum = True
+AutoWrap = True
+IdentifyFalseLogic = False
+syncSignal = False
+traceMode = Hierarchical
+showTraceInSchema = True
+paMode = False
+funcMode = False
+powerAwareAnnot = True
+safetyAwareAnnot = True
+amsAnnot = True
+DnDtraceCrossHierOnly = True
+leadingZero = False
+signalPane = False
+SourceVerticalScrollLines = 5
+Scope1 = "uvm_custom_install_verdi_recording.retrieve_mem_map_info._map.m_sequencer.start_phase_sequence"
+Scope2 = "router_test_top"
+rangeSelection = 1505 1505 1 5 1 1
+sdfCheckUndef = FALSE
+simFlow = FALSE
+[hb.design]
+importCmd = "-sverilog" "-ntb_opts" "uvm-1.2" "../../rtl/router.sv" "../../rtl/router_io.sv" "../../rtl/ral/host_io.sv" "../../rtl/reset_io.sv" "../../rtl/router_test_top.sv" "./packages/router_stimulus_pkg.sv" "./packages/router_env_pkg.sv" "./packages/router_test_pk\
+g.sv" "./test.sv" "-l" "simv.log" "+UVM_TESTNAME=test_base" "+UVM_VERBOSITY=UVM_MEDIUM" "+" "+" "+UVM_TR_RECORD" "+UVM_LOG_RECORD" "+ntb_random_seed=1" 
+invokeDir = /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab3
+[hb.sourceTab.1]
+scope = uvm_custom_install_verdi_recording.retrieve_mem_map_info._map.m_sequencer.start_phase_sequence
+File = /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/seq/uvm_sequencer_base.svh#inc__uvm_pkg__86#
+Line = 1501
+[nMemoryManager]
+WaveformFile = /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab3/novas.fsdb
+UserActionNum = 0
+nMemWindowNum = 0
+[paBrowser.0]
+viewport = 0 25 1750 595
+fsdb = /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab3/novas.fsdb
+viewAllDetailsTreeItem = false
+checkedAttributes = 
+expandedAttributes = 
+radixAttributes = 
+detailsTreeColWidth = 191,11,0
+commonStreamRowHeight = 32
+UTBDisplayType = true
+stream1 = $trans_root/uvm_test_top/env/i_agt/sqr
+stream2 = $trans_root/uvm_test_top/env/i_agt/drv
+drawOffsetHeight = 1678
+drawOffsetWidth = 0
+drawTimeZoomScale = 5.854114
+drawChannelZoomScale = 1.000000
+drawVisibleStartTime = 131041.739106
+drawVisibleEndTime = 210853.811434
+timeScaleUnit = p
+timeMultiplier = 100.000000
+drawCursorTime = 158157.322244
+selectDrawObjectID0 = 46
+selectedStreamRows = 3
+selectedObjectIndex = 0
+ExpandedTreeWidgetItem1 = $trans_root/uvm_test_top/env/i_agt
+ExpandedTreeWidgetItem2 = $trans_root/uvm_test_top/env/r_agt
+HierTreeSelectedStreamItem = $trans_root/uvm_test_top/env/i_agt/sqr
+pabHighlightPredSucc = On
+pabAllDescendants = On
+pabAllAncestors = On
+pabHighlightParentChild = On
+pabHighlightMouseHoverObject = On
+pabDisplayAttrName = On
+pabDetailsTableArea = On
+pabHierTreeArea = On
+[tRelation.0]
+viewport = 0 25 638 281
+transaction0 = -1
+activeTransaction = -1
+[wave.0]
+viewPort = 0 25 1920 273 100 65
+primaryWindow = FALSE
+SessionFile = /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab3/verdiLog/novas_autosave.ses.wave.0
+displayGrid = FALSE
+hierarchicalName = FALSE
+waveformToolTip = FALSE
+snap = TRUE
+displayLeadingZeros = FALSE
+displayGridLine = FALSE
+fixDelta = FALSE
+displayCursorMarker = FALSE
+autoUpdate = FALSE
+highlightGlitchs = FALSE
+waveformSyncCursorMarker = FALSE
+waveformSyncHorizontalRange = FALSE
+waveformSyncVerticalscroll = FALSE
+displayErrors = TRUE
+displayMsgSymbols = TRUE
+showMsgDescriptions = TRUE
+autoFit = FALSE
+displayDeltaY = FALSE
+centerCursor = FALSE
+fsaRegMask = TRUE
+fsaCoreMask = TRUE
+fsaSfsmMask = TRUE
+fsaEcrMask = TRUE
+tPropMask = TRUE
+[wave.1]
+viewPort = 0 25 1276 257 100 65
+primaryWindow = TRUE
+SessionFile = /DATA/home/edu035/UVM_TB/UVM_LAB/missions/labs/lab3/verdiLog/novas_autosave.ses.wave.1
+displayGrid = FALSE
+hierarchicalName = FALSE
+waveformToolTip = FALSE
+snap = TRUE
+displayLeadingZeros = FALSE
+displayGridLine = FALSE
+fixDelta = FALSE
+displayCursorMarker = FALSE
+autoUpdate = FALSE
+highlightGlitchs = FALSE
+waveformSyncCursorMarker = TRUE
+waveformSyncHorizontalRange = TRUE
+waveformSyncVerticalscroll = TRUE
+displayErrors = TRUE
+displayMsgSymbols = TRUE
+showMsgDescriptions = TRUE
+autoFit = FALSE
+displayDeltaY = FALSE
+centerCursor = FALSE
+fsaRegMask = TRUE
+fsaCoreMask = TRUE
+fsaSfsmMask = TRUE
+fsaEcrMask = TRUE
+tPropMask = TRUE

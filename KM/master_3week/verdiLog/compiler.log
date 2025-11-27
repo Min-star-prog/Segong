@@ -1,0 +1,421 @@
+*design* DebussyLib (btIdent Verdi_V-2023.12-SP2-8)
+Command arguments:
+    +define+verilog
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_if.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_env.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequencer.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv
+    /DATA/home/edu035/LM/lk/lk_project/master/lk_tb_top.sv
+    -sv
+
+
+*Warning* failed to find the class 'uvm_agent'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 5: 
+
+*Error* Syntax error at sequencer
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 7: 
+
+*Error* Syntax error at driver
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 8: 
+
+*Error* Syntax error at monitor
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 9: 
+
+*Error* Syntax error at parent
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 11: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 15: 
+
+*Error* Syntax error at super
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 16: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 22: 
+
+*Error* Syntax error at super
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_agent.sv", 23: 
+
+*Warning* failed to find the class 'uvm_driver'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 3: 
+
+*Warning* 'uvm_driver' is not a parameter type.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 5: 
+
+*Error* Syntax error at parent
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 9: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 13: 
+
+*Error* macro `uvm_fatal not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 17: 
+
+*Error* Syntax error at endfunction
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 18: 
+
+*Error* Syntax error at task
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 20: 
+
+*Error* Syntax error at tr
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 21: 
+
+*Error* macro `uvm_info not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 27: 
+
+*Error* Syntax error at ,
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 27: 
+
+*Error* Syntax error at end
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 43: 
+
+*Error* Syntax error at endtask
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 44: 
+
+*Warning* failed to find the class 'uvm_monitor'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 1: 
+
+*Error* macro `uvm_component_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 3: 
+
+*Error* Syntax error at parent
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 7: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 11: 
+
+*Error* Syntax error at super
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 12: 
+
+*Error* macro `uvm_fatal not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 14: 
+
+*Error* Syntax error at endfunction
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 15: 
+
+*Error* Syntax error at task
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 17: 
+
+*Error* Syntax error at endtask
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_monitor.sv", 22: 
+
+*Warning* failed to find the class 'uvm_env'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_env.sv", 1: 
+
+*Error* macro `uvm_component_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_env.sv", 8: 
+
+*Error* Syntax error at parent
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_env.sv", 11: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_env.sv", 17: 
+
+*Error* Syntax error at super
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_env.sv", 18: 
+
+*Warning* failed to find the class 'uvm_sequence'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 1: 
+
+*Warning* 'uvm_sequence' is not a parameter type.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 1: 
+
+*Error* macro `uvm_object_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 3: 
+
+*Error* Syntax error at tr
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 11: 
+
+*Error* macro `uvm_info not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 23: 
+
+*Error* Syntax error at ,
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 23: 
+
+*Error* Syntax error at endtask
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 24: 
+
+*Warning* failed to find the class 'uvm_sequencer'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequencer.sv", 3: 
+
+*Warning* 'uvm_sequencer' is not a parameter type.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequencer.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequencer.sv", 5: 
+
+*Error* Syntax error at parent
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequencer.sv", 7: 
+
+*Warning* failed to find the class 'uvm_test'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv", 10: 
+
+*Error* Syntax error at parent
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv", 13: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv", 18: 
+
+*Error* Syntax error at super
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv", 19: 
+
+*Error* Syntax error at phase
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_test.sv", 28: 
+
+*Warning* failed to find the class 'uvm_sequence_item'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 1: 
+
+*Error* macro `uvm_object_utils_begin not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 28: 
+
+*Error* macro `uvm_field_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 29: 
+
+*Error* macro `uvm_field_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 30: 
+
+*Error* macro `uvm_field_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 31: 
+
+*Error* macro `uvm_field_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 32: 
+
+*Error* macro `uvm_field_array_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 33: 
+
+*Error* macro `uvm_field_array_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 34: 
+
+*Error* macro `uvm_field_int not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 35: 
+
+*Error* macro `uvm_object_utils_end not defined
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_transfer.sv", 36: 
+
+*Error* Interface lk_if redefined
+The Interface was previously defined at:
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_if.sv", 1
+It is redefined later at:
+"lk_if.sv", 1: 
+
+*Error* failed to find the package 'uvm_pkg'.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_tb_top.sv", 5: 
+
+*Warning* failed to find the class 'uvm_sequence_item'.
+"lk_master_transfer.sv", 1: 
+
+*Error* macro `uvm_object_utils_begin not defined
+"lk_master_transfer.sv", 28: 
+
+*Error* macro `uvm_field_int not defined
+"lk_master_transfer.sv", 29: 
+
+*Error* macro `uvm_field_int not defined
+"lk_master_transfer.sv", 30: 
+
+*Error* macro `uvm_field_int not defined
+"lk_master_transfer.sv", 31: 
+
+*Error* macro `uvm_field_int not defined
+"lk_master_transfer.sv", 32: 
+
+*Error* macro `uvm_field_array_int not defined
+"lk_master_transfer.sv", 33: 
+
+*Error* macro `uvm_field_array_int not defined
+"lk_master_transfer.sv", 34: 
+
+*Error* macro `uvm_field_int not defined
+"lk_master_transfer.sv", 35: 
+
+*Error* macro `uvm_object_utils_end not defined
+"lk_master_transfer.sv", 36: 
+
+*Warning* failed to find the class 'uvm_sequence'.
+"lk_master_sequence.sv", 1: 
+
+*Warning* 'uvm_sequence' is not a parameter type.
+"lk_master_sequence.sv", 1: 
+
+*Error* macro `uvm_object_utils not defined
+"lk_master_sequence.sv", 3: 
+
+*Error* macro `uvm_info not defined
+"lk_master_sequence.sv", 23: 
+
+*Error* Syntax error at ,
+"lk_master_sequence.sv", 23: 
+
+*Error* Syntax error at endtask
+"lk_master_sequence.sv", 24: 
+
+*Warning* failed to find the class 'uvm_driver'.
+"lk_master_driver.sv", 3: 
+
+*Warning* 'uvm_driver' is not a parameter type.
+"lk_master_driver.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"lk_master_driver.sv", 5: 
+
+*Error* Syntax error at parent
+"lk_master_driver.sv", 9: 
+
+*Error* Syntax error at phase
+"lk_master_driver.sv", 13: 
+
+*Error* macro `uvm_fatal not defined
+"lk_master_driver.sv", 17: 
+
+*Error* Syntax error at endfunction
+"lk_master_driver.sv", 18: 
+
+*Error* Syntax error at task
+"lk_master_driver.sv", 20: 
+
+*Error* macro `uvm_info not defined
+"lk_master_driver.sv", 27: 
+
+*Error* Syntax error at ,
+"lk_master_driver.sv", 27: 
+
+*Error* Syntax error at end
+"lk_master_driver.sv", 43: 
+
+*Error* Syntax error at endtask
+"lk_master_driver.sv", 44: 
+
+*Warning* failed to find the class 'uvm_monitor'.
+"lk_master_monitor.sv", 1: 
+
+*Error* macro `uvm_component_utils not defined
+"lk_master_monitor.sv", 3: 
+
+*Error* Syntax error at parent
+"lk_master_monitor.sv", 7: 
+
+*Error* Syntax error at phase
+"lk_master_monitor.sv", 11: 
+
+*Error* Syntax error at super
+"lk_master_monitor.sv", 12: 
+
+*Error* macro `uvm_fatal not defined
+"lk_master_monitor.sv", 14: 
+
+*Error* Syntax error at endfunction
+"lk_master_monitor.sv", 15: 
+
+*Error* Syntax error at task
+"lk_master_monitor.sv", 17: 
+
+*Error* Syntax error at endtask
+"lk_master_monitor.sv", 22: 
+
+*Warning* failed to find the class 'uvm_sequencer'.
+"lk_master_sequencer.sv", 3: 
+
+*Warning* 'uvm_sequencer' is not a parameter type.
+"lk_master_sequencer.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"lk_master_sequencer.sv", 5: 
+
+*Error* Syntax error at parent
+"lk_master_sequencer.sv", 7: 
+
+*Warning* failed to find the class 'uvm_agent'.
+"lk_master_agent.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"lk_master_agent.sv", 5: 
+
+*Error* Syntax error at parent
+"lk_master_agent.sv", 11: 
+
+*Error* Syntax error at phase
+"lk_master_agent.sv", 15: 
+
+*Error* Syntax error at super
+"lk_master_agent.sv", 16: 
+
+*Error* Syntax error at phase
+"lk_master_agent.sv", 22: 
+
+*Error* Syntax error at super
+"lk_master_agent.sv", 23: 
+
+*Warning* failed to find the class 'uvm_env'.
+"lk_master_env.sv", 1: 
+
+*Error* macro `uvm_component_utils not defined
+"lk_master_env.sv", 8: 
+
+*Error* Syntax error at parent
+"lk_master_env.sv", 11: 
+
+*Error* Syntax error at phase
+"lk_master_env.sv", 17: 
+
+*Error* Syntax error at super
+"lk_master_env.sv", 18: 
+
+*Warning* failed to find the class 'uvm_test'.
+"lk_master_test.sv", 3: 
+
+*Error* macro `uvm_component_utils not defined
+"lk_master_test.sv", 10: 
+
+*Error* Syntax error at parent
+"lk_master_test.sv", 13: 
+
+*Error* Syntax error at phase
+"lk_master_test.sv", 18: 
+
+*Error* Syntax error at super
+"lk_master_test.sv", 19: 
+
+*Error* Syntax error at phase
+"lk_master_test.sv", 28: 
+Highest level modules:
+lk_tb_top
+
+
+*Warning* 'uvm_driver' is not a parameter type.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_driver.sv", 3: 
+
+*Warning* 'uvm_sequence' is not a parameter type.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequence.sv", 1: 
+
+*Warning* 'uvm_sequencer' is not a parameter type.
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_master_sequencer.sv", 3: 
+
+*Error* failed to find identifier uvm_config_db(lk_if)::set
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_tb_top.sv", 36: 
+
+*Error* failed to find identifier run_test
+"/DATA/home/edu035/LM/lk/lk_project/master/lk_tb_top.sv", 37: 
+
+*Warning* 'uvm_sequence' is not a parameter type.
+"lk_master_sequence.sv", 1: 
+
+*Warning* 'uvm_driver' is not a parameter type.
+"lk_master_driver.sv", 3: 
+
+*Warning* 'uvm_sequencer' is not a parameter type.
+"lk_master_sequencer.sv", 3: 
+Total	105 error(s),   28 warning(s)

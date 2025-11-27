@@ -1,0 +1,5 @@
+total 12
+-rw-rw-r-- 1 user user 332  9월 29 16:03 al.txt
+-rw-rw-r-- 1 user user   0  9월 29 16:05 l.txt
+-rwxrwxr-x 1 user user 177  9월 29 16:03 process_sub.sh
+-rw-rw-r-- 1 user user  52  9월 29 16:03 sys.txt

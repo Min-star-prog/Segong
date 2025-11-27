@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1756431735.085446847, "rt":0.16, "ut":0.09, "st":0.04}}
+{"vcselab":{"timestamp_begin":1756431735.288519582, "rt":0.19, "ut":0.13, "st":0.03}}
+{"link":{"timestamp_begin":1756431735.510639420, "rt":0.13, "ut":0.08, "st":0.03}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1756431734.886261110}
+{"VCS_COMP_START_TIME": 1756431734.886261110}
+{"VCS_COMP_END_TIME": 1756431735.689068564}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -debug_acc+pp+dmptf -debug_region+cell+encrypt -timescale=1ns/1ps /DATA/home/edu035/lowpower_lab/01_rtl/adder.v /DATA/home/edu035/lowpower_lab/01_rtl/tb_adder.v -top tb_adder -o simv"}
+{"vcs1": {"peak_mem": 385848}}
+{"vcselab": {"peak_mem": 247240}}

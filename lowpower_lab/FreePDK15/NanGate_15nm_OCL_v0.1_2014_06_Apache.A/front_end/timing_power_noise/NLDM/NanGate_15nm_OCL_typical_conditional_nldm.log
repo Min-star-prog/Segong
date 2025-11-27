@@ -1,0 +1,523 @@
+Reading '/home/hyl5543/lab/FreePDK15/NanGate_15nm_OCL_v0.1_2014_06_Apache.A/front_end/timing_power_noise/NLDM/NanGate_15nm_OCL_typical_conditional_nldm.lib' ...
+Warning: Line 130, The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 37, The 'internal_power_calculation' attribute in char_config group is required for NLPM library. 
+	No default can be applied to this attribute. (LBDB-366)
+Warning: Line 2377, Cell 'AND4_X1', pin 'Z', The 'values' attribute has a '-3.892794' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 2377, Cell 'AND4_X1', pin 'Z', The 'values' attribute has a '-2.997825' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 2377, Cell 'AND4_X1', pin 'Z', The 'values' attribute has a '-1.488948' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Information: Line 3665, Cell 'ANTENNA', No internal_power information for the 'ANTENNA' cell. (LBDB-301)
+Warning: Line 3690, Cell 'ANTENNA', pin 'I', The 'capacitance' attribute is not specified. Using 1.00. (LBDB-172)
+Warning: Line 3690, Cell 'ANTENNA', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 3987, Cell 'AOI21_X1', pin 'ZN', The 'values' attribute has a '-0.268159' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 3987, Cell 'AOI21_X1', pin 'ZN', The 'values' attribute has a '-8.216065' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 3987, Cell 'AOI21_X1', pin 'ZN', The 'values' attribute has a '-5.051418' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 4606, Cell 'AOI21_X2', pin 'ZN', The 'values' attribute has a '-0.714237' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 4665, Cell 'AOI21_X2', pin 'ZN', The 'values' attribute has a '-1.627231' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 4665, Cell 'AOI21_X2', pin 'ZN', The 'values' attribute has a '-9.972149' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 4665, Cell 'AOI21_X2', pin 'ZN', The 'values' attribute has a '-5.144403' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 4787, Cell 'AOI21_X2', pin 'ZN', The 'values' attribute has a '-0.441409' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 5708, Cell 'AOI22_X1', pin 'ZN', The 'values' attribute has a '-2.834350' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 5769, Cell 'AOI22_X1', pin 'ZN', The 'values' attribute has a '-0.267388' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 5769, Cell 'AOI22_X1', pin 'ZN', The 'values' attribute has a '-8.214626' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 5769, Cell 'AOI22_X1', pin 'ZN', The 'values' attribute has a '-5.050512' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 5830, Cell 'AOI22_X1', pin 'ZN', The 'values' attribute has a '-5.070778' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 5830, Cell 'AOI22_X1', pin 'ZN', The 'values' attribute has a '-2.325118' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7169, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-0.692420' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7291, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-4.498533' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7352, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-1.626395' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7352, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-9.970222' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7352, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-5.143334' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7413, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-6.552470' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 7413, Cell 'AOI22_X2', pin 'ZN', The 'values' attribute has a '-2.387515' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 8261, Cell 'BUF_X1', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 8414, Cell 'BUF_X2', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 8567, Cell 'BUF_X4', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 8720, Cell 'BUF_X8', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 8873, Cell 'BUF_X12', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9026, Cell 'BUF_X16', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9179, Cell 'CLKBUF_X1', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9332, Cell 'CLKBUF_X2', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9485, Cell 'CLKBUF_X4', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9638, Cell 'CLKBUF_X8', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9791, Cell 'CLKBUF_X12', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 9944, Cell 'CLKBUF_X16', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 10168, Cell 'CLKGATETST_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 10557, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-5.042936' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10557, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-4.157552' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10557, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-2.638662' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10557, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-0.176429' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10618, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-5.042935' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10618, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-4.157560' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10618, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-2.638671' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10618, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-0.176439' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10679, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-5.042908' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10679, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-4.157534' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10679, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-2.638649' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10679, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-0.176424' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10741, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-5.037755' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10741, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-4.154915' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10741, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-2.636783' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 10741, Cell 'CLKGATETST_X1', pin 'Q', The 'values' attribute has a '-0.174005' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 11165, Cell 'DFFRNQ_X1', pin 'RN', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 11248, Cell 'DFFRNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 11252, Cell 'DFFRNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 11961, Cell 'DFFSNQ_X1', pin 'SN', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 12044, Cell 'DFFSNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 12048, Cell 'DFFSNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 12538, Cell 'FA_X1', pin 'A', The pin 'A' does not have a internal_power group. (LBDB-607)
+Warning: Line 12550, Cell 'FA_X1', pin 'B', The pin 'B' does not have a internal_power group. (LBDB-607)
+Warning: Line 12562, Cell 'FA_X1', pin 'CI', The pin 'CI' does not have a internal_power group. (LBDB-607)
+Information: Line 14292, Cell 'FILLTIE', No internal_power information for the 'FILLTIE' cell. (LBDB-301)
+Information: Line 14325, Cell 'FILL_X1', No internal_power information for the 'FILL_X1' cell. (LBDB-301)
+Information: Line 14358, Cell 'FILL_X2', No internal_power information for the 'FILL_X2' cell. (LBDB-301)
+Information: Line 14391, Cell 'FILL_X4', No internal_power information for the 'FILL_X4' cell. (LBDB-301)
+Information: Line 14424, Cell 'FILL_X8', No internal_power information for the 'FILL_X8' cell. (LBDB-301)
+Information: Line 14457, Cell 'FILL_X16', No internal_power information for the 'FILL_X16' cell. (LBDB-301)
+Warning: Line 14532, Cell 'HA_X1', pin 'A', The pin 'A' does not have a internal_power group. (LBDB-607)
+Warning: Line 14544, Cell 'HA_X1', pin 'B', The pin 'B' does not have a internal_power group. (LBDB-607)
+Warning: Line 15172, Cell 'INV_X1', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 15208, Cell 'INV_X1', pin 'ZN', The 'values' attribute has a '-2.592752' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15325, Cell 'INV_X2', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 15361, Cell 'INV_X2', pin 'ZN', The 'values' attribute has a '-0.346044' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15361, Cell 'INV_X2', pin 'ZN', The 'values' attribute has a '-4.060570' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15361, Cell 'INV_X2', pin 'ZN', The 'values' attribute has a '-0.028310' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15478, Cell 'INV_X4', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 15514, Cell 'INV_X4', pin 'ZN', The 'values' attribute has a '-1.035826' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15514, Cell 'INV_X4', pin 'ZN', The 'values' attribute has a '-4.826157' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15514, Cell 'INV_X4', pin 'ZN', The 'values' attribute has a '-0.028902' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15631, Cell 'INV_X8', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 15667, Cell 'INV_X8', pin 'ZN', The 'values' attribute has a '-1.394037' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15667, Cell 'INV_X8', pin 'ZN', The 'values' attribute has a '-5.226128' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15667, Cell 'INV_X8', pin 'ZN', The 'values' attribute has a '-0.029962' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15784, Cell 'INV_X12', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 15820, Cell 'INV_X12', pin 'ZN', The 'values' attribute has a '-1.535244' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15820, Cell 'INV_X12', pin 'ZN', The 'values' attribute has a '-5.353846' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15820, Cell 'INV_X12', pin 'ZN', The 'values' attribute has a '-0.027618' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15937, Cell 'INV_X16', pin 'I', The pin 'I' does not have a internal_power group. (LBDB-607)
+Warning: Line 15973, Cell 'INV_X16', pin 'ZN', The 'values' attribute has a '-1.597430' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15973, Cell 'INV_X16', pin 'ZN', The 'values' attribute has a '-5.418814' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 15973, Cell 'INV_X16', pin 'ZN', The 'values' attribute has a '-0.028665' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 16218, Cell 'LHQ_X1', pin 'E', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 18069, Cell 'NAND3_X1', pin 'ZN', The 'values' attribute has a '-5.968229' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 18069, Cell 'NAND3_X1', pin 'ZN', The 'values' attribute has a '-2.867665' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 18585, Cell 'NAND3_X2', pin 'ZN', The 'values' attribute has a '-0.931509' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 18585, Cell 'NAND3_X2', pin 'ZN', The 'values' attribute has a '-7.661377' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 18585, Cell 'NAND3_X2', pin 'ZN', The 'values' attribute has a '-2.957001' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 19430, Cell 'NAND4_X1', pin 'ZN', The 'values' attribute has a '-2.169381' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 19430, Cell 'NAND4_X1', pin 'ZN', The 'values' attribute has a '-12.009361' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 19430, Cell 'NAND4_X1', pin 'ZN', The 'values' attribute has a '-8.882418' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 19430, Cell 'NAND4_X1', pin 'ZN', The 'values' attribute has a '-3.568640' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 19489, Cell 'NAND4_X1', pin 'ZN', The 'values' attribute has a '-2.383504' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20365, Cell 'NAND4_X2', pin 'ZN', The 'values' attribute has a '-3.506996' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20365, Cell 'NAND4_X2', pin 'ZN', The 'values' attribute has a '-13.761366' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20365, Cell 'NAND4_X2', pin 'ZN', The 'values' attribute has a '-9.020368' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20365, Cell 'NAND4_X2', pin 'ZN', The 'values' attribute has a '-3.717613' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20424, Cell 'NAND4_X2', pin 'ZN', The 'values' attribute has a '-3.777426' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20825, Cell 'NOR2_X1', pin 'ZN', The 'values' attribute has a '-4.068143' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20825, Cell 'NOR2_X1', pin 'ZN', The 'values' attribute has a '-1.699289' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20825, Cell 'NOR2_X1', pin 'ZN', The 'values' attribute has a '-13.978894' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20825, Cell 'NOR2_X1', pin 'ZN', The 'values' attribute has a '-10.922939' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20825, Cell 'NOR2_X1', pin 'ZN', The 'values' attribute has a '-5.802600' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 20884, Cell 'NOR2_X1', pin 'ZN', The 'values' attribute has a '-0.578867' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21118, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-0.756482' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21118, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-5.369530' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21118, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-1.752618' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21118, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-15.524297' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21118, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-10.964626' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21118, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-5.885203' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21177, Cell 'NOR2_X2', pin 'ZN', The 'values' attribute has a '-1.825957' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-1.155687' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-7.560626' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-5.172105' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-1.218348' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-21.979548' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-18.892290' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-13.570464' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21544, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-5.114817' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21603, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-1.559517' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21603, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-11.095707' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21603, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-8.521643' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 21603, Cell 'NOR3_X1', pin 'ZN', The 'values' attribute has a '-4.078638' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-2.097743' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-8.837957' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-5.184755' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-1.279176' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-23.545961' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-18.820133' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-13.579471' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22060, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-5.205504' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22119, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-2.502374' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22119, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-12.304050' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22119, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-8.518400' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22119, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-4.143031' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22178, Cell 'NOR3_X2', pin 'ZN', The 'values' attribute has a '-0.341669' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-2.114924' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-0.365324' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-10.133997' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-7.749488' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-3.774963' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-28.028172' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-24.851025' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-19.503107' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22905, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-10.892694' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22964, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-4.871098' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22964, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-2.905058' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22964, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-18.733522' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22964, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-16.126144' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22964, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-11.539960' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 22964, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-3.925734' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23023, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-9.210965' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23023, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-6.993276' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23023, Cell 'NOR4_X1', pin 'ZN', The 'values' attribute has a '-2.997175' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-3.023611' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-0.343520' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-11.360073' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-7.740816' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-3.815779' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-29.562042' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-24.771738' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-19.512459' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23840, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-10.943203' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23899, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-5.863684' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23899, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-2.889630' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23899, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-19.959414' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23899, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-16.049789' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23899, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-11.528928' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23899, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-3.990946' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23958, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-0.728356' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23958, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-10.226192' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23958, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-6.936560' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 23958, Cell 'NOR4_X2', pin 'ZN', The 'values' attribute has a '-3.057551' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 25094, Cell 'OAI21_X2', pin 'ZN', The 'values' attribute has a '-0.712078' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26135, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-5.494255' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26135, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-2.356033' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26379, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-3.884171' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26379, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-1.182121' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26440, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-7.668512' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26440, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-4.546663' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26501, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-7.815642' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26501, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-5.030406' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 26501, Cell 'OAI22_X1', pin 'ZN', The 'values' attribute has a '-0.077095' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 27657, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-0.714181' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 27718, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-0.679205' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 27718, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-7.240687' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 27718, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-2.450685' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 27962, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-5.363482' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 27962, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-1.259644' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28023, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-1.201755' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28023, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-9.337120' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28023, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-4.672036' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28084, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-1.019292' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28084, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-9.314892' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28084, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-5.114371' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28084, Cell 'OAI22_X2', pin 'ZN', The 'values' attribute has a '-0.243752' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28848, Cell 'OR2_X1', pin 'Z', The 'values' attribute has a '-4.685630' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28848, Cell 'OR2_X1', pin 'Z', The 'values' attribute has a '-3.846147' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28848, Cell 'OR2_X1', pin 'Z', The 'values' attribute has a '-2.417012' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 28848, Cell 'OR2_X1', pin 'Z', The 'values' attribute has a '-0.113294' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-0.739608' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-0.012390' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-12.611228' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-11.743730' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-10.274604' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-7.925126' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29567, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-4.232082' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29626, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-2.781602' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29626, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-1.924319' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 29626, Cell 'OR3_X1', pin 'Z', The 'values' attribute has a '-0.515403' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30083, Cell 'OR3_X2', pin 'Z', The 'values' attribute has a '-6.217902' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30083, Cell 'OR3_X2', pin 'Z', The 'values' attribute has a '-5.036973' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30083, Cell 'OR3_X2', pin 'Z', The 'values' attribute has a '-3.639337' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30083, Cell 'OR3_X2', pin 'Z', The 'values' attribute has a '-1.332649' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-3.277528' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-2.517575' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-1.278966' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-18.602579' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-17.710711' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-16.216150' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-13.817579' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-10.079586' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30928, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-4.281170' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30987, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-10.262502' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30987, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-9.356075' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30987, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-7.884713' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30987, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-5.606163' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 30987, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-2.139580' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31046, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-1.354396' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31046, Cell 'OR4_X1', pin 'Z', The 'values' attribute has a '-0.453209' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31863, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-12.045879' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31863, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-10.848774' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31863, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-9.425232' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31863, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-7.067132' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31863, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-3.330805' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31922, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-4.591571' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31922, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-3.315649' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 31922, Cell 'OR4_X2', pin 'Z', The 'values' attribute has a '-1.872830' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 32894, Cell 'SDFFRNQ_X1', pin 'RN', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 33999, Cell 'SDFFRNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 34003, Cell 'SDFFRNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 36953, Cell 'SDFFSNQ_X1', pin 'SN', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 37216, Cell 'SDFFSNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Warning: Line 37220, Cell 'SDFFSNQ_X1', pin 'CLK', The 'index_1' attribute has size 1, which is not 
+	used for any purpose with its associated variable. (LBDB-275)
+Information: Line 40647, Cell 'TIEH', No internal_power information for the 'TIEH' cell. (LBDB-301)
+Warning: Line 40675, Cell 'TIEH', pin 'Z', The pin 'Z' does not have a internal_power group. (LBDB-607)
+Information: Line 40692, Cell 'TIEL', No internal_power information for the 'TIEL' cell. (LBDB-301)
+Warning: Line 40720, Cell 'TIEL', pin 'ZN', The pin 'ZN' does not have a internal_power group. (LBDB-607)
+Warning: Line 40779, Cell 'XNOR2_X1', pin 'A1', The pin 'A1' does not have a internal_power group. (LBDB-607)
+Warning: Line 40791, Cell 'XNOR2_X1', pin 'A2', The pin 'A2' does not have a internal_power group. (LBDB-607)
+Warning: Line 40829, Cell 'XNOR2_X1', pin 'ZN', The 'values' attribute has a '-0.159552' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 41238, Cell 'XOR2_X1', pin 'A1', The pin 'A1' does not have a internal_power group. (LBDB-607)
+Warning: Line 41250, Cell 'XOR2_X1', pin 'A2', The pin 'A2' does not have a internal_power group. (LBDB-607)
+Warning: Line 41301, Cell 'XOR2_X1', pin 'Z', The 'values' attribute has a '-3.114242' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 41301, Cell 'XOR2_X1', pin 'Z', The 'values' attribute has a '-2.173550' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 41301, Cell 'XOR2_X1', pin 'Z', The 'values' attribute has a '-0.582973' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 41471, Cell 'XOR2_X1', pin 'Z', The 'values' attribute has a '-0.269231' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 41471, Cell 'XOR2_X1', pin 'Z', The 'values' attribute has a '-8.215092' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 41471, Cell 'XOR2_X1', pin 'Z', The 'values' attribute has a '-5.007583' value,
+	which is less than '0.000000' the minimum recommended value of this attribute. (LBDB-272)
+Warning: Line 3665, Cell 'ANTENNA', Failed to recognize the functionality of cell 'ANTENNA'. (LIBG-10)
+Information: Line 10063, Cell 'CLKGATETST_X1', Complex function sequential cell will skip
+ sequential cell timing consistency check. (LIBG-275)
+Information: Line 10063, Cell 'CLKGATETST_X1', Derived ICG type for cell 'CLKGATETST_X1' is 'latch_posedge_precontrol'. (LIBG-265)
+Warning: Line 10063, Cell 'CLKGATETST_X1', Cell(CLKGATETST_X1): The function cannot be recognized 
+	during functional optimization by Design Compiler. (LIBG-205)
+Warning: Line 14292, Cell 'FILLTIE', Failed to recognize the functionality of cell 'FILLTIE'. (LIBG-10)
+Warning: Line 14325, Cell 'FILL_X1', Failed to recognize the functionality of cell 'FILL_X1'. (LIBG-10)
+Warning: Line 14358, Cell 'FILL_X2', Failed to recognize the functionality of cell 'FILL_X2'. (LIBG-10)
+Warning: Line 14391, Cell 'FILL_X4', Failed to recognize the functionality of cell 'FILL_X4'. (LIBG-10)
+Warning: Line 14424, Cell 'FILL_X8', Failed to recognize the functionality of cell 'FILL_X8'. (LIBG-10)
+Warning: Line 14457, Cell 'FILL_X16', Failed to recognize the functionality of cell 'FILL_X16'. (LIBG-10)
+Technology library 'NanGate_15nm_OCL' read successfully
+{"NanGate_15nm_OCL"}

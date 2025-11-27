@@ -1,0 +1,75 @@
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Warning: There are 2 endpoints which are not constrained for maximum delay.
+
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+0
+
+Id             Severity         Limit    Occurrences   Suppressed
+--------------------------------------------------------------------
+PARA-124          Error           100 *           30            0
+HS-013            Error         10000 -            1            0
+RC-009          Warning           100 *          881          481
+RC-004          Warning           100 *          104            0
+PTE-060         Warning           100 *           48           48
+PTE-003         Warning         10000 -            3            3
+PTE-023         Warning         10000 -            2            0
+CMD-029         Warning         10000 -            1            1
+PARA-007        Warning           100              0            0
+UITE-214    Information         10000 -           77            0
+PTE-070     Information           100 *           48            0
+PTE-016     Information         10000 -           22            0
+PTE-064     Information         10000 -           22            0
+PTE-065     Information         10000 -           15            0
+ENV-003     Information           100 *            8            8
+PTE-017     Information         10000 -            4            0
+PTE-018     Information         10000 -            3            0
+LNK-045     Information         10000 -            2            0
+PARA-107    Information         10000 -            2            0
+DES-028     Information           100 *            1            0
+LNK-034     Information         10000 -            1            0
+LNK-046     Information         10000 -            1            0
+LNK-047     Information         10000 -            1            0
+SR-004      Information         10000 -            1            0
+HS-023      Information           100              0            0
+
+Diagnostics summary: 506 warnings, 199 informationals
+Information: Defining new variable 'i'. (CMD-041)
+Information: Defining new variable 'pci_out_ports'. (CMD-041)
+Information: Defining new variable 'all_I0_mux_pins'. (CMD-041)
+Information: Defining new variable 'sd_ports'. (CMD-041)
+Information: Defining new variable 'outfile'. (CMD-041)
+Information: Defining new variable 'absolute_lab'. (CMD-041)
+Information: Defining new variable 'pci_ports'. (CMD-041)
+Information: Defining new variable 'lab'. (CMD-041)
+Information: Defining new variable 'pci_io_ports'. (CMD-041)
+Information: Defining new variable 'pci_in_ports'. (CMD-041)
+Information: Defining new variable 'sd_out_ports'. (CMD-041)
+Information: Defining new variable 'all_I1_mux_pins'. (CMD-041)
+Information: Defining new variable 'sd_io_ddr_ports'. (CMD-041)
+Suppressed Messages Summary:
+Id          Severity      Occurrences   Suppressed
+-------------------------------------------------------------------------------
+RC-009      Warning               881          481
+PTE-060     Warning                48           48
+PTE-003     Warning                 3            3
+CMD-029     Warning                 1            1
+ENV-003     Information             8            8
+Total 5 types of messages are suppressed
+Maximum memory usage for this session: 694.33 MB
+CPU usage for this session: 115 seconds 
+Elapsed time for this session: 37 seconds
+Diagnostics summary: 506 warnings, 212 informationals
+
+Thank you for using pt_shell!

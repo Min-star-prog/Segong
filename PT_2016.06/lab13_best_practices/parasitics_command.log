@@ -1,0 +1,43 @@
+Information: Derived library resistance unit is 1.000000 Kohm (Time unit is 1 ns, and Capacitance unit is 1.000000 pF). (DES-028)
+
+****************************************
+Report : read_parasitics /global/gtsna_training/projects/PrimeTime_1/dev_vijay/ref/design_data/ORCA.SPEF.gz
+Design : ORCA
+Version: L-2016.06-SP2
+Date   : Thu Oct 13 01:10:55 2016
+****************************************
+
+        0 error(s)
+        Format is SPEF
+        Annotated nets                   :        22678
+        Annotated capacitances           :       101979
+        Annotated resistances            :        79301
+        Reduced coupling capacitances    :            0
+        Annotated PI models              :            0
+        Annotated Elmore delays          :            0
+
+****************************************
+Report : annotated_parasitics
+	-check
+	-internal_nets
+	-boundary_nets
+Design : ORCA
+Version: L-2016.06-SP2
+Date   : Thu Oct 13 01:10:55 2016
+****************************************
+
+                    |         |         |         |   RC    |   Not   |
+Net Type            |  Total  | Lumped  |  RC pi  | network |Annotated|
+--------------------+---------+---------+---------+---------+---------+
+Internal nets       |         |         |         |         |         |
+  - Pin to pin nets |   22566 |       0 |       0 |   22566 |       0 |
+  - Driverless nets |      24 |       0 |       0 |       0 |      24 |
+  - Loadless nets   |     112 |       0 |       0 |     112 |       0 |
+--------------------+---------+---------+---------+---------+---------+
+Boundary/port nets  |         |         |         |         |         |
+  - Pin to pin nets |      71 |       0 |       0 |       0 |      71 |
+  - Driverless nets |       0 |       0 |       0 |       0 |       0 |
+  - Loadless nets   |       0 |       0 |       0 |       0 |       0 |
+--------------------+---------+---------+---------+---------+---------+
+                    |   22773 |       0 |       0 |   22678 |      95 |
+

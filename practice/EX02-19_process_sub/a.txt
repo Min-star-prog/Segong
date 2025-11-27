@@ -1,0 +1,7 @@
+4:sys:x:3:3:sys:/dev:/usr/sbin/nologin
+19:systemd-timesync:x:100:102:systemd Time Synchronization,,,:/run/systemd:/bin/false
+20:systemd-network:x:101:103:systemd Network Management,,,:/run/systemd/netif:/bin/false
+21:systemd-resolve:x:102:104:systemd Resolver,,,:/run/systemd/resolve:/bin/false
+22:systemd-bus-proxy:x:103:105:systemd Bus Proxy,,,:/run/systemd:/bin/false
+23:syslog:x:104:108::/home/syslog:/bin/false
+34:hplip:x:115:7:HPLIP system user,,,:/var/run/hplip:/bin/false

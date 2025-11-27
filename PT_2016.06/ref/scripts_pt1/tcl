@@ -1,0 +1,8 @@
+orca_pt_variables.tcl:set sh_script_stop_severity E
+orca_pt_variables.tcl:#set sh_script_stop_severity none
+orca_pt_variables.tcl~:#set sh_script_stop_severity E
+orca_pt_variables.tcl~:set sh_script_stop_severity none
+var_Day1.tcl:set sh_script_stop_severity E
+var_Day1.tcl:#set sh_script_stop_severity none
+var_Day1.tcl~:#set sh_script_stop_severity E
+var_Day1.tcl~:set sh_script_stop_severity none

@@ -1,0 +1,13 @@
+shopt -s expand_aliases
+
+alias mydate='date "+%Y-%m-%d %H:%M:%S"'
+
+mydate
+
+alias mydate
+
+alias ll
+
+unalias mydate
+
+mydate

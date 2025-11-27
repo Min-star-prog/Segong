@@ -1,0 +1,14 @@
+Command: /DATA/home/edu035/UVM_TB/missions/mission_3/sim/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 24 09:19 2025
+[ENV] run() is started...
+[GEN] run() is started...
+[GEN] Transaction = '{addr:'h78, is_write:'h1, data:'he91ad7b9, pslverr:'h0}
+[GEN] Transaction = '{addr:'h78, is_write:'h0, data:'ha311a307, pslverr:'h0}
+$finish called from file "../tb/test_prog.sv", line 11.
+$finish at simulation time                10000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 10000 ps
+CPU Time:      0.140 seconds;       Data structure size:   0.0Mb
+Wed Sep 24 09:19:04 2025

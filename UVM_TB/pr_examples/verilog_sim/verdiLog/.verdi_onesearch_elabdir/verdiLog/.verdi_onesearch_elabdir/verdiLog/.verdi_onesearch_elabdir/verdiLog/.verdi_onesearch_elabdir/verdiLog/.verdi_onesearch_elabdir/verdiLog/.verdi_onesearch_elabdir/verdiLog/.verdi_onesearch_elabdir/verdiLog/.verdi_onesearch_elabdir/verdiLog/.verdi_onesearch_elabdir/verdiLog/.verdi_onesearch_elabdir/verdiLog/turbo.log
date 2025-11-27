@@ -1,0 +1,3 @@
+Command Line: /tools/synopsys/verdi/V-2023.12-SP2-8/platform/LINUXAMD64/bin/Novas -ssf verilog_sim.fsdb
+uname(Linux SGP3 4.18.0-372.9.1.el8.x86_64 #1 SMP Fri Apr 15 22:12:19 EDT 2022 x86_64)
+au time 44.644940 2.097201 0.172961 delta 313024512 313024512 total 988241920 988241920

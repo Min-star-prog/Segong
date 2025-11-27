@@ -1,0 +1,39 @@
+/* class lk_master_monitor extends uvm_monitor;
+
+  `uvm_component_utils(lk_master_monitor)
+
+  lk_master_transfer req;
+  virtual lk_if vif;
+  uvm_analysis_port #(lk_master_transfer) request_aport;
+
+  function new(string name = "lk_master_monitor", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    request_aport = new("request_aport", this);
+    req = lk_master_transfer::type_id::create("req");
+    if (!uvm_config_db#(virtual lk_if)::get(this, "", "vif", vif))
+      `uvm_fatal("NOVIF", "Virtual interface must be set for this monitor instance")
+  endfunction
+
+  virtual task run_phase(uvm_phase phase);
+    forever begin
+      // 매 클럭 엣지마다 인터페이스를 감시
+      @(posedge vif.lk_clock);
+      req.addr = vif.lk_addr;
+      req.size = vif.lk_size;
+      req.data = new[vif.lk_data];
+      foreach (req.data[i]) req.data[i] = vif.lk_data[i];
+      req.read = vif.lk_read;
+      req.write = vif.lk_write;
+      req.error = 0;
+      request_aport.write(req);//sequencer로 전달
+      `uvm_info("MONITOR", $sformatf("Monitored request addr = %0h size= %0d", req.addr, req.size), UVM_LOW)
+      end
+  endtask
+
+endclass
+
+*/

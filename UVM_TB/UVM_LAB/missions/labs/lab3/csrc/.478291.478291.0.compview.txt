@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1759123130.969425055, "rt":6.35, "ut":6.50, "st":0.22}}
+{"vcselab":{"timestamp_begin":1759123137.363134286, "rt":0.17, "ut":0.13, "st":0.03}}
+{"link":{"timestamp_begin":1759123137.567445409, "rt":0.34, "ut":0.18, "st":0.07}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1759123130.620242856}
+{"VCS_COMP_START_TIME": 1759123130.620242856}
+{"VCS_COMP_END_TIME": 1759123137.988872075}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -lca -debug_access+all -kdb +vcs+vcdpluson -timescale=1ns/100ps -l comp.log -ntb_opts uvm-1.2 ../../rtl/router.sv ../../rtl/router_io.sv ../../rtl/ral/host_io.sv ../../rtl/reset_io.sv ../../rtl/router_test_top.sv ./packages/router_stimulus_pkg.sv ./packages/router_env_pkg.sv ./packages/router_test_pkg.sv ./test.sv +define+UVM_NO_DEPRECATED+UVM_OBJECT_MUST_HAVE_CONSTRUCTOR+"}
+{"vcs1": {"peak_mem": 561520}}
+{"vcselab": {"peak_mem": 247468}}

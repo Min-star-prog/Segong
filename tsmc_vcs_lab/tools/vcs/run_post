@@ -1,0 +1,1 @@
+vcs -R -full64 -gui <layout_verilog_file> <testbench_file> -v ./src/* -sdf max:<TOP_module>:<sdf_file> -o <simulation_run_file_name> -negdelay +neg_tchk +maxdelays -l <log_file_name> -timescale=1ns/1ps

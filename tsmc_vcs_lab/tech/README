@@ -1,0 +1,33 @@
+==============================================================================
+=                            TSMC IO LEF file                                =
+==============================================================================
+The TSMC provided IO LEF file (which is distributed by Artisan) has the
+following default antenna values defined:
+
+        AntennaInputGateArea 10.0000 ;
+        AntennaInoutDiffArea 1000000.00 ;
+        AntennaOutputDiffArea 1000000.00 ;
+
+These values are very optimistic and will be inherited by any macros that do
+not have pre-defined antenna properties (including standard cells, memories,
+IOs, custom blocks, etc.). Please change the default antenna values in the
+TSMC IO LEF to be more realistic (use that of a NANDX1 gate).
+
+==============================================================================
+=                   Updating LEF Capacitance Coeffecients                    =
+==============================================================================
+You should update the capacitance coffecients (both area and fringe cap) in
+your LEF file to correlate better with your RC extractor (HyperExtractor in
+this case).  HyperExtract is able to provide updated area and fringe
+capacitance numbers for all metal layers based on design topography on a first
+pass design. This information can be found at end of the logfile as follows:
+
+Overall Statistics on Area (pF/sq.micron) and Fringe Cap (pF/micron) per layer
+Layer 1 metal1  areaCapPerSquareMicron= 4.137083e-05  fringeCapPerMicron= 5.338706e-05
+Layer 2 metal2  areaCapPerSquareMicron= 2.859613e-05  fringeCapPerMicron= 7.224321e-05
+Layer 3 metal3  areaCapPerSquareMicron= 1.470397e-05  fringeCapPerMicron= 7.445484e-05
+Layer 4 metal4  areaCapPerSquareMicron= 8.750671e-06  fringeCapPerMicron= 8.449312e-05
+
+You should update the area cap value in your LEF for metal1 with the new value
+4.137083e-05 and the fringe cap value for metal1 with the new value
+5.338706e-05 and so on for the other layers as well.

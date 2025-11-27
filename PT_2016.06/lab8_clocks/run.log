@@ -1,0 +1,1144 @@
+
+                                 PrimeTime (R)
+
+               Version L-2016.06-SP2 for linux64 - Aug 25, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# PrimeTime STA run script for ORCA
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+########################
+# Setup
+set search_path {. ../ref/libs ../ref/scripts ../ref/design_data}
+. ../ref/libs ../ref/scripts ../ref/design_data
+lappend link_path sc_max.db io_max.db mem_max.db special.db
+* sc_max.db io_max.db mem_max.db special.db
+source ./scripts/orca_pt_variables.tcl
+true
+true
+########################
+# READ and LINK
+read_verilog orca_routed.v.gz
+1
+link_design -keep ORCA
+Loading verilog file '/DATA/home/edu035/PT_2016.06/ref/design_data/orca_routed.v.gz'
+Loading db file '/DATA/home/edu035/PT_2016.06/ref/libs/sc_max.db'
+Loading db file '/DATA/home/edu035/PT_2016.06/ref/libs/io_max.db'
+Loading db file '/DATA/home/edu035/PT_2016.06/ref/libs/mem_max.db'
+Loading db file '/DATA/home/edu035/PT_2016.06/ref/libs/special.db'
+Linking design ORCA...
+Information: 439 (81.75%) library cells are unused in library cb13fs120_tsmc_max..... (LNK-045)
+Information: 82 (95.35%) library cells are unused in library cb13io320_tsmc_max..... (LNK-045)
+Information: total 521 library cells are unused (LNK-046)
+Design 'ORCA' was successfully linked.
+Information: There are 20403 leaf cells, ports, hiers and 24967 nets in the design (LNK-047)
+1
+read_parasitics ORCA.SPEF.gz
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+report_annotated_parasitics
+Information: Log for 'report_annotated_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+1
+########################
+# Apply constraints and check
+source orca_pt_constraints.tcl
+###########################
+# Create functional clocks
+###########################
+# PCI clock at 66 MHz
+create_clock -period 15 -name PCI_CLK [get_ports pclk]
+1
+# System clock at 125 MHz
+create_clock -period 8 -name SYS_CLK [get_ports sys_clk]
+1
+# sdram clock at 133 MHz
+create_clock -period 7.5 -name SDRAM_CLK [get_ports sdr_clk]
+1
+#create_clock -p 7.5 -name SD_DDR_CLK [get_pin I_CLOCK_GEN/I_PLL_SD/CLK]
+# Create outgoing clocks for DDR interface
+#create_generated_clock    -source [get_ports sdr_clk]    -multiply_by 1    -name SD_DDR_CLK    [get_ports sd_CK]
+#15 aug 07 -- move source from port to pll pin
+create_generated_clock     -source [get_pins I_CLOCK_GEN/I_PLL_SD/CLK]     -multiply_by 1      -name SD_DDR_CLK      [get_ports sd_CK]
+1
+#15 aug 07 -- move source from port to pll pin
+#create_generated_clock    -source [get_ports sdr_clk]    -multiply_by 1 -invert    -name SD_DDR_CLKn    [get_ports sd_CKn]
+create_generated_clock     -source [get_pins I_CLOCK_GEN/I_PLL_SD/CLK]     -multiply_by 1 -invert      -name SD_DDR_CLKn      [get_ports sd_CKn]
+1
+# Create internally derived clocks
+create_generated_clock     -source [get_ports sys_clk]     -multiply_by 2     -name SYS_2x_CLK     [get_pins I_CLOCK_GEN/I_CLKMUL/CLK_2X]
+1
+# Setup asynchronous clock groups    
+set_clock_groups -name func_asynch -asynchronous     -group [get_clocks PCI_CLK]     -group [get_clocks SD*]     -group [get_clocks SYS*]
+1
+# Constrain interface
+set pci_io_ports [get_ports p* -filter "port_direction==inout"]
+{"pad[5]", "pad[15]", "pstop_n", "pad[0]", "pad[10]", "pc_be[1]", "pad[8]", "pdevsel_n", "pad[3]", "pad[13]", "ppar", "pad[6]", "pad[1]", "ptrdy_n", "pad[11]", "pframe_n", "pc_be[2]", "pad[9]", "pserr_n", "pad[4]", "pperr_n", "pad[14]", "pc_be[0]", "pad[7]", "pad[2]", "pad[12]", "pc_be[3]", "pirdy_n"}
+set pci_in_ports [add_to_collection [get_ports "pidsel pgnt_n pm66en"] $pci_io_ports]
+{"pidsel", "pgnt_n", "pm66en", "pad[5]", "pad[15]", "pstop_n", "pad[0]", "pad[10]", "pc_be[1]", "pad[8]", "pdevsel_n", "pad[3]", "pad[13]", "ppar", "pad[6]", "pad[1]", "ptrdy_n", "pad[11]", "pframe_n", "pc_be[2]", "pad[9]", "pserr_n", "pad[4]", "pperr_n", "pad[14]", "pc_be[0]", "pad[7]", "pad[2]", "pad[12]", "pc_be[3]", "pirdy_n"}
+set pci_out_ports [add_to_collection [get_ports "preq_n"] $pci_io_ports]
+{"preq_n", "pad[5]", "pad[15]", "pstop_n", "pad[0]", "pad[10]", "pc_be[1]", "pad[8]", "pdevsel_n", "pad[3]", "pad[13]", "ppar", "pad[6]", "pad[1]", "ptrdy_n", "pad[11]", "pframe_n", "pc_be[2]", "pad[9]", "pserr_n", "pad[4]", "pperr_n", "pad[14]", "pc_be[0]", "pad[7]", "pad[2]", "pad[12]", "pc_be[3]", "pirdy_n"}
+set pci_ports [add_to_collection $pci_io_ports [get_ports "pidsel pgnt_n pm66en preq_n"] ]
+{"pad[5]", "pad[15]", "pstop_n", "pad[0]", "pad[10]", "pc_be[1]", "pad[8]", "pdevsel_n", "pad[3]", "pad[13]", "ppar", "pad[6]", "pad[1]", "ptrdy_n", "pad[11]", "pframe_n", "pc_be[2]", "pad[9]", "pserr_n", "pad[4]", "pperr_n", "pad[14]", "pc_be[0]", "pad[7]", "pad[2]", "pad[12]", "pc_be[3]", "pirdy_n", "pidsel", "pgnt_n", "pm66en", "preq_n"}
+set sd_io_ddr_ports [get_ports "sd_DQ*"]
+{"sd_DQ[15]", "sd_DQ[10]", "sd_DQ[6]", "sd_DQ[1]", "sd_DQ[13]", "sd_DQ[9]", "sd_DQ[4]", "sd_DQ[11]", "sd_DQ[7]", "sd_DQ[2]", "sd_DQ[14]", "sd_DQ[5]", "sd_DQ[0]", "sd_DQ[12]", "sd_DQ[8]", "sd_DQ[3]"}
+set sd_out_ports [remove_from_collection [get_ports sd_*]     [add_to_collection $sd_io_ddr_ports [get_ports "sd_CK sd_CKn"]]]
+{"sd_RW", "sd_A[7]", "sd_A[2]", "sd_BWS[0]", "sd_A[5]", "sd_A[0]", "sd_LD", "sd_A[8]", "sd_A[3]", "sd_BWS[1]", "sd_A[6]", "sd_A[1]", "sd_A[9]", "sd_A[4]"}
+set sd_ports [add_to_collection $sd_io_ddr_ports $sd_out_ports]
+{"sd_DQ[15]", "sd_DQ[10]", "sd_DQ[6]", "sd_DQ[1]", "sd_DQ[13]", "sd_DQ[9]", "sd_DQ[4]", "sd_DQ[11]", "sd_DQ[7]", "sd_DQ[2]", "sd_DQ[14]", "sd_DQ[5]", "sd_DQ[0]", "sd_DQ[12]", "sd_DQ[8]", "sd_DQ[3]", "sd_RW", "sd_A[7]", "sd_A[2]", "sd_BWS[0]", "sd_A[5]", "sd_A[0]", "sd_LD", "sd_A[8]", "sd_A[3]", "sd_BWS[1]", "sd_A[6]", "sd_A[1]", "sd_A[9]", "sd_A[4]"}
+# Constrain PCI ports 
+set_input_delay 8.000 -max -clock PCI_CLK -add_delay $pci_in_ports
+1
+set_input_delay 2.000 -min -clock PCI_CLK -add_delay  $pci_in_ports
+1
+set_output_delay 4.000 -max -clock PCI_CLK -add_delay $pci_out_ports
+1
+set_output_delay -1.000 -min -clock PCI_CLK -add_delay $pci_out_ports
+1
+# Constrain SDRAM ports 
+set_input_delay 0.800 -max -add_delay -clock SDRAM_CLK $sd_io_ddr_ports
+1
+set_input_delay 0.800 -max -add_delay -clock SDRAM_CLK -clock_fall $sd_io_ddr_ports
+1
+set_input_delay 0.200 -min -add_delay -clock SDRAM_CLK $sd_io_ddr_ports
+1
+set_input_delay 0.200 -min -add_delay -clock SDRAM_CLK -clock_fall $sd_io_ddr_ports
+1
+# Constrain DDR interface
+set_output_delay 0.750 -max -add_delay -clock SD_DDR_CLK $sd_ports
+1
+set_output_delay 0.750 -max -add_delay -clock SD_DDR_CLK -clock_fall $sd_io_ddr_ports
+1
+set_output_delay -0.100 -min -add_delay -clock SD_DDR_CLK $sd_ports
+1
+set_output_delay -0.100 -min -add_delay -clock SD_DDR_CLK -clock_fall $sd_io_ddr_ports
+1
+# Set up constraints for clock gating in Blender design
+set_clock_gating_check -setup 0.200 -hold 0.200  [get_clocks SYS_CLK]
+1
+##################################
+# Other special constraints for ORCA
+###################################
+#################
+# Setup case analysis values
+set_case_analysis 0 [get_ports "test_mode scan_en power_save"]
+1
+set_case_analysis 1 [get_ports "pm66en prst_n"]
+1
+#################
+# Small derating factor
+set_timing_derate -early 0.9
+1
+#for RC-005, port is a 1.08 volt, but pad side of pad cell is at 3 volt
+create_operating_conditions -name 3V -library cb13io320_tsmc_max -voltage 3 -process 1 -temperature 125
+1
+set_operating_conditions 3V -object_list [get_ports *]
+1
+#for check_timing complaint about undriven nets having parasitics
+set_driving_cell -lib_cell inv0d1 [all_inputs]
+1
+#to lower pad cell delays
+set_input_transition 0.1 sd_DQ
+1
+# Setup gating checks for DDR interface
+set all_I0_mux_pins [get_pins I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_*/I0]
+{"I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_10/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_11/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_12/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_13/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_14/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_15/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_0/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_1/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_2/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_3/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_4/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_5/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_6/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_7/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_8/I0", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_9/I0"}
+set all_I1_mux_pins [get_pins I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_*/I1]
+{"I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_10/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_11/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_12/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_13/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_14/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_15/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_0/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_1/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_2/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_3/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_4/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_5/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_6/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_7/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_8/I1", "I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_9/I1"}
+set_clock_gating_check -low -setup 0 -hold 0 $all_I0_mux_pins
+1
+set_clock_gating_check -high -setup 0 -hold 0 $all_I1_mux_pins
+1
+# Stop the clock gating data signal from propagating
+set timing_clock_gating_propagate_enable false
+false
+##################
+# Set a false path for all sd_DQ[0-31] output pad enable paths
+for {set i 0} {$i < 16} {incr i} {
+    set_false_path -from [get_pins I_ORCA_TOP/I_SDRAM_IF/sd_DQ_en_reg[$i]/CP]         -through [get_pins sdram_DQ_iopad_$i/OEN]
+}
+#################
+# Account for negative latency (phase shift) due to PLL
+# SDRAM_CLK and PCI_CLK
+PLL_SHIFT I_CLOCK_GEN/I_PLL_PCI FB_CLK CLK
+Information: Updating design - Started                    (UITE-214)
+Information: Updating design -   Propagating Constants    (UITE-214)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_10/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_7/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_8/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_1/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_2/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_3/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_4/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_5/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_6/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_13/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_15/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_11/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_12/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_14/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_9/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_0/Z'. (PTE-070)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_10/OEN and sdram_DQ_iopad_10/I of cell sdram_DQ_iopad_10. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_7/OEN and sdram_DQ_iopad_7/I of cell sdram_DQ_iopad_7. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_6/OEN and sdram_DQ_iopad_6/I of cell sdram_DQ_iopad_6. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_5/OEN and sdram_DQ_iopad_5/I of cell sdram_DQ_iopad_5. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_4/OEN and sdram_DQ_iopad_4/I of cell sdram_DQ_iopad_4. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_3/OEN and sdram_DQ_iopad_3/I of cell sdram_DQ_iopad_3. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_1/OEN and sdram_DQ_iopad_1/I of cell sdram_DQ_iopad_1. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_2/OEN and sdram_DQ_iopad_2/I of cell sdram_DQ_iopad_2. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_15/OEN and sdram_DQ_iopad_15/I of cell sdram_DQ_iopad_15. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_14/OEN and sdram_DQ_iopad_14/I of cell sdram_DQ_iopad_14. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_13/OEN and sdram_DQ_iopad_13/I of cell sdram_DQ_iopad_13. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_12/OEN and sdram_DQ_iopad_12/I of cell sdram_DQ_iopad_12. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_9/OEN and sdram_DQ_iopad_9/I of cell sdram_DQ_iopad_9. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_8/OEN and sdram_DQ_iopad_8/I of cell sdram_DQ_iopad_8. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_11/OEN and sdram_DQ_iopad_11/I of cell sdram_DQ_iopad_11. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_0/OEN and sdram_DQ_iopad_0/I of cell sdram_DQ_iopad_0. (PTE-060)
+Information: Inferring 33 clock-gating checks. (PTE-017)
+Information: Updating design -   Calculating delays       (UITE-214)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U16/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/invbdkG2B2I1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U18/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B1I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B1I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I2/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I2/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I3/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I4/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I3/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I4/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I6/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I6/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I7/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I8/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I7/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I8/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I9/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I9/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I10/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I10/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I3/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I3/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U12/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I8/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG6B4I6/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I4/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I8/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I4/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG6B4I6/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I7/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I7/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_INSTRN_LAT/bufbdfG6B4I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_INSTRN_LAT/bufbdfG6B4I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_STACK_TOP/bufbdfG6B4I2/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_STACK_TOP/bufbdfG6B4I2/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/U152/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/U152/A1-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op1_reg_18_ASTipoInst730/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op1_reg_18_ASTipoInst730/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2310/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2310/A2-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_24_ASTipoInst728/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_24_ASTipoInst728/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/trans1_regASTttcInst753/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/trans1_regASTttcInst753/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2610/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2610/A1-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_18_ASTipoInst731/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_18_ASTipoInst731/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U141/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U141/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U142/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U143/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U144/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U142/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U143/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U144/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U137/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U137/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U138/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U138/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U139/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U139/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst682/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst682/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst683/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst683/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A1-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A2-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A2-->ZN (max rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U83ASTipoInst64/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U83ASTipoInst64/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/s3_op1_reg_29_ASTipoInst34/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/s3_op1_reg_29_ASTipoInst34/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U140ASTttcInst805/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U140ASTttcInst805/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U5111ASTipoInst20/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U5111ASTipoInst20/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/U189ASThfnInst678/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/U189ASThfnInst678/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02d2) I_ORCA_TOP/I_BLENDER/U725/A1-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02d2) I_ORCA_TOP/I_BLENDER/U725/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U113ASTtsInst734/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U113ASTtsInst734/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U63ASTipoInst497/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U63ASTipoInst497/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U63ASTipoInst501/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U63ASTipoInst500/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U63ASTipoInst500/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Note - message 'RC-009' limit (100) exceeded.  Remainder will be suppressed.
+Information: Updating design -     Calculating delays 100%... (UITE-214)
+Information: Updating design -   Calculating arrivals     (UITE-214)
+Information: Updating design -     Calculating arrivals  10%... (UITE-214)
+Information: Updating design -     Calculating arrivals  20%... (UITE-214)
+Information: Updating design -     Calculating arrivals  30%... (UITE-214)
+Information: Updating design -     Calculating arrivals  40%... (UITE-214)
+Information: Updating design -     Calculating arrivals  50%... (UITE-214)
+Information: Updating design -     Calculating arrivals  60%... (UITE-214)
+Information: Updating design -     Calculating arrivals  70%... (UITE-214)
+Information: Updating design -     Calculating arrivals  80%... (UITE-214)
+Information: Updating design -     Calculating arrivals  90%... (UITE-214)
+Information: Updating design -     Calculating arrivals  100%... (UITE-214)
+Information: Related clock set 0 includes clock 'SDRAM_CLK' with period 7.500. (PTE-064)
+Information: Related clock set 0 includes clock 'SD_DDR_CLK' with period 7.500. (PTE-064)
+Information: Related clock set 0 has base period 7.500. (PTE-065)
+Information: Expanding clock 'SDRAM_CLK' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Expanding clock 'SD_DDR_CLK' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Related clock set 1 includes clock 'SYS_CLK' with period 8.000. (PTE-064)
+Information: Related clock set 1 includes clock 'SYS_2x_CLK' with period 4.000. (PTE-064)
+Information: Related clock set 1 has base period 8.000. (PTE-065)
+Information: Expanding clock 'SYS_CLK' to base period of 8.000 (old period was 8.000, added 0 edges). (PTE-016)
+Information: Expanding clock 'SYS_2x_CLK' to base period of 8.000 (old period was 4.000, added 2 edges). (PTE-016)
+Information: Related clock set 2 includes clock 'PCI_CLK' with period 15.000. (PTE-064)
+Information: Related clock set 2 has base period 15.000. (PTE-065)
+Information: Expanding clock 'PCI_CLK' to base period of 15.000 (old period was 15.000, added 0 edges). (PTE-016)
+Information: Related clock set 3 includes clock 'SD_DDR_CLKn' with period 7.500. (PTE-064)
+Information: Related clock set 3 has base period 7.500. (PTE-065)
+Information: Expanding clock 'SD_DDR_CLKn' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Updating design -   Calculating slacks       (UITE-214)
+Information: Updating design -     Calculating slacks (max type) for groups  (UITE-214)
+Information: Updating design -     Calculating slacks (min type) for groups  (UITE-214)
+Information: Updating design - Completed                  (UITE-214)
+Information: Abandoning fast timing updates. (PTE-018)
+1
+PLL_SHIFT I_CLOCK_GEN/I_PLL_SD FB_CLK CLK
+Information: Updating design - Started                    (UITE-214)
+Information: Updating design -   Propagating Constants    (UITE-214)
+Information: Inferring 1 clock-gating checks. (PTE-017)
+Warning: The generated clock 'SD_DDR_CLK' has not been expanded, please create or activate its master clock. (PTE-023)
+Warning: The generated clock 'SD_DDR_CLKn' has not been expanded, please create or activate its master clock. (PTE-023)
+Warning: All generated clocks have not been expanded
+Information: Updating design -   Calculating delays       (UITE-214)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U16/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U17/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbd7) invbd7G5B1I2/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) invbdkG5B1I1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) invbdkG5B1I1/I-->ZN (max rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_ORCA_TOP/invbdkG5B2I3_1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_ORCA_TOP/invbdkG5B2I4_1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_ORCA_TOP/invbdkG5B2I2_1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B1I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B1I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I2/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I2/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I3/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I3/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I4/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I4/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I6/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I6/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I7/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I8/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I7/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I8/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I9/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I9/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I10/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I10/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I3/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I3/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U12/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I8/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I8/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I4/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG6B4I6/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I4/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG6B4I6/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I7/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I7/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_INSTRN_LAT/bufbdfG6B4I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_INSTRN_LAT/bufbdfG6B4I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_STACK_TOP/bufbdfG6B4I2/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_STACK_TOP/bufbdfG6B4I2/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/U152/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/U152/A1-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op1_reg_18_ASTipoInst730/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op1_reg_18_ASTipoInst730/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2310/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2310/A2-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_24_ASTipoInst728/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_24_ASTipoInst728/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/trans1_regASTttcInst753/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/trans1_regASTttcInst753/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2610/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2610/A1-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_18_ASTipoInst731/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_18_ASTipoInst731/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U141/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U141/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U142/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U143/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U142/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U144/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U143/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U144/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U137/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U137/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U139/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U138/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U139/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U138/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst682/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst682/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst683/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst683/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A1-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A2-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A2-->ZN (max rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U83ASTipoInst64/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U83ASTipoInst64/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/s3_op1_reg_29_ASTipoInst34/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/s3_op1_reg_29_ASTipoInst34/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U140ASTttcInst805/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U140ASTttcInst805/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/invbdkG1B1I1_2/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/invbdkG1B1I1_2/I-->ZN (max rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U5111ASTipoInst20/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U5111ASTipoInst20/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/U189ASThfnInst678/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/U189ASThfnInst678/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02d2) I_ORCA_TOP/I_BLENDER/U725/A1-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02d2) I_ORCA_TOP/I_BLENDER/U725/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Note - message 'RC-009' default limit (100) exceeded.  Remainder will be suppressed.
+Information: Updating design -     Calculating delays 100%... (UITE-214)
+Information: Updating design -   Calculating arrivals     (UITE-214)
+Information: Updating design -     Calculating arrivals  10%... (UITE-214)
+Information: Updating design -     Calculating arrivals  20%... (UITE-214)
+Information: Updating design -     Calculating arrivals  30%... (UITE-214)
+Information: Updating design -     Calculating arrivals  40%... (UITE-214)
+Information: Updating design -     Calculating arrivals  50%... (UITE-214)
+Information: Updating design -     Calculating arrivals  60%... (UITE-214)
+Information: Updating design -     Calculating arrivals  70%... (UITE-214)
+Information: Updating design -     Calculating arrivals  80%... (UITE-214)
+Information: Updating design -     Calculating arrivals  90%... (UITE-214)
+Information: Updating design -     Calculating arrivals  100%... (UITE-214)
+Information: Related clock set 0 includes clock 'SYS_CLK' with period 8.000. (PTE-064)
+Information: Related clock set 0 includes clock 'SYS_2x_CLK' with period 4.000. (PTE-064)
+Information: Related clock set 0 has base period 8.000. (PTE-065)
+Information: Expanding clock 'SYS_CLK' to base period of 8.000 (old period was 8.000, added 0 edges). (PTE-016)
+Information: Expanding clock 'SYS_2x_CLK' to base period of 8.000 (old period was 4.000, added 2 edges). (PTE-016)
+Information: Related clock set 1 includes clock 'PCI_CLK' with period 15.000. (PTE-064)
+Information: Related clock set 1 has base period 15.000. (PTE-065)
+Information: Expanding clock 'PCI_CLK' to base period of 15.000 (old period was 15.000, added 0 edges). (PTE-016)
+Information: Related clock set 2 includes clock 'SDRAM_CLK' with period 7.500. (PTE-064)
+Information: Related clock set 2 has base period 7.500. (PTE-065)
+Information: Expanding clock 'SDRAM_CLK' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Updating design -   Calculating slacks       (UITE-214)
+Information: Updating design -     Calculating slacks (max type) for groups  (UITE-214)
+Information: Updating design -     Calculating slacks (min type) for groups  (UITE-214)
+Information: Updating design - Completed                  (UITE-214)
+Information: Abandoning fast timing updates. (PTE-018)
+1
+update_timing -full
+Information: Updating design - Started                    (UITE-214)
+Information: Updating design -   Propagating Constants    (UITE-214)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_10/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_7/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_8/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_1/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_2/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_3/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_4/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_5/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_6/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_13/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_15/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_11/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_12/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_14/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_9/Z'. (PTE-070)
+Information: A non-unate path in clock network detected. Propagating both inverting and noninverting senses of clock 'SDRAM_CLK' from pin 'I_ORCA_TOP/I_SDRAM_IF/sd_mux_dq_out_0/Z'. (PTE-070)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_10/OEN and sdram_DQ_iopad_10/I of cell sdram_DQ_iopad_10. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_7/OEN and sdram_DQ_iopad_7/I of cell sdram_DQ_iopad_7. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_6/OEN and sdram_DQ_iopad_6/I of cell sdram_DQ_iopad_6. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_5/OEN and sdram_DQ_iopad_5/I of cell sdram_DQ_iopad_5. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_4/OEN and sdram_DQ_iopad_4/I of cell sdram_DQ_iopad_4. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_3/OEN and sdram_DQ_iopad_3/I of cell sdram_DQ_iopad_3. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_1/OEN and sdram_DQ_iopad_1/I of cell sdram_DQ_iopad_1. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_2/OEN and sdram_DQ_iopad_2/I of cell sdram_DQ_iopad_2. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_15/OEN and sdram_DQ_iopad_15/I of cell sdram_DQ_iopad_15. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_14/OEN and sdram_DQ_iopad_14/I of cell sdram_DQ_iopad_14. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_13/OEN and sdram_DQ_iopad_13/I of cell sdram_DQ_iopad_13. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_12/OEN and sdram_DQ_iopad_12/I of cell sdram_DQ_iopad_12. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_9/OEN and sdram_DQ_iopad_9/I of cell sdram_DQ_iopad_9. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_8/OEN and sdram_DQ_iopad_8/I of cell sdram_DQ_iopad_8. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_11/OEN and sdram_DQ_iopad_11/I of cell sdram_DQ_iopad_11. (PTE-060)
+Warning: No clock-gating check is inferred for clock SDRAM_CLK at pins sdram_DQ_iopad_0/OEN and sdram_DQ_iopad_0/I of cell sdram_DQ_iopad_0. (PTE-060)
+Information: Inferring 33 clock-gating checks. (PTE-017)
+Information: Updating design -   Calculating delays       (UITE-214)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.257344/0.250897, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_PCI/REF_CLK-->CLK (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_1X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.0121988  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/PLL) I_CLOCK_GEN/I_PLL_SD/REF_CLK-->CLK (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.236704/0.229598, out_cap = 0.0599203  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U17/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U16/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/invbdkG2B2I1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U18/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) invbdkG5B1I1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbd7) invbd7G5B1I2/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) invbdkG5B1I1/I-->ZN (max rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_ORCA_TOP/invbdkG5B2I4_1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_ORCA_TOP/invbdkG5B2I3_1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_ORCA_TOP/invbdkG5B2I2_1/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B1I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B1I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I2/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I2/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I3/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I3/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I6/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I4/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I4/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I7/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I6/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I7/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I8/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I8/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I9/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I9/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I10/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_BLENDER/bufbdfG6B2I10/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I3/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I3/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG5B8I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/invbdk) I_CLOCK_GEN/U12/I-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG6B4I6/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I8/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I1/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/bufbdfG6B4I6/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I1/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I8/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I4/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I4/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I7/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/bufbdfG6B4I7/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_INSTRN_LAT/bufbdfG6B4I5/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_INSTRN_LAT/bufbdfG6B4I5/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_STACK_TOP/bufbdfG6B4I2/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbdf) I_ORCA_TOP/I_RISC_CORE/I_STACK_TOP/bufbdfG6B4I2/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (max-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.265814/0.259557, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-rising positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: Failed to compute C-effective for the timing arc (cb13special/CLKMUL) I_CLOCK_GEN/I_CLKMUL/CLK_IN-->CLK_2X (min-falling positive_unate) because the library data indicates a non-positive drive resistance. [r/f inp_slew = 0.241077/0.23368, out_cap = 0.00777902  (lib units)] (RC-004)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/U152/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/U152/A1-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op1_reg_18_ASTipoInst730/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op1_reg_18_ASTipoInst730/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2310/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2310/A2-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_24_ASTipoInst728/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_24_ASTipoInst728/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/trans1_regASTttcInst753/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/trans1_regASTttcInst753/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2610/A1-->ZN (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/xn02d4) I_ORCA_TOP/I_BLENDER/IU2610/A1-->ZN (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_18_ASTipoInst731/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/s3_op2_reg_18_ASTipoInst731/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U141/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U141/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U142/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U143/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U142/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U144/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U143/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U144/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U137/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U137/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U138/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U139/A2-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U138/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02da) U139/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst682/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst682/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst683/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd4) I_ORCA_TOP/I_BLENDER/U190ASThfnInst683/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A1-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A2-->ZN (min rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/nr02d2) I_ORCA_TOP/I_BLENDER/U187/A2-->ZN (max rising & falling negative_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U83ASTipoInst64/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U83ASTipoInst64/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/s3_op1_reg_29_ASTipoInst34/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/s3_op1_reg_29_ASTipoInst34/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U140ASTttcInst805/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbda) U140ASTttcInst805/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U5111ASTipoInst20/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd7) I_ORCA_TOP/I_BLENDER/U5111ASTipoInst20/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/U189ASThfnInst678/I-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/bufbd2) I_ORCA_TOP/I_BLENDER/U189ASThfnInst678/I-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02d2) I_ORCA_TOP/I_BLENDER/U725/A1-->Z (min rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Warning: The drive-resistance for the timing arc (cb13fs120_tsmc_max/or02d2) I_ORCA_TOP/I_BLENDER/U725/A2-->Z (max rising & falling positive_unate) is much less than the network impedance to ground; PrimeTime has adjusted the drive-resistance to improve accuracy. (RC-009)
+Note - message 'RC-009' default limit (100) exceeded.  Remainder will be suppressed.
+Information: Updating design -     Calculating delays 100%... (UITE-214)
+Information: Updating design -   Calculating arrivals     (UITE-214)
+Information: Updating design -     Calculating arrivals  10%... (UITE-214)
+Information: Updating design -     Calculating arrivals  20%... (UITE-214)
+Information: Updating design -     Calculating arrivals  30%... (UITE-214)
+Information: Updating design -     Calculating arrivals  40%... (UITE-214)
+Information: Updating design -     Calculating arrivals  50%... (UITE-214)
+Information: Updating design -     Calculating arrivals  60%... (UITE-214)
+Information: Updating design -     Calculating arrivals  70%... (UITE-214)
+Information: Updating design -     Calculating arrivals  80%... (UITE-214)
+Information: Updating design -     Calculating arrivals  90%... (UITE-214)
+Information: Updating design -     Calculating arrivals  100%... (UITE-214)
+Information: Related clock set 0 includes clock 'SYS_CLK' with period 8.000. (PTE-064)
+Information: Related clock set 0 includes clock 'SYS_2x_CLK' with period 4.000. (PTE-064)
+Information: Related clock set 0 has base period 8.000. (PTE-065)
+Information: Expanding clock 'SYS_CLK' to base period of 8.000 (old period was 8.000, added 0 edges). (PTE-016)
+Information: Expanding clock 'SYS_2x_CLK' to base period of 8.000 (old period was 4.000, added 2 edges). (PTE-016)
+Information: Related clock set 1 includes clock 'SDRAM_CLK' with period 7.500. (PTE-064)
+Information: Related clock set 1 includes clock 'SD_DDR_CLK' with period 7.500. (PTE-064)
+Information: Related clock set 1 has base period 7.500. (PTE-065)
+Information: Expanding clock 'SDRAM_CLK' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Expanding clock 'SD_DDR_CLK' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Related clock set 2 includes clock 'PCI_CLK' with period 15.000. (PTE-064)
+Information: Related clock set 2 has base period 15.000. (PTE-065)
+Information: Expanding clock 'PCI_CLK' to base period of 15.000 (old period was 15.000, added 0 edges). (PTE-016)
+Information: Related clock set 3 includes clock 'SD_DDR_CLKn' with period 7.500. (PTE-064)
+Information: Related clock set 3 has base period 7.500. (PTE-065)
+Information: Expanding clock 'SD_DDR_CLKn' to base period of 7.500 (old period was 7.500, added 0 edges). (PTE-016)
+Information: Updating design -   Calculating slacks       (UITE-214)
+Information: Updating design -     Calculating slacks (max type) for groups  (UITE-214)
+Information: Updating design -     Calculating slacks (min type) for groups  (UITE-214)
+Information: Updating design - Completed                  (UITE-214)
+1
+1
+1
+check_timing 
+Information: Checking 'no_input_delay'.
+Information: Checking 'no_driving_cell'.
+Information: Checking 'unconstrained_endpoints'.
+Warning: There are 2 endpoints which are not constrained for maximum delay.
+
+Information: Checking 'unexpandable_clocks'.
+Information: Checking 'latch_fanout'.
+Information: Checking 'no_clock'.
+Information: Checking 'partial_input_delay'.
+Information: Checking 'ideal_clocks'.
+Information: Checking 'generic'.
+Information: Checking 'loops'.
+Information: Checking 'generated_clocks'.
+Information: Checking 'pulse_clock_non_pulse_clock_merge'.
+Information: Checking 'pll_configuration'.
+0
+set timing_remove_clock_reconvergence_pessimism true
+true
+update_timing
+1
+########################
+# Generate initial reports
+report_analysis_coverage
+****************************************
+Report : analysis_coverage
+Design : ORCA
+Version: L-2016.06-SP2
+Date   : Fri Sep 12 16:16:09 2025
+****************************************
+
+Type of Check         Total              Met         Violated         Untested
+--------------------------------------------------------------------------------
+setup                  9629      3575 ( 37%)        13 (  0%)      6041 ( 63%)
+hold                   9629      3517 ( 37%)        71 (  1%)      6041 ( 63%)
+recovery               1316      1210 ( 92%)         0 (  0%)       106 (  8%)
+removal                1316      1204 ( 91%)         6 (  0%)       106 (  8%)
+min_period               20        20 (100%)         0 (  0%)         0 (  0%)
+min_pulse_width        7273      5957 ( 82%)         0 (  0%)      1316 ( 18%)
+clock_gating_setup       33        33 (100%)         0 (  0%)         0 (  0%)
+clock_gating_hold        33        33 (100%)         0 (  0%)         0 (  0%)
+out_setup                75        66 ( 88%)         9 ( 12%)         0 (  0%)
+out_hold                 75        36 ( 48%)        39 ( 52%)         0 (  0%)
+--------------------------------------------------------------------------------
+All Checks            29399     15651 ( 53%)       138 (  0%)     13610 ( 46%)
+
+1
+report_constraint -all
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : ORCA
+Version: L-2016.06-SP2
+Date   : Fri Sep 12 16:16:09 2025
+****************************************
+
+
+   max_delay/setup ('PCI_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   pad[1]                                                  -1.1574  (VIOLATED)
+   pad[13]                                                 -0.8735  (VIOLATED)
+   pad[14]                                                 -0.8735  (VIOLATED)
+   pad[0]                                                  -0.2380  (VIOLATED)
+   pad[2]                                                  -0.2380  (VIOLATED)
+   pc_be[2]                                                -0.2021  (VIOLATED)
+   pc_be[3]                                                -0.2021  (VIOLATED)
+   pc_be[0]                                                -0.0172  (VIOLATED)
+   pc_be[1]                                                -0.0172  (VIOLATED)
+
+   max_delay/setup ('SYS_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[31]/D                   -0.9872  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op1_reg[31]/D                   -0.8410  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[30]/D                   -0.8305  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op1_reg[15]/D                   -0.6918  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op1_reg[30]/D                   -0.6843  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[15]/D                   -0.5481  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[29]/D                   -0.5034  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op1_reg[29]/D                   -0.3570  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[28]/D                   -0.3290  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[14]/D                   -0.2495  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op1_reg[14]/D                   -0.2227  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op2_reg[13]/D                   -0.0793  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/s4_op1_reg[28]/D                   -0.0297  (VIOLATED)
+
+
+   min_delay/hold ('PCI_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   I_ORCA_TOP/I_PCI_READ_FIFO/PCI_RFIFO_RAM/A1[1]          -0.0910  (VIOLATED)
+   I_ORCA_TOP/I_PCI_READ_FIFO/PCI_RFIFO_RAM/A1[3]          -0.0874  (VIOLATED)
+   I_ORCA_TOP/I_PCI_READ_FIFO/PCI_RFIFO_RAM/A1[4]          -0.0874  (VIOLATED)
+   I_ORCA_TOP/I_PCI_READ_FIFO/PCI_RFIFO_RAM/A1[2]          -0.0863  (VIOLATED)
+   I_ORCA_TOP/I_PCI_READ_FIFO/PCI_RFIFO_RAM/A1[0]          -0.0755  (VIOLATED)
+
+   min_delay/hold ('SDRAM_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[15]/D                 -0.2363  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[15]/D                 -0.1924  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[14]/D                 -0.1597  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[7]/D                  -0.1590  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[9]/D                  -0.1590  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[8]/D                  -0.1544  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[10]/D                 -0.1544  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[11]/D                 -0.1544  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[12]/D                 -0.1544  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_0_reg[13]/D                 -0.1544  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A1[5]         -0.1407  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A2[5]        -0.1354  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A1[3]         -0.1236  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A1[1]         -0.1214  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A2[1]        -0.1194  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A2[3]        -0.1182  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A1[4]         -0.1178  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A2[4]        -0.1158  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[14]/D                 -0.1158  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[7]/D                  -0.1151  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[9]/D                  -0.1151  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[8]/D                  -0.1105  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[10]/D                 -0.1105  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[11]/D                 -0.1105  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[12]/D                 -0.1105  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_IF/DQ_in_1_reg[13]/D                 -0.1105  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A1[0]         -0.1059  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A1[2]         -0.1046  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A2[0]        -0.1039  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A2[2]        -0.0992  (VIOLATED)
+
+   min_delay/hold ('SD_DDR_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   sd_DQ[0]                                                -0.4375  (VIOLATED)
+   sd_DQ[7]                                                -0.3679  (VIOLATED)
+   sd_DQ[8]                                                -0.3679  (VIOLATED)
+   sd_DQ[10]                                               -0.3679  (VIOLATED)
+   sd_DQ[1]                                                -0.3664  (VIOLATED)
+   sd_DQ[2]                                                -0.3664  (VIOLATED)
+   sd_DQ[9]                                                -0.3625  (VIOLATED)
+   sd_DQ[11]                                               -0.3625  (VIOLATED)
+   sd_DQ[12]                                               -0.3625  (VIOLATED)
+   sd_DQ[14]                                               -0.3625  (VIOLATED)
+   sd_DQ[13]                                               -0.3625  (VIOLATED)
+   sd_DQ[15]                                               -0.3625  (VIOLATED)
+   sd_DQ[3]                                                -0.3621  (VIOLATED)
+   sd_DQ[4]                                                -0.3621  (VIOLATED)
+   sd_DQ[5]                                                -0.3621  (VIOLATED)
+   sd_DQ[6]                                                -0.3621  (VIOLATED)
+   sd_BWS[0]                                               -0.1281  (VIOLATED)
+   sd_BWS[1]                                               -0.1281  (VIOLATED)
+   sd_RW                                                   -0.1281  (VIOLATED)
+   sd_A[6]                                                 -0.0528  (VIOLATED)
+   sd_A[7]                                                 -0.0528  (VIOLATED)
+   sd_A[8]                                                 -0.0528  (VIOLATED)
+   sd_LD                                                   -0.0528  (VIOLATED)
+
+   min_delay/hold ('SYS_2x_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A2[2]  -0.0101  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A2[3]  -0.0101  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A2[4]  -0.0101  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A2[5]  -0.0101  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A2[6]  -0.0101  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[0]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[1]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[2]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[3]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[4]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[5]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_A_RAM/A1[6]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[0]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[1]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[2]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[3]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[4]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[5]  -0.0080  (VIOLATED)
+   I_ORCA_TOP/I_RISC_CORE/I_REG_FILE/REG_FILE_B_RAM/A1[6]  -0.0080  (VIOLATED)
+
+   min_delay/hold ('SYS_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   I_ORCA_TOP/I_BLENDER/rem_green_reg/D                    -0.1420  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/trans1_reg/D                       -0.1258  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/trans3_reg/D                       -0.0907  (VIOLATED)
+   I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/A1[4]         -0.0860  (VIOLATED)
+   I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/A1[1]         -0.0701  (VIOLATED)
+   I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/A1[3]         -0.0689  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/rem_blue_reg/D                     -0.0619  (VIOLATED)
+   I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/A1[0]         -0.0546  (VIOLATED)
+   I_ORCA_TOP/I_PCI_WRITE_FIFO/PCI_WFIFO_RAM/A1[2]         -0.0498  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A2[5]         -0.0467  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A2[1]         -0.0307  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/rem_red_reg/D                      -0.0305  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A2[3]         -0.0295  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A2[4]         -0.0272  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A2[0]         -0.0152  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_READ_FIFO/SD_RFIFO_RAM/A2[2]         -0.0104  (VIOLATED)
+   I_ORCA_TOP/I_SDRAM_WRITE_FIFO/SD_WFIFO_RAM/A1[5]        -0.0078  (VIOLATED)
+
+
+
+   removal
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   I_ORCA_TOP/I_BLENDER/rem_blue_reg/CDN                   -0.1188  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/rem_red_reg/CDN                    -0.1188  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/trans2_reg/CDN                     -0.1188  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/rem_green_reg/CDN                  -0.1131  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/trans1_reg/CDN                     -0.1120  (VIOLATED)
+   I_ORCA_TOP/I_BLENDER/trans3_reg/CDN                     -0.1120  (VIOLATED)
+
+
+
+
+   max_capacitance
+
+                             Required        Actual
+   Pin                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   pad[0]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[1]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[2]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[3]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[4]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[5]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[6]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[7]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[8]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[9]                     0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[10]                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[11]                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[12]                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[13]                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[14]                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pad[15]                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pc_be[0]                   0.3500         8.5865        -8.2365  (VIOLATED)
+   pc_be[1]                   0.3500         8.5865        -8.2365  (VIOLATED)
+   pc_be[2]                   0.3500         8.5865        -8.2365  (VIOLATED)
+   pc_be[3]                   0.3500         8.5865        -8.2365  (VIOLATED)
+   pdevsel_n                  0.3500         8.5865        -8.2365  (VIOLATED)
+   pframe_n                   0.3500         8.5865        -8.2365  (VIOLATED)
+   pirdy_n                    0.3500         8.5865        -8.2365  (VIOLATED)
+   ppar                       0.3500         8.5865        -8.2365  (VIOLATED)
+   pperr_n                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pserr_n                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pstop_n                    0.3500         8.5865        -8.2365  (VIOLATED)
+   ptrdy_n                    0.3500         8.5865        -8.2365  (VIOLATED)
+   pclk                       0.3500         8.2415        -7.8915  (VIOLATED)
+   pgnt_n                     0.3500         8.2415        -7.8915  (VIOLATED)
+   pidsel                     0.3500         8.2415        -7.8915  (VIOLATED)
+   sdr_clk                    0.3500         8.2415        -7.8915  (VIOLATED)
+   sys_clk                    0.3500         8.2415        -7.8915  (VIOLATED)
+
+
+   max_transition
+
+                             Required        Actual
+   Pin                      Transition     Transition        Slack
+   -----------------------------------------------------------------
+   pad[0]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[1]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[2]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[3]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[4]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[5]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[6]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[7]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[8]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[9]                     2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[10]                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[11]                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[12]                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[13]                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[14]                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pad[15]                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pc_be[0]                   2.0000        13.6561       -11.6561  (VIOLATED)
+   pc_be[1]                   2.0000        13.6561       -11.6561  (VIOLATED)
+   pc_be[2]                   2.0000        13.6561       -11.6561  (VIOLATED)
+   pc_be[3]                   2.0000        13.6561       -11.6561  (VIOLATED)
+   pdevsel_n                  2.0000        13.6561       -11.6561  (VIOLATED)
+   pframe_n                   2.0000        13.6561       -11.6561  (VIOLATED)
+   pirdy_n                    2.0000        13.6561       -11.6561  (VIOLATED)
+   ppar                       2.0000        13.6561       -11.6561  (VIOLATED)
+   pperr_n                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pserr_n                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pstop_n                    2.0000        13.6561       -11.6561  (VIOLATED)
+   ptrdy_n                    2.0000        13.6561       -11.6561  (VIOLATED)
+   pclk                       2.0000        13.1076       -11.1076  (VIOLATED)
+   pgnt_n                     2.0000        13.1076       -11.1076  (VIOLATED)
+   pidsel                     2.0000        13.1076       -11.1076  (VIOLATED)
+   sdr_clk                    2.0000        13.1076       -11.1076  (VIOLATED)
+   sys_clk                    2.0000        13.1076       -11.1076  (VIOLATED)
+   U63ASTipoInst494/I         3.0000         9.0564        -6.0564  (VIOLATED)
+   pad_iopad_0/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_1/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_2/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_3/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_4/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_5/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_6/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_7/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_8/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_9/PAD           10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_10/PAD          10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_11/PAD          10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_12/PAD          10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_13/PAD          10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_14/PAD          10.0000        13.6561        -3.6561  (VIOLATED)
+   pad_iopad_15/PAD          10.0000        13.6561        -3.6561  (VIOLATED)
+   pc_be_iopad_0/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   pc_be_iopad_1/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   pc_be_iopad_2/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   pc_be_iopad_3/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   pdevsel_n_iopad/PAD       10.0000        13.6561        -3.6561  (VIOLATED)
+   pframe_n_iopad/PAD        10.0000        13.6561        -3.6561  (VIOLATED)
+   pirdy_n_iopad/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   ppar_iopad/PAD            10.0000        13.6561        -3.6561  (VIOLATED)
+   pperr_n_iopad/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   pserr_n_iopad/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   pstop_n_iopad/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   ptrdy_n_iopad/PAD         10.0000        13.6561        -3.6561  (VIOLATED)
+   U63ASTipoInst496/I         3.0000         5.0284        -2.0284  (VIOLATED)
+   U63ASTipoInst498/I         3.0000         5.0284        -2.0284  (VIOLATED)
+
+
+   max_fanout
+
+                             Required        Actual
+   Pin                        Fanout         Fanout          Slack
+   -----------------------------------------------------------------
+   pclk                      35.0000       824.0000       -789.0000 (VIOLATED)
+   pgnt_n                    35.0000       824.0000       -789.0000 (VIOLATED)
+   pidsel                    35.0000       824.0000       -789.0000 (VIOLATED)
+   sdr_clk                   35.0000       824.0000       -789.0000 (VIOLATED)
+   sys_clk                   35.0000       824.0000       -789.0000 (VIOLATED)
+
+
+1
+########################
+# Save the session
+file delete -force orca_savesession
+save_session ./orca_savesession
+Saving environmental constraints.....
+Saving netlist information.....
+Saving miscellaneous application information.....
+Saving timing information.....
+Saving variable information.....
+1
+########################
+# Print errors and warnings
+print_message_info
+
+Id             Severity         Limit    Occurrences   Suppressed
+--------------------------------------------------------------------
+PARA-124          Error           100 *           30            0
+RC-009          Warning           100 *          664          364
+RC-004          Warning           100 *           76            0
+PTE-060         Warning           100 *           32            0
+PTE-003         Warning         10000 -            2            0
+PTE-023         Warning         10000 -            2            0
+CMD-029         Warning         10000 -            1            1
+PARA-007        Warning           100              0            0
+UITE-214    Information         10000 -           57            0
+PTE-070     Information           100 *           32            0
+PTE-016     Information         10000 -           16            0
+PTE-064     Information         10000 -           16            0
+PTE-065     Information         10000 -           11            0
+ENV-003     Information           100 *            6            6
+PTE-017     Information         10000 -            3            0
+LNK-045     Information         10000 -            2            0
+PARA-107    Information         10000 -            2            0
+PTE-018     Information         10000 -            2            0
+DES-028     Information           100 *            1            0
+LNK-046     Information         10000 -            1            0
+LNK-047     Information         10000 -            1            0
+HS-023      Information           100              0            0
+
+Diagnostics summary: 412 warnings, 143 informationals
+quit
+Information: Defining new variable 'i'. (CMD-041)
+Information: Defining new variable 'pci_out_ports'. (CMD-041)
+Information: Defining new variable 'all_I0_mux_pins'. (CMD-041)
+Information: Defining new variable 'sd_ports'. (CMD-041)
+Information: Defining new variable 'pci_ports'. (CMD-041)
+Information: Defining new variable 'pci_io_ports'. (CMD-041)
+Information: Defining new variable 'pci_in_ports'. (CMD-041)
+Information: Defining new variable 'sd_out_ports'. (CMD-041)
+Information: Defining new variable 'all_I1_mux_pins'. (CMD-041)
+Information: Defining new variable 'sd_io_ddr_ports'. (CMD-041)
+Suppressed Messages Summary:
+Id          Severity      Occurrences   Suppressed
+-------------------------------------------------------------------------------
+RC-009      Warning               664          364
+CMD-029     Warning                 1            1
+ENV-003     Information             6            6
+Total 3 types of messages are suppressed
+
+Timing updates: 3 (2 implicit, 1 explicit) (0 incremental, 3 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 734.12 MB
+CPU usage for this session: 19 seconds 
+Elapsed time for this session: 6 seconds
+Diagnostics summary: 412 warnings, 153 informationals
+
+Thank you for using pt_shell!

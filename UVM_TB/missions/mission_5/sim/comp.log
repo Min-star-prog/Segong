@@ -1,0 +1,60 @@
+Command: vcs -full64 -kdb -debug_access+all -f filelist.f -l comp.log -o simv -sverilog \
+-timescale=1ns/1ps +define+VCS -cm line+cond+tgl+fsm+branch -cm_name test1
+                         Chronologic VCS (TM)
+      Version V-2023.12-SP2-8_Full64 -- Wed Sep 24 19:38:07 2025
+
+                    Copyright (c) 1991 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Parsing design file '../../dut/apb_completer.sv'
+Parsing design file '../tb/apb_interface.sv'
+Parsing design file '../tb/transaction.sv'
+Parsing design file '../tb/generator.sv'
+Parsing design file '../tb/driver.sv'
+Parsing design file '../tb/monitor.sv'
+Parsing design file '../tb/scoreboard.sv'
+Parsing design file '../tb/fcoverage.sv'
+Parsing design file '../tb/environment.sv'
+Parsing design file '../tb/test.sv'
+Parsing design file '../tb/test_prog.sv'
+Parsing design file '../tb/tb_top.sv'
+Top Level Modules:
+       tb_top
+TimeScale is 1 ns / 1 ps
+VCS Coverage Metrics Release V-2023.12-SP2-8_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
+Notice: Ports coerced to inout, use -notice for details
+Starting vcs inline pass...
+5 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling module apb_completer
+recompiling module apb_interface
+recompiling module test_prog
+recompiling module tb_top
+All of 5 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv ]; then chmod a-x ../simv; fi
+g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
+-Wl,-rpath=/tools/synopsys/vcs/V-2023.12-SP2-8/linux64/lib -L/tools/synopsys/vcs/V-2023.12-SP2-8/linux64/lib \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _3655935_archive_1.so \
+SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
+-lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /tools/synopsys/vcs/V-2023.12-SP2-8/linux64/lib/libBA.a \
+-luclinative /tools/synopsys/vcs/V-2023.12-SP2-8/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+-lvcsucli    -Wl,-no-whole-archive        _vcs_pli_stub_.o   /tools/synopsys/vcs/V-2023.12-SP2-8/linux64/lib/vcs_save_restore_new.o \
+/tools/synopsys/verdi/V-2023.12-SP2-8/share/PLI/VCS/LINUX64/pli.a -ldl  -lc -lm -lpthread \
+-ldl 
+../simv up to date
+CPU time: .305 seconds to compile + .182 seconds to elab + .156 seconds to link
+Verdi KDB elaboration done and the database successfully generated: 0 error(s), 0 warning(s)

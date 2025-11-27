@@ -1,0 +1,38 @@
+Command: /DATA/home/edu035/UVM_TB/missions/mission_1/sim/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 22 16:43 2025
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'verilog_sim.fsdb'
+*Verdi* : Begin traversing the scopes, layer (0).
+*Verdi* : End of traversing.
+*Verdi* : Begin traversing the scope (tb_verilog.u0), layer (1).
+*Verdi* : Enable +mda dumping.
+*Verdi* : End of traversing.
+*Verdi* : Begin traversing the scope (tb_verilog), layer (1).
+*Verdi* : Enable +mda dumping.
+*Verdi* : End of traversing.
+pass! addr:81 data:12153524
+pass! addr:63 data:8484d609
+pass! addr:8d data:06b97b0d
+pass! addr:12 data:b2c28465
+pass! addr:0d data:00f3e301
+pass! addr:3d data:3b23f176
+pass! addr:8c data:76d457ed
+pass! addr:c6 data:7cfde9f9
+pass! addr:aa data:e2f784c5
+pass! addr:77 data:72aff7e5
+pass! addr:8f data:8932d612
+pass! addr:ce data:793069f2
+pass! addr:c5 data:f4007ae8
+pass! addr:bd data:2e58495c
+pass! addr:65 data:96ab582d
+[RESULT] TEST PASSED
+$finish called from file "../tb/tb_verilog.v", line 128.
+$finish at simulation time              1210000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1210000 ps
+CPU Time:      0.150 seconds;       Data structure size:   0.0Mb
+Mon Sep 22 16:43:59 2025

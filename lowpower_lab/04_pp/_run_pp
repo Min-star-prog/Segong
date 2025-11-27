@@ -1,0 +1,1 @@
+primepower -f /DATA/home/edu035/lowpower_lab/04_pp/script/rm_pwr_scripts/pwr.tcl |tee run_pp_log.txt

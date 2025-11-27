@@ -1,0 +1,590 @@
+#******
+#
+# TECH LIB NAME: tsmc13fsg
+#
+# RC values have been extracted from TSMC's worst case itf file
+# T-013-LO-SP-004-B1 Ver 2.1B  08/06/2006
+# RC values are also compatible with CL013 GFSG and LVFSG 
+#
+# Resistance and Capacitance Values
+# ---------------------------------
+# The LEF technology files included in this directory contain resistance and
+# capacitance (RC) values for the purpose of timing driven place & route.
+# Please note that the RC values contained in this tech file were created using
+# the worst case interconnect models from the foundry and assume a full metal
+# route at every grid location on every metal layer, so the values are
+# intentionally very conservative. It is assumed that this technology file will
+# be used only as a starting point for creating initial timing driven place &
+# route runs during the development of your own more accurate RC values,
+# tailored to your specific place & route environment. AS A RESULT, TIMING
+# NUMBERS DERIVED FROM THESE RC VALUES MAY BE SIGNIFICANTLY SLOWER THAN
+# REALITY.
+# 
+# The RC values used in the LEF technology file are to be used only for timing
+# driven place & route. Due to accuracy limitations, please do not attempt to
+# use this file for chip-level RC extraction in conjunction with your sign-off
+# timing simulations. For chip-level extraction, please use a dedicated
+# extraction tool such as HyperExtract, starRC or Simplex, etc.
+#
+# Antenna Effect Properties
+# -------------------------
+# Antenna effect properties were modeled based on the following design rule
+# document:
+#
+# Document No. T-013-LO-DR-001_2_2 (TSMC 0.13um Logic 1P8M Salicide CU_FSG 1.0V/2.5V,
+#                            1.2V/2.5V, 1.0V/3.3V, 1.2V/3.3V Design Rule
+#                            version 2.2 12/29/05 )
+#
+# DO NOT USE SILICON ENSEMBLE OR WROUTE AS A SIGN-OFF VALIDATION FLOW FOR
+# PROCESS ANTENNA EFFECT VIOLATIONS.  Foundry DRC command files should always be
+# used for sign-off validation of process antenna effect in your design.
+#
+# $Id: tsmc13fsg_4lm_tech.lef,v 1.2 2006-11-06 11:33:04-08 pvinh Exp $
+#
+#******
+VERSION 5.4 ;
+NAMESCASESENSITIVE ON ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/"  ;
+
+UNITS
+    DATABASE MICRONS 2000  ;
+END UNITS
+
+MANUFACTURINGGRID 0.005 ;
+USEMINSPACING OBS OFF ;
+
+LAYER POLY1
+    TYPE MASTERSLICE ;
+END POLY1
+
+LAYER METAL1
+    TYPE ROUTING ;
+    WIDTH 0.160 ;
+    SPACING 0.180 ;
+    SPACING 0.18 LENGTHTHRESHOLD  1.0 ;
+    SPACING 0.22 RANGE 0.3 10.0 USELENGTHTHRESHOLD ;
+    SPACING 0.60 RANGE 10.05 100000.0 ;
+    PITCH 0.410 ;
+    OFFSET 0.205 ;
+    DIRECTION HORIZONTAL ;
+    AREA 0.122 ;
+    MINIMUMCUT 2 WIDTH 1.40 ;
+    THICKNESS 0.210 ;
+    HEIGHT 0.7093 ;
+    ANTENNACUMAREARATIO 5496 ;
+    ANTENNACUMDIFFAREARATIO PWL ( ( 0 5496 ) ( 0.159 5496 ) ( 0.16 43062 ) ( 1 43436 ) ) ;
+      # (Worst case resistance model for METAL1 = 0.125 ohm/sq) = 1.2500e-01
+    RESISTANCE RPERSQ      1.2500e-01 ;
+      # CAP = (CAP1 + CAP2) * 0.001 pF/fF
+      # M2-M1-PO1(FOX):0.16:0.18: CAP1 = (Cb_a * PO1(FOX) ratio + Ct_a * M2 ratio) / M1 width = 0.201516304347826
+      # M2-M1-PO1(FOX):0.16:0.18: CAP1 = (2.63e-02 * 1 + 1.36e-02 * 0.43695652173913) / 0.16 = 0.201516304347826
+      # M3-M1-PO1(FOX):0.16:0.18: CAP2 = (Cb_a * PO1(FOX) ratio + Ct_a * M3 ratio) / M1 width = 0.0174895380434783
+      # M3-M1-PO1(FOX):0.16:0.18: CAP2 = (2.63e-02 * 0 + 4.97e-03 * 0.56304347826087) / 0.16 = 0.0174895380434783
+      # CAP = (0.201516304347826 + 0.0174895380434783) * 0.001 pF/fF = 2.1901e-04
+    CAPACITANCE CPERSQDIST 2.1901e-04 ;
+      # ECAP = (ECAP1 + ECAP2 + Cc) * 0.001 pF/fF
+      # M2-M1-PO1(FOX):0.16:0.18: ECAP1 = Cfb * PO1(FOX) ratio + Cft * M2 ratio = 0.0160028913043478
+      # M2-M1-PO1(FOX):0.16:0.18: ECAP1 = 1.28e-02 * 1 + 7.33e-03 * 0.43695652173913 = 0.0160028913043478
+      # M3-M1-PO1(FOX):0.16:0.18: ECAP2 = Cfb * PO1(FOX) ratio + Cft * M3 ratio = 0.00169476086956522
+      # M3-M1-PO1(FOX):0.16:0.18: ECAP2 = 1.34e-02 * 0 + 3.01e-03 * 0.56304347826087 = 0.00169476086956522
+      # M3-M1-PO1(FOX):0.16:0.18: Cc = 7.51e-02
+      # ECAP = (0.0160028913043478 + 0.00169476086956522 + 7.51e-02) * 0.001 pF/fF = 9.2798e-05
+    EDGECAPACITANCE        9.2798e-05 ;
+END METAL1
+
+LAYER VIA12
+    TYPE CUT ;
+    SPACING 0.220 ;
+    ANTENNAAREARATIO 50 ;
+    ANTENNADIFFAREARATIO PWL ( ( 0 50 ) ( 0.159 50 ) ( 0.16 933 ) ( 1 1110 ) ) ;
+END VIA12
+
+LAYER METAL2
+    TYPE ROUTING ;
+    WIDTH 0.200 ;
+    SPACING 0.210 ;
+    SPACING 0.24 RANGE 0.39 10.0 ;
+    SPACING 0.60 RANGE 10.05 100000.0 ;
+    PITCH 0.460 ;
+    OFFSET 0.230 ;
+    DIRECTION VERTICAL ;
+    AREA 0.144 ;
+    MINIMUMCUT 2 WIDTH 1.40 ;
+    THICKNESS 0.2988 ;
+    HEIGHT 1.23 ;
+    ANTENNACUMAREARATIO 5496 ;
+    ANTENNACUMDIFFAREARATIO PWL ( ( 0 5496 ) ( 0.159 5496 ) ( 0.16 43062 ) ( 1 43436 ) ) ;
+      # (Worst case resistance model for METAL2 = 0.0783 ohm/sq) = 7.8300e-02
+    RESISTANCE RPERSQ      7.8300e-02 ;
+      # CAP = (CAP1 + CAP2) * 0.001 pF/fF
+      # M3-M2-M1:0.2:0.21: CAP1 = (Cb_a * M1 ratio + Ct_a * M3 ratio) / M2 width = 0.0759446669093557
+      # M3-M2-M1:0.2:0.21: CAP1 = (1.71e-02 * 0.5 + 1.71e-02 * 0.392682926829268) / 0.201 = 0.0759446669093557
+      # M4-M2-PO1(FOX):0.2:0.21: CAP2 = (Cb_a * PO1(FOX) ratio + Ct_a * M4 ratio) / M2 width = 0.040103142822473
+      # M4-M2-PO1(FOX):0.2:0.21: CAP2 = (8.53e-03 * 0.5 + 6.25e-03 * 0.607317073170732) / 0.201 = 0.040103142822473
+      # CAP = (0.0759446669093557 + 0.040103142822473) * 0.001 pF/fF = 1.1605e-04
+    CAPACITANCE CPERSQDIST 1.1605e-04 ;
+      # ECAP = (ECAP1 + ECAP2 + Cc) * 0.001 pF/fF
+      # M3-M2-M1:0.2:0.21: ECAP1 = Cfb * M1 ratio + Cft * M3 ratio = 0.00738209756097561
+      # M3-M2-M1:0.2:0.21: ECAP1 = 8.12e-03 * 0.5 + 8.46e-03 * 0.392682926829268 = 0.00738209756097561
+      # M4-M2-PO1(FOX):0.2:0.21: ECAP2 = Cfb * PO1(FOX) ratio + Cft * M4 ratio = 0.00454526829268293
+      # M4-M2-PO1(FOX):0.2:0.21: ECAP2 = 4.73e-03 * 0.5 + 3.59e-03 * 0.607317073170732 = 0.00454526829268293
+      # M4-M2-PO1(FOX):0.2:0.21: Cc = 8.64e-02
+      # ECAP = (0.00738209756097561 + 0.00454526829268293 + 8.64e-02) * 0.001 pF/fF = 9.8327e-05
+    EDGECAPACITANCE        9.8327e-05 ;
+END METAL2
+
+LAYER VIA23
+    TYPE CUT ;
+    SPACING 0.220 ;
+    ANTENNAAREARATIO 50 ;
+    ANTENNADIFFAREARATIO PWL ( ( 0 50 ) ( 0.159 50 ) ( 0.16 933 ) ( 1 1110 ) ) ;
+END VIA23
+
+LAYER METAL3
+    TYPE ROUTING ;
+    WIDTH 0.200 ;
+    SPACING 0.210 ;
+    SPACING 0.24 RANGE 0.39 10.0 ;
+    SPACING 0.60 RANGE 10.05 100000.0 ;
+    PITCH 0.615 ;
+    OFFSET 0.205 ;
+    DIRECTION HORIZONTAL ;
+    AREA 0.144 ;
+    MINIMUMCUT 2 WIDTH 1.40 ;
+    THICKNESS 0.2988 ;
+    HEIGHT 1.8395 ;
+    ANTENNACUMAREARATIO 5496 ;
+    ANTENNACUMDIFFAREARATIO PWL ( ( 0 5496 ) ( 0.159 5496 ) ( 0.16 43062 ) ( 1 43436 ) ) ;
+      # (Worst case resistance model for METAL3 = 0.0783 ohm/sq) = 7.8300e-02
+    RESISTANCE RPERSQ      7.8300e-02 ;
+      # CAP = (CAP1 + CAP2) * 0.001 pF/fF
+      # M4-M3-M2:0.2:0.41: CAP1 = (Cb_a * M2 ratio + Ct_a * M4 ratio) / M3 width = 0.0744986047348996
+      # M4-M3-M2:0.2:0.41: CAP1 = (2.06e-02 * 0.43695652173913 + 2.06e-02 * 0.436413043478261) / 0.2415 = 0.0744986047348996
+      # M3-M1:0.2:0.41: CAP2 = Ca * M1 ratio / M3 width = 0.0175091367359798
+      # M3-M1:0.2:0.41: CAP2 = 7.51e-03 * 0.56304347826087 / 0.2415 = 0.0175091367359798
+      # CAP = (0.0744986047348996 + 0.0175091367359798) * 0.001 pF/fF = 9.2008e-05
+    CAPACITANCE CPERSQDIST 9.2008e-05 ;
+      # ECAP = (ECAP1 + ECAP2 + Cc) * 0.001 pF/fF
+      # M4-M3-M2:0.2:0.41: ECAP1 = Cfb * M2 ratio + Cft * M4 ratio = 0.0118339673913043
+      # M4-M3-M2:0.2:0.41: ECAP1 = 1.32e-02 * 0.43695652173913 + 1.39e-02 * 0.436413043478261 = 0.0118339673913043
+      # M3-M1:0.2:0.41: ECAP2 = Cf * M1 ratio = 0.00482528260869565
+      # M3-M1:0.2:0.41: ECAP2 = 8.57e-03 * 0.56304347826087 = 0.00482528260869565
+      # M3-M1:0.2:0.41: Cc = 5.89e-02
+      # ECAP = (0.0118339673913043 + 0.00482528260869565 + 5.89e-02) * 0.001 pF/fF = 7.5559e-05
+    EDGECAPACITANCE        7.5559e-05 ;
+END METAL3
+
+LAYER VIA34
+    TYPE CUT ;
+    SPACING 0.350 ;
+    ANTENNAAREARATIO 50 ;
+    ANTENNADIFFAREARATIO PWL ( ( 0 50 ) ( 0.159 50 ) ( 0.16 933 ) ( 1 1110 ) ) ;
+END VIA34
+
+LAYER METAL4
+    TYPE ROUTING ;
+    WIDTH 0.40 ;
+    SPACING 0.420 ;
+    SPACING 0.60 RANGE 10.05 100000.0 ;
+    PITCH 0.920 ;
+    OFFSET 0.230 ;
+    DIRECTION VERTICAL ;
+    AREA 0.562 ;
+    MINIMUMCUT 2 WIDTH 1.80 ;
+    THICKNESS 0.6704 ;
+    HEIGHT 2.6471 ;
+    ANTENNACUMAREARATIO 5496 ;
+    ANTENNACUMDIFFAREARATIO PWL ( ( 0 5496 ) ( 0.159 5496 ) ( 0.16 51270 ) ( 1 57980 ) ) ;
+      # (Worst case resistance model for METAL4 = 0.0311 ohm/sq) = 3.1100e-02
+    RESISTANCE RPERSQ      3.1100e-02 ;
+      # CAP = (CAP1 + CAP2) * 0.001 pF/fF
+      # M8-M7:0.4:0.42: CAP1 = Ca * M3 ratio / M4 width = 0.024940011542083
+      # M8-M7:0.4:0.42: CAP1 = 2.55e-02 * 0.392682926829268 / 0.4015 = 0.024940011542083
+      # M8-M6:0.4:0.42: CAP2 = Ca * M6 ratio / M8 width = 0.0167900859581448
+      # M8-M6:0.4:0.42: CAP2 = 1.11e-02 * 0.607317073170732 / 0.4015 = 0.0167900859581448
+      # CAP = (0.024940011542083 + 0.0167900859581448) * 0.001 pF/fF = 4.1730e-05
+    CAPACITANCE CPERSQDIST 4.1730e-05 ;
+      # ECAP = (ECAP1 + ECAP2 + Cc) * 0.001 pF/fF
+      # M8-M7:0.4:0.42: ECAP1 = Cf * M3 ratio = 0.00510487804878049
+      # M8-M7:0.4:0.42: ECAP1 = 1.30e-02 * 0.392682926829268 = 0.00510487804878049
+      # M8-M6:0.4:0.42: ECAP2 = Cf * M6 ratio = 0.00414190243902439
+      # M8-M6:0.4:0.42: ECAP2 = 6.82e-03 * 0.607317073170732 = 0.00414190243902439
+      # M8-M6:0.4:0.42: Cc = 9.99e-02
+      # ECAP = (0.00510487804878049 + 0.00414190243902439 + 9.99e-02) * 0.001 pF/fF = 1.0915e-04
+    EDGECAPACITANCE        1.0915e-04 ;
+END METAL4
+
+LAYER OVERLAP
+    TYPE OVERLAP ;
+END OVERLAP
+
+VIA VIA12_H DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.145 -0.105 0.145 0.105 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+END VIA12_H
+
+VIA VIA12_V DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.105 -0.145 0.105 0.145 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.145 0.1 0.145 ;
+END VIA12_V
+
+VIA VIA12_X DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.145 -0.105 0.145 0.105 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.145 0.1 0.145 ;
+END VIA12_X
+
+VIA VIA12_XR DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.105 -0.145 0.105 0.145 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+END VIA12_XR
+
+VIA VIA23_H DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.145 0.1 0.145 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.1 -0.145 0.1 0.145 ;
+END VIA23_H
+
+VIA VIA23_V DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+END VIA23_V
+
+VIA VIA23_X DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.145 0.1 0.145 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+END VIA23_X
+
+VIA VIA23_XR DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.1 -0.145 0.1 0.145 ;
+END VIA23_XR
+
+VIA VIA34_H DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 4.2000e-01
+    RESISTANCE 4.2000e-01 ;
+    LAYER METAL3 ;
+        RECT -0.23 -0.19 0.23 0.19 ;
+    LAYER VIA34 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+    LAYER METAL4 ;
+        RECT -0.29 -0.2 0.29 0.2 ;
+END VIA34_H
+
+VIA VIA34_V DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 4.2000e-01
+    RESISTANCE 4.2000e-01 ;
+    LAYER METAL3 ;
+        RECT -0.19 -0.23 0.19 0.23 ;
+    LAYER VIA34 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+    LAYER METAL4 ;
+        RECT -0.2 -0.29 0.2 0.29 ;
+END VIA34_V
+
+VIA VIA34_XR DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 4.2000e-01
+    RESISTANCE 4.2000e-01 ;
+    LAYER METAL3 ;
+        RECT -0.19 -0.23 0.19 0.23 ;
+    LAYER VIA34 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+    LAYER METAL4 ;
+        RECT -0.29 -0.2 0.29 0.2 ;
+END VIA34_XR
+
+VIA VIA23_TOS DEFAULT TOPOFSTACKONLY
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 6.8000e-01
+    RESISTANCE 6.8000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.370 0.1 0.370 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.145 -0.1 0.145 0.1 ;
+END VIA23_TOS
+
+VIA VIA12_2CUT_E DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.145 -0.105 0.625 0.105 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+        RECT 0.385 -0.095 0.575 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.145 -0.1 0.625 0.1 ;
+END VIA12_2CUT_E
+
+VIA VIA12_2CUT_W DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.625 -0.105 0.145 0.105 ;
+    LAYER VIA12 ;
+        RECT -0.575 -0.095 -0.385 0.095 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.625 -0.1 0.145 0.1 ;
+END VIA12_2CUT_W
+
+VIA VIA12_2CUT_N DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.105 -0.145 0.105 0.625 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+        RECT -0.095 0.385 0.095 0.575 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.145 0.1 0.625 ;
+END VIA12_2CUT_N
+
+VIA VIA12_2CUT_S DEFAULT
+      # (Worst case resistance model for VIA12 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL1 ;
+        RECT -0.105 -0.625 0.105 0.145 ;
+    LAYER VIA12 ;
+        RECT -0.095 -0.575 0.095 -0.385 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.625 0.1 0.145 ;
+END VIA12_2CUT_S
+
+VIA VIA23_2CUT_E DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.145 -0.1 0.625 0.1 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+        RECT 0.385 -0.095 0.575 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.145 -0.1 0.625 0.1 ;
+END VIA23_2CUT_E
+
+VIA VIA23_2CUT_W DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.625 -0.1 0.145 0.1 ;
+    LAYER VIA23 ;
+        RECT -0.575 -0.095 -0.385 0.095 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.625 -0.1 0.145 0.1 ;
+END VIA23_2CUT_W
+
+VIA VIA23_2CUT_N DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.145 0.1 0.625 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+        RECT -0.095 0.385 0.095 0.575 ;
+    LAYER METAL3 ;
+        RECT -0.1 -0.145 0.1 0.625 ;
+END VIA23_2CUT_N
+
+VIA VIA23_2CUT_S DEFAULT
+      # (Worst case resistance model for VIA23 = 0.68 ohm/ct) = 3.4000e-01
+    RESISTANCE 3.4000e-01 ;
+    LAYER METAL2 ;
+        RECT -0.1 -0.625 0.1 0.145 ;
+    LAYER VIA23 ;
+        RECT -0.095 -0.575 0.095 -0.385 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+    LAYER METAL3 ;
+        RECT -0.1 -0.625 0.1 0.145 ;
+END VIA23_2CUT_S
+
+VIA VIA34_2CUT_E DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 2.1000e-01
+    RESISTANCE 2.1000e-01 ;
+    LAYER METAL3 ;
+        RECT -0.23 -0.19 1.13 0.19 ;
+    LAYER VIA34 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+        RECT 0.72 -0.18 1.08 0.18 ;
+    LAYER METAL4 ;
+        RECT -0.29 -0.2 1.19 0.2 ;
+END VIA34_2CUT_E
+
+VIA VIA34_2CUT_W DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 2.1000e-01
+    RESISTANCE 2.1000e-01 ;
+    LAYER METAL3 ;
+        RECT -1.13 -0.19 0.23 0.19 ;
+    LAYER VIA34 ;
+        RECT -1.08 -0.18 -0.72 0.18 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+    LAYER METAL4 ;
+        RECT -1.19 -0.2 0.29 0.2 ;
+END VIA34_2CUT_W
+
+VIA VIA34_2CUT_N DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 2.1000e-01
+    RESISTANCE 2.1000e-01 ;
+    LAYER METAL3 ;
+        RECT -0.19 -0.23 0.19 1.13 ;
+    LAYER VIA34 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+        RECT -0.18 0.72 0.18 1.08 ;
+    LAYER METAL4 ;
+        RECT -0.2 -0.29 0.2 1.19 ;
+END VIA34_2CUT_N
+
+VIA VIA34_2CUT_S DEFAULT
+      # (Worst case resistance model for VIA34 = 0.42 ohm/ct) = 2.1000e-01
+    RESISTANCE 2.1000e-01 ;
+    LAYER METAL3 ;
+        RECT -0.19 -1.13 0.19 0.23 ;
+    LAYER VIA34 ;
+        RECT -0.18 -1.08 0.18 -0.72 ;
+        RECT -0.18 -0.18 0.18 0.18 ;
+    LAYER METAL4 ;
+        RECT -0.2 -1.19 0.2 0.29 ;
+END VIA34_2CUT_S
+
+VIARULE VIA1ARRAY GENERATE
+    LAYER METAL1 ;
+        DIRECTION HORIZONTAL ;
+        OVERHANG 0.050 ;
+        METALOVERHANG 0.000 ;
+
+    LAYER METAL2 ;
+        DIRECTION VERTICAL ;
+        OVERHANG 0.050 ;
+        METALOVERHANG 0.000 ;
+
+    LAYER VIA12 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+        SPACING 0.480 BY 0.480 ;
+END VIA1ARRAY
+
+VIARULE VIA2ARRAY GENERATE
+    LAYER METAL2 ;
+        DIRECTION VERTICAL ;
+        OVERHANG 0.050 ;
+        METALOVERHANG 0.000 ;
+
+    LAYER METAL3 ;
+        DIRECTION HORIZONTAL ;
+        OVERHANG 0.050 ;
+        METALOVERHANG 0.000 ;
+
+    LAYER VIA23 ;
+        RECT -0.095 -0.095 0.095 0.095 ;
+        SPACING 0.480 BY 0.480 ;
+END VIA2ARRAY
+
+VIARULE VIA3ARRAY GENERATE
+    LAYER METAL3 ;
+        DIRECTION HORIZONTAL ;
+        OVERHANG 0.050 ;
+        METALOVERHANG 0.000 ;
+
+    LAYER METAL4 ;
+        DIRECTION VERTICAL ;
+        OVERHANG 0.110 ;
+        METALOVERHANG 0.000 ;
+
+    LAYER VIA34 ;
+        RECT -0.180 -0.180 0.180 0.180 ;
+        SPACING 0.900 BY 0.900 ;
+END VIA3ARRAY
+
+VIARULE TURNM1 GENERATE
+    LAYER METAL1 ;
+        DIRECTION VERTICAL ;
+
+    LAYER METAL1 ;
+        DIRECTION HORIZONTAL ;
+END TURNM1
+
+VIARULE TURNM2 GENERATE
+    LAYER METAL2 ;
+        DIRECTION VERTICAL ;
+
+    LAYER METAL2 ;
+        DIRECTION HORIZONTAL ;
+END TURNM2
+
+VIARULE TURNM3 GENERATE
+    LAYER METAL3 ;
+        DIRECTION VERTICAL ;
+
+    LAYER METAL3 ;
+        DIRECTION HORIZONTAL ;
+END TURNM3
+
+VIARULE TURNM4 GENERATE
+    LAYER METAL4 ;
+        DIRECTION VERTICAL ;
+
+    LAYER METAL4 ;
+        DIRECTION HORIZONTAL ;
+END TURNM4
+
+SPACING
+    SAMENET METAL1 METAL1 0.180  ;
+    SAMENET METAL2 METAL2 0.210  STACK ;
+    SAMENET METAL3 METAL3 0.210  STACK ;
+    SAMENET METAL4 METAL4 0.420  ;
+    SAMENET VIA12 VIA12 0.220  ;
+    SAMENET VIA23 VIA23 0.220  ;
+    SAMENET VIA34 VIA34 0.350  ;
+    SAMENET VIA12 VIA23 0.0 STACK ;
+    SAMENET VIA23 VIA34 0.0 STACK ;
+END SPACING
+
+END LIBRARY

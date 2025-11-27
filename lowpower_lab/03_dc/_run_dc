@@ -1,0 +1,2 @@
+design_vision -f /DATA/home/edu035/lowpower_lab/03_dc/script/dc.tcl |tee run_dc_log.txt
+

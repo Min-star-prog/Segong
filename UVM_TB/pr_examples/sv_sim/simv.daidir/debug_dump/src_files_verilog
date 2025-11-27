@@ -1,0 +1,13 @@
+/DATA/home/edu035/UVM_TB/pr_examples/dut/data_fifo.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/din_interface.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/dout_interface.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/environment.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/fcoverage.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/generator.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/reader.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/scoreboard.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/tb_sv.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/test.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/test_prog.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/transaction.sv
+/DATA/home/edu035/UVM_TB/pr_examples/sv_tb/writer.sv

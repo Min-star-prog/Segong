@@ -1,0 +1,175 @@
+Command: /DATA/home/edu035/UVM_TB/missions/mission_4/sim/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Sep 24 19:21 2025
+[ENV] run() is started...
+[GEN] run() is started...
+[GEN] Transaction = '{addr:'h5d, is_write:'h1, data:'hf7493328, pslverr:'h0}
+[GEN] Transaction = '{addr:'h25, is_write:'h1, data:'hf9a56ddf, pslverr:'h0}
+[GEN] Transaction = '{addr:'h41, is_write:'h1, data:'h8a68fcb8, pslverr:'h0}
+[GEN] Transaction = '{addr:'h16, is_write:'h1, data:'h6b9de011, pslverr:'h0}
+[GEN] Transaction = '{addr:'h13, is_write:'h1, data:'h75c6b45c, pslverr:'h0}
+[GEN] Transaction = '{addr:'h58, is_write:'h1, data:'hdd8f4222, pslverr:'h0}
+[GEN] Transaction = '{addr:'h20, is_write:'h1, data:'h1c180d47, pslverr:'h0}
+[GEN] Transaction = '{addr:'h30, is_write:'h1, data:'h38167119, pslverr:'h0}
+[GEN] Transaction = '{addr:'h39, is_write:'h1, data:'hd702c3c2, pslverr:'h0}
+[GEN] Transaction = '{addr:'h17, is_write:'h1, data:'hccbeccd1, pslverr:'h0}
+[GEN] Transaction = '{addr:'h59, is_write:'h1, data:'h3812e2d2, pslverr:'h0}
+[GEN] Transaction = '{addr:'h62, is_write:'h1, data:'h4c13402e, pslverr:'h0}
+[GEN] Transaction = '{addr:'h4e, is_write:'h1, data:'ha8ddc2c5, pslverr:'h0}
+[GEN] Transaction = '{addr:'h38, is_write:'h1, data:'h83b9c8ee, pslverr:'h0}
+[GEN] Transaction = '{addr:'h6c, is_write:'h1, data:'h6e4cc439, pslverr:'h0}
+[GEN] Transaction = '{addr:'h3e, is_write:'h1, data:'hfa6b6224, pslverr:'h0}
+[DRV] Transaction = '{addr:'h5d, is_write:'h1, data:'hf7493328, pslverr:'h0}
+[MON] run() is started...
+[SCB] run() is started...
+[MON] Transaction = '{addr:'h5d, is_write:'h1, data:'hf7493328, pslverr:'h0}
+[DRV] Transaction = '{addr:'h25, is_write:'h1, data:'hf9a56ddf, pslverr:'h0}
+[MON] Transaction = '{addr:'h25, is_write:'h1, data:'hf9a56ddf, pslverr:'h0}
+[DRV] Transaction = '{addr:'h41, is_write:'h1, data:'h8a68fcb8, pslverr:'h0}
+[MON] Transaction = '{addr:'h41, is_write:'h1, data:'h8a68fcb8, pslverr:'h0}
+[DRV] Transaction = '{addr:'h16, is_write:'h1, data:'h6b9de011, pslverr:'h0}
+[MON] Transaction = '{addr:'h16, is_write:'h1, data:'h6b9de011, pslverr:'h0}
+[DRV] Transaction = '{addr:'h13, is_write:'h1, data:'h75c6b45c, pslverr:'h0}
+[MON] Transaction = '{addr:'h13, is_write:'h1, data:'h75c6b45c, pslverr:'h0}
+[DRV] Transaction = '{addr:'h58, is_write:'h1, data:'hdd8f4222, pslverr:'h0}
+[MON] Transaction = '{addr:'h58, is_write:'h1, data:'hdd8f4222, pslverr:'h0}
+[DRV] Transaction = '{addr:'h20, is_write:'h1, data:'h1c180d47, pslverr:'h0}
+[MON] Transaction = '{addr:'h20, is_write:'h1, data:'h1c180d47, pslverr:'h0}
+[DRV] Transaction = '{addr:'h30, is_write:'h1, data:'h38167119, pslverr:'h0}
+[MON] Transaction = '{addr:'h30, is_write:'h1, data:'h38167119, pslverr:'h0}
+[DRV] Transaction = '{addr:'h39, is_write:'h1, data:'hd702c3c2, pslverr:'h0}
+[MON] Transaction = '{addr:'h39, is_write:'h1, data:'hd702c3c2, pslverr:'h0}
+[DRV] Transaction = '{addr:'h17, is_write:'h1, data:'hccbeccd1, pslverr:'h0}
+[MON] Transaction = '{addr:'h17, is_write:'h1, data:'hccbeccd1, pslverr:'h0}
+[DRV] Transaction = '{addr:'h59, is_write:'h1, data:'h3812e2d2, pslverr:'h0}
+[MON] Transaction = '{addr:'h59, is_write:'h1, data:'h3812e2d2, pslverr:'h0}
+[DRV] Transaction = '{addr:'h62, is_write:'h1, data:'h4c13402e, pslverr:'h0}
+[MON] Transaction = '{addr:'h62, is_write:'h1, data:'h4c13402e, pslverr:'h0}
+[DRV] Transaction = '{addr:'h4e, is_write:'h1, data:'ha8ddc2c5, pslverr:'h0}
+[MON] Transaction = '{addr:'h4e, is_write:'h1, data:'ha8ddc2c5, pslverr:'h0}
+[DRV] Transaction = '{addr:'h38, is_write:'h1, data:'h83b9c8ee, pslverr:'h0}
+[MON] Transaction = '{addr:'h38, is_write:'h1, data:'h83b9c8ee, pslverr:'h0}
+[DRV] Transaction = '{addr:'h6c, is_write:'h1, data:'h6e4cc439, pslverr:'h0}
+[MON] Transaction = '{addr:'h6c, is_write:'h1, data:'h6e4cc439, pslverr:'h0}
+[DRV] Transaction = '{addr:'h3e, is_write:'h1, data:'hfa6b6224, pslverr:'h0}
+[MON] Transaction = '{addr:'h3e, is_write:'h1, data:'hfa6b6224, pslverr:'h0}
+[DRV] Transaction = '{addr:'h5d, is_write:'h0, data:'he055ca2, pslverr:'h0}
+[MON] Transaction = '{addr:'h5d, is_write:'h0, data:'hf7493328, pslverr:'h0}
+... 93
+[GEN] Transaction = '{addr:'h5d, is_write:'h0, data:'hf7493328, pslverr:'h0}
+[DRV] Transaction = '{addr:'h25, is_write:'h0, data:'h4dd44700, pslverr:'h0}
+[MON] Transaction = '{addr:'h25, is_write:'h0, data:'hf9a56ddf, pslverr:'h0}
+... 37
+[GEN] Transaction = '{addr:'h25, is_write:'h0, data:'hf9a56ddf, pslverr:'h0}
+[DRV] Transaction = '{addr:'h41, is_write:'h0, data:'h99626ffa, pslverr:'h0}
+[MON] Transaction = '{addr:'h41, is_write:'h0, data:'h8a68fcb8, pslverr:'h0}
+... 65
+[GEN] Transaction = '{addr:'h41, is_write:'h0, data:'h8a68fcb8, pslverr:'h0}
+[DRV] Transaction = '{addr:'h16, is_write:'h0, data:'hbc98a420, pslverr:'h0}
+[MON] Transaction = '{addr:'h16, is_write:'h0, data:'h6b9de011, pslverr:'h0}
+... 22
+[GEN] Transaction = '{addr:'h16, is_write:'h0, data:'h6b9de011, pslverr:'h0}
+[DRV] Transaction = '{addr:'h13, is_write:'h0, data:'h6a6f2fea, pslverr:'h0}
+[MON] Transaction = '{addr:'h13, is_write:'h0, data:'h75c6b45c, pslverr:'h0}
+... 19
+[GEN] Transaction = '{addr:'h13, is_write:'h0, data:'h75c6b45c, pslverr:'h0}
+[DRV] Transaction = '{addr:'h58, is_write:'h0, data:'ha02c06c8, pslverr:'h0}
+[MON] Transaction = '{addr:'h58, is_write:'h0, data:'hdd8f4222, pslverr:'h0}
+... 88
+[GEN] Transaction = '{addr:'h58, is_write:'h0, data:'hdd8f4222, pslverr:'h0}
+[DRV] Transaction = '{addr:'h20, is_write:'h0, data:'hc4cf0144, pslverr:'h0}
+[MON] Transaction = '{addr:'h20, is_write:'h0, data:'h1c180d47, pslverr:'h0}
+... 32
+[GEN] Transaction = '{addr:'h20, is_write:'h0, data:'h1c180d47, pslverr:'h0}
+[DRV] Transaction = '{addr:'h30, is_write:'h0, data:'h8f71f1b, pslverr:'h0}
+[MON] Transaction = '{addr:'h30, is_write:'h0, data:'h38167119, pslverr:'h0}
+... 48
+[GEN] Transaction = '{addr:'h30, is_write:'h0, data:'h38167119, pslverr:'h0}
+[DRV] Transaction = '{addr:'h39, is_write:'h0, data:'h47f688f, pslverr:'h0}
+[MON] Transaction = '{addr:'h39, is_write:'h0, data:'hd702c3c2, pslverr:'h0}
+... 57
+[GEN] Transaction = '{addr:'h39, is_write:'h0, data:'hd702c3c2, pslverr:'h0}
+[DRV] Transaction = '{addr:'h17, is_write:'h0, data:'hbe8c76b5, pslverr:'h0}
+[MON] Transaction = '{addr:'h17, is_write:'h0, data:'hccbeccd1, pslverr:'h0}
+... 23
+[GEN] Transaction = '{addr:'h17, is_write:'h0, data:'hccbeccd1, pslverr:'h0}
+[DRV] Transaction = '{addr:'h59, is_write:'h0, data:'hdec646fe, pslverr:'h0}
+[MON] Transaction = '{addr:'h59, is_write:'h0, data:'h3812e2d2, pslverr:'h0}
+... 89
+[GEN] Transaction = '{addr:'h59, is_write:'h0, data:'h3812e2d2, pslverr:'h0}
+[DRV] Transaction = '{addr:'h62, is_write:'h0, data:'hde342c67, pslverr:'h0}
+[MON] Transaction = '{addr:'h62, is_write:'h0, data:'h4c13402e, pslverr:'h0}
+... 98
+[GEN] Transaction = '{addr:'h62, is_write:'h0, data:'h4c13402e, pslverr:'h0}
+[DRV] Transaction = '{addr:'h4e, is_write:'h0, data:'h4c5acdff, pslverr:'h0}
+[MON] Transaction = '{addr:'h4e, is_write:'h0, data:'ha8ddc2c5, pslverr:'h0}
+... 78
+[GEN] Transaction = '{addr:'h4e, is_write:'h0, data:'ha8ddc2c5, pslverr:'h0}
+[DRV] Transaction = '{addr:'h38, is_write:'h0, data:'h3c2c88f0, pslverr:'h0}
+[MON] Transaction = '{addr:'h38, is_write:'h0, data:'h83b9c8ee, pslverr:'h0}
+... 56
+[GEN] Transaction = '{addr:'h38, is_write:'h0, data:'h83b9c8ee, pslverr:'h0}
+[DRV] Transaction = '{addr:'h6c, is_write:'h0, data:'hc1cfe49d, pslverr:'h0}
+[MON] Transaction = '{addr:'h6c, is_write:'h0, data:'h6e4cc439, pslverr:'h0}
+...108
+[GEN] Transaction = '{addr:'h6c, is_write:'h0, data:'h6e4cc439, pslverr:'h0}
+[DRV] Transaction = '{addr:'h3e, is_write:'h0, data:'h83f098fa, pslverr:'h0}
+[MON] Transaction = '{addr:'h3e, is_write:'h0, data:'hfa6b6224, pslverr:'h0}
+... 62
+[GEN] Transaction = '{addr:'h3e, is_write:'h0, data:'hfa6b6224, pslverr:'h0}
+[SCB] Transaction = '{addr:'h5d, is_write:'h1, data:'hf7493328, pslverr:'h0}
+[SCB] Transaction = '{addr:'h25, is_write:'h1, data:'hf9a56ddf, pslverr:'h0}
+[SCB] Transaction = '{addr:'h41, is_write:'h1, data:'h8a68fcb8, pslverr:'h0}
+[SCB] Transaction = '{addr:'h16, is_write:'h1, data:'h6b9de011, pslverr:'h0}
+[SCB] Transaction = '{addr:'h13, is_write:'h1, data:'h75c6b45c, pslverr:'h0}
+[SCB] Transaction = '{addr:'h58, is_write:'h1, data:'hdd8f4222, pslverr:'h0}
+[SCB] Transaction = '{addr:'h20, is_write:'h1, data:'h1c180d47, pslverr:'h0}
+[SCB] Transaction = '{addr:'h30, is_write:'h1, data:'h38167119, pslverr:'h0}
+[SCB] Transaction = '{addr:'h39, is_write:'h1, data:'hd702c3c2, pslverr:'h0}
+[SCB] Transaction = '{addr:'h17, is_write:'h1, data:'hccbeccd1, pslverr:'h0}
+[SCB] Transaction = '{addr:'h59, is_write:'h1, data:'h3812e2d2, pslverr:'h0}
+[SCB] Transaction = '{addr:'h62, is_write:'h1, data:'h4c13402e, pslverr:'h0}
+[SCB] Transaction = '{addr:'h4e, is_write:'h1, data:'ha8ddc2c5, pslverr:'h0}
+[SCB] Transaction = '{addr:'h38, is_write:'h1, data:'h83b9c8ee, pslverr:'h0}
+[SCB] Transaction = '{addr:'h6c, is_write:'h1, data:'h6e4cc439, pslverr:'h0}
+[SCB] Transaction = '{addr:'h3e, is_write:'h1, data:'hfa6b6224, pslverr:'h0}
+[SCB] Transaction = '{addr:'h5d, is_write:'h0, data:'hf7493328, pslverr:'h0}
+... 934148769576
+[SCB] Transaction = '{addr:'h25, is_write:'h0, data:'hf9a56ddf, pslverr:'h0}
+... 374188368351
+[SCB] Transaction = '{addr:'h41, is_write:'h0, data:'h8a68fcb8, pslverr:'h0}
+... 652322136248
+[SCB] Transaction = '{addr:'h16, is_write:'h0, data:'h6b9de011, pslverr:'h0}
+... 221805508625
+[SCB] Transaction = '{addr:'h13, is_write:'h0, data:'h75c6b45c, pslverr:'h0}
+... 191975956572
+[SCB] Transaction = '{addr:'h58, is_write:'h0, data:'hdd8f4222, pslverr:'h0}
+... 883717153314
+[SCB] Transaction = '{addr:'h20, is_write:'h0, data:'h1c180d47, pslverr:'h0}
+... 32 471338311
+[SCB] Transaction = '{addr:'h30, is_write:'h0, data:'h38167119, pslverr:'h0}
+... 48 940994841
+[SCB] Transaction = '{addr:'h39, is_write:'h0, data:'hd702c3c2, pslverr:'h0}
+... 573607282626
+[SCB] Transaction = '{addr:'h17, is_write:'h0, data:'hccbeccd1, pslverr:'h0}
+... 233435056337
+[SCB] Transaction = '{addr:'h59, is_write:'h0, data:'h3812e2d2, pslverr:'h0}
+... 89 940761810
+[SCB] Transaction = '{addr:'h62, is_write:'h0, data:'h4c13402e, pslverr:'h0}
+... 981276330030
+[SCB] Transaction = '{addr:'h4e, is_write:'h0, data:'ha8ddc2c5, pslverr:'h0}
+... 782833105605
+[SCB] Transaction = '{addr:'h38, is_write:'h0, data:'h83b9c8ee, pslverr:'h0}
+... 562209990894
+[SCB] Transaction = '{addr:'h6c, is_write:'h0, data:'h6e4cc439, pslverr:'h0}
+...1081850524729
+[SCB] Transaction = '{addr:'h3e, is_write:'h0, data:'hfa6b6224, pslverr:'h0}
+... 624201341476
+[SCB] Simulation PASS
+$finish called from file "../tb/environment.sv", line 20.
+$finish at simulation time              1290000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1290000 ps
+CPU Time:      0.140 seconds;       Data structure size:   0.0Mb
+Wed Sep 24 19:21:16 2025

@@ -1,0 +1,132 @@
+Command: /DATA/home/edu035/LM/lk/lk_project/master/./simv +UVM_TESTNAME=lk_write_test -l logs/run_lk_write_test.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2-8_Full64; Runtime version V-2023.12-SP2-8_Full64;  Nov 10 12:43 2025
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2-8, Linux x86_64/64bit, 06/05/2025
+(C) 1996 - 2025 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'test.fsdb'
+*Verdi* : Begin traversing the scope (lk_tb_top), layer (0).
+*Verdi* : End of traversing.
+UVM_INFO @ 0: reporter [RNTST] Running test lk_write_test...
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------
+Name                         Type                        Size  Value
+--------------------------------------------------------------------
+uvm_test_top                 lk_write_test               -     @342 
+  env                        lk_env                      -     @355 
+    master_agent             lk_master_agent             -     @373 
+      driver                 lk_master_driver            -     @538 
+        rsp_port             uvm_analysis_port           -     @557 
+        seq_item_port        uvm_seq_item_pull_port      -     @547 
+      monitor                lk_master_monitor           -     @567 
+        item_collected_port  uvm_analysis_port           -     @576 
+      sequencer              lk_master_sequencer         -     @401 
+        rsp_export           uvm_analysis_export         -     @410 
+        seq_item_export      uvm_seq_item_pull_imp       -     @528 
+        arbitration_queue    array                       0     -    
+        lock_queue           array                       0     -    
+        num_last_reqs        integral                    32    'd1  
+        num_last_rsps        integral                    32    'd1  
+    scoreboard               lk_scoreboard               -     @391 
+      item_collected_export  uvm_analysis_imp            -     @595 
+      num_writes             integral                    32    'd0  
+      num_reads              integral                    32    'd0  
+      num_mismatch           integral                    32    'd0  
+    slave_agent              lk_slave_agent              -     @382 
+      driver                 lk_slave_driver             -     @743 
+        rsp_port             uvm_analysis_port           -     @762 
+        seq_item_port        uvm_seq_item_pull_port      -     @752 
+      monitor                lk_slave_monitor            -     @772 
+        item_collected_port  uvm_analysis_port           -     @781 
+        request_aport        uvm_analysis_port           -     @791 
+      sequencer              lk_slave_sequencer          -     @606 
+        request_fifo         uvm_tlm_analysis_fifo #(T)  -     @808 
+          analysis_export    uvm_analysis_imp            -     @857 
+          get_ap             uvm_analysis_port           -     @847 
+          get_peek_export    uvm_get_peek_imp            -     @827 
+          put_ap             uvm_analysis_port           -     @837 
+          put_export         uvm_put_imp                 -     @817 
+        rsp_export           uvm_analysis_export         -     @615 
+        seq_item_export      uvm_seq_item_pull_imp       -     @733 
+        arbitration_queue    array                       0     -    
+        lock_queue           array                       0     -    
+        num_last_reqs        integral                    32    'd1  
+        num_last_rsps        integral                    32    'd1  
+--------------------------------------------------------------------
+
+UVM_INFO lk_master_write_word_seq.sv(16) @ 0: uvm_test_top.env.master_agent.sequencer@@lk_master_write_word_seq [MSTR_SEQ] REQ  WRITE: addr=0x3ca4 size=4 data={0xa5,0xdb,0x44,0xb}
+UVM_INFO lk_master_driver.sv(21) @ 0: uvm_test_top.env.master_agent.driver [MSTR_DRV] GET  addr=0x3ca4 size=4 R=0 W=1 data='{'ha5, 'hdb, 'h44, 'hb}  err=0
+UVM_INFO lk_master_driver.sv(30) @ 5000: uvm_test_top.env.master_agent.driver [MSTR_DRV] HEAD WRITE: addr=0x3ca4 size=4 data='{'ha5, 'hdb, 'h44, 'hb} 
+UVM_INFO lk_slave_monitor.sv(44) @ 15000: uvm_test_top.env.slave_agent.monitor [SLV_MON] REQ  WRITE: addr=0x3ca4 size=4
+UVM_INFO lk_slave_monitor.sv(58) @ 55000: uvm_test_top.env.slave_agent.monitor [SLV_MON] CAP  WRITE: addr=0x3ca4 size=4 data='{'ha5, 'hdb, 'h44, 'hb} 
+UVM_INFO lk_slave_sequence.sv(43) @ 55000: uvm_test_top.env.slave_agent.sequencer@@lk_slave_sequence [SLV_SEQ] RESP WRITE: addr=0x3ca4 size=4 data='{'ha5, 'hdb, 'h44, 'hb} 
+UVM_INFO lk_master_write_word_seq.sv(33) @ 55000: uvm_test_top.env.master_agent.sequencer@@lk_master_write_word_seq [MSTR_SEQ] SENT WRITE: addr=0x3ca4 size=4 data='{'ha5, 'hdb, 'h44, 'hb} 
+UVM_INFO lk_slave_driver.sv(22) @ 55000: uvm_test_top.env.slave_agent.driver [SLV_DRV] WRITE rsp: addr=0x3ca4 size=4 data='{'ha5, 'hdb, 'h44, 'hb}  err=0
+UVM_INFO lk_slave_driver.sv(54) @ 55000: uvm_test_top.env.slave_agent.driver [SLV_DRV] Processing WRITE transaction
+UVM_INFO lk_slave_driver.sv(55) @ 55000: uvm_test_top.env.slave_agent.driver [SLV_DRV] WRITE rsp: addr=0x3ca4 size=4 data='{'ha5, 'hdb, 'h44, 'hb}  err=0
+UVM_INFO lk_master_monitor.sv(54) @ 65000: uvm_test_top.env.master_agent.monitor [MSTR_MON] DONE WRITE: addr=0x3ca4 size=4 data='{'hb, 'hb, 'hb, 'hb} 
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 1000000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO lk_scoreboard.sv(62) @ 1000000: uvm_test_top.env.scoreboard [SCOREBOARD] Final Report: 4 writes, 0 reads, 0 mismatches
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 1000000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 1000000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   17
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[MSTR_DRV]     2
+[MSTR_MON]     1
+[MSTR_SEQ]     2
+[RNTST]     1
+[SCOREBOARD]     1
+[SLV_DRV]     3
+[SLV_MON]     2
+[SLV_SEQ]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+
+$finish called from file "/tools/synopsys/vcs/V-2023.12-SP2-8/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time              1000000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1000000 ps
+CPU Time:      0.200 seconds;       Data structure size:   0.6Mb
+Mon Nov 10 12:43:47 2025

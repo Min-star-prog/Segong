@@ -1,0 +1,9 @@
+{"vcs1":{"timestamp_begin":1762746220.051248215, "rt":5.91, "ut":5.70, "st":0.16}}
+{"vcselab":{"timestamp_begin":1762746226.005934715, "rt":0.18, "ut":0.11, "st":0.04}}
+{"link":{"timestamp_begin":1762746226.225917215, "rt":0.66, "ut":0.42, "st":0.12}}
+{"SNPS_VCS_INTERNAL_ROOT_START_TIME": 1762746219.825804819}
+{"VCS_COMP_START_TIME": 1762746219.825804819}
+{"VCS_COMP_END_TIME": 1762746226.957668405}
+{"VCS_USER_OPTIONS": "-full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -debug_access+all -l logs/compile.log lk_tb_top.sv"}
+{"vcs1": {"peak_mem": 465968}}
+{"vcselab": {"peak_mem": 239024}}

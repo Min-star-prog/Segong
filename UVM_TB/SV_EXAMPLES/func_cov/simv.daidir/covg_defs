@@ -1,0 +1,165 @@
+global coverage_group 0 0 tb_top::cov1 __coverage_cov1 unused_cov1_loop_label tb_top 0 1 0 0 0  ( 0 
+)
+ 1 1
+ 0 55 /DATA/home/edu035/UVM_TB/SV_EXAMPLES/func_cov/tb_top.sv
+ 11 0 0 0 0 0 0 0 0  1
+0
+0
+26 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 22 cov1::tb_top_cov1_fn_5
+ 0
+ 22 cov1::tb_top_cov1_fn_4
+0
+0
+0
+64
+0
+ 0
+
+2
+0
+1
+0
+ 3 src 14 0 0 0 0 0 0 20 cov1::tb_top_cov1_fn 20 cov1::tb_top_cov1_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 4 0 0 0 0 2 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 dest 15 0 0 0 0 0 0 22 cov1::tb_top_cov1_fn_0 22 cov1::tb_top_cov1_fn_0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 4 0 0 0 0 2 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 2 d1 15 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 22 cov1::tb_top_cov1_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 d2 15 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 8 0 0 0 0 0 0 0 0 0
+
+ 2 cx 0 16 0 0 -1 0 0 0 0 2 0 1 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 -1 0 0 1 1 2 lo 17 0 1 0 1 1 1 0 0 0 1 1 1 22 cov1::tb_top_cov1_fn_1 0 22 cov1::tb_top_cov1_fn_2 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0
+ 1 1 0 0 -1 0 0 1 1 3 mid 18 0 1 0 1 3 1 0 0 0 0 0 0 0 0 1 0 1 1 2 d1 0 0 0 0 0 0 0 0 0 0 0 0
+ 1 1 0 0 -1 0 0 1 1 2 hi 19 0 1 0 1 1 1 1 0 0 1 1 1 22 cov1::tb_top_cov1_fn_1 0 22 cov1::tb_top_cov1_fn_3 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0
+
+end_coverage_group
+global coverage_group 0 0 tb_top::cov2 __coverage_cov2 unused_cov2_loop_label tb_top 0 1 0 0 0  ( 0 
+)
+ 0 23 0 0 0 0 0 0 0 0  1
+0
+0
+26 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 22 cov2::tb_top_cov2_fn_5
+ 0
+ 22 cov2::tb_top_cov2_fn_4
+0
+0
+0
+64
+0
+ 0
+
+2
+0
+0
+0
+ 3 src 26 0 0 0 0 0 0 20 cov2::tb_top_cov2_fn 20 cov2::tb_top_cov2_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 4 0 0 0 0 2 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 1 1 1 1 1 1 1 2 w1 27 0 0 1 0 0 0 0 0 0 0 0 0 0 22 cov2::tb_top_cov2_fn_0 0 -1 0 0 -1 0 0 1 1 1 22 cov2::tb_top_cov2_fn_1 0 0 0 0 0 0 0
+ 0
+
+ 4 dest 29 0 0 0 0 0 0 22 cov2::tb_top_cov2_fn_2 22 cov2::tb_top_cov2_fn_2 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 4 0 0 0 0 2 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 22 cov2::tb_top_cov2_fn_3 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group
