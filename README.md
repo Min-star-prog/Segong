@@ -82,12 +82,9 @@ UVM (Universal Verification Methodology) 환경에서 직접 설계하고 검증
 │   └── 📄 lk_slave_sequence.sv 
 │
 └── 📂 seq
-    ├── 📄 lk_master_write_word_seq.sv
-    ├── 📄 lk_master_read_word_seq.sv
     ├── 📄 incr_write_byte_seq.sv      
     ├── 📄 incr_read_byte_seq.sv
     ├── 📄 incr_read_write_read_seq.sv
-    ├── 📄 addr_sweep_seq.sv
     └── 📄 read_modify_write_seq.sv
 ```
 
